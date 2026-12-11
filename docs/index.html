@@ -3,133 +3,537 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>PoE2 Currency Scanner</title>
-<meta name="description" content="Price gaps between the Divine, Exalted and Chaos markets for Path of Exile 2 currency. Updated hourly.">
+<title>Exile Companion</title>
+<meta name="claude:search" content="A mobile-first Path of Exile 2 companion page. It lists campaign tips and tricks for the 1.0 six-act campaign. A bottom tab bar switches between Campaign, Scanner and Endgame, and a path of act chips switches between General and Acts I to VI. Illuminated-manuscript look with vellum or night-walnut ground, gold-ruled frames, also called a PoE2 leveling guide or notes app.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500;700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=IM+Fell+English:ital@0;1&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#1A1613;--surface:#231E19;--line:#3B332A;--text:#EADFC8;--muted:#B3A68F;--gold:#D6A93E;--verd:#5FB89A;--ox:#E0847A;
- --display:"IM Fell English","Iowan Old Style",Georgia,serif;--body:"Alegreya",Georgia,"Times New Roman",serif}
+/* Plan: illuminated manuscript. Vellum or night-walnut ground, ink text, verdigris / lapis / oxblood pigments that each mean one thing
+   (verdigris = confirmed in patch notes, lapis = common advice, oxblood = unverified). Gold leaf is decoration only, never text.
+   Layout: one column, ruled double-frame cards, an illuminated numeral frames each act, roundel path for the acts. */
+:root{
+  --bg:#E4DDCB; --surface:#EFE9DA; --text:#2A211B; --muted:#5B4E42; --line:#BFB39B; --gold:#8A6A12;
+  --verdigris:#2F6B57; --lapis:#28508F; --oxblood:#9A2F2A;
+  --display:"IM Fell English","Iowan Old Style",Georgia,serif;
+  --black:"UnifrakturCook","IM Fell English",Georgia,serif;
+  --body:"Alegreya",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#1A1613; --surface:#231E19; --text:#EADFC8; --muted:#B3A68F; --line:#3B332A; --gold:#D6A93E;
+    --verdigris:#5FB89A; --lapis:#7FA2E6; --oxblood:#E0847A; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1A1613; --surface:#231E19; --text:#EADFC8; --muted:#B3A68F; --line:#3B332A; --gold:#D6A93E;
+  --verdigris:#5FB89A; --lapis:#7FA2E6; --oxblood:#E0847A; color-scheme:dark;
+}
 *{box-sizing:border-box}
-html{background:var(--bg);color-scheme:dark;-webkit-text-size-adjust:100%}
-body{margin:0;font:400 17px/1.45 var(--body);color:var(--text);padding:0 0 max(24px,env(safe-area-inset-bottom))}
-main{max-width:560px;margin:0 auto;padding:16px 16px 8px}
-h1{margin:0;font:400 30px/1.15 var(--display);color:var(--gold)}
-.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.lg{color:var(--muted);font-size:15px;white-space:nowrap}
-.upd{color:var(--muted);font-size:15px;margin:2px 0 12px}
-.bn{border:1px solid #6B2B27;background:#2A1A18;color:var(--ox);border-radius:3px;padding:9px 12px;font-size:15px;margin:0 0 12px}
-.fl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px}
-.fl label{display:block;border:1px solid var(--line);border-radius:3px;padding:6px 8px;background:var(--surface)}
-.fl span{display:block;font-size:13px;color:var(--muted)}
-.fl select{width:100%;min-height:32px;background:transparent;color:var(--text);border:0;font:500 17px var(--body);padding:0;outline-offset:3px}
-.tri{border:1px solid var(--gold);border-radius:3px;padding:10px 12px;margin:0 0 14px;background:var(--surface)}
-.tri.thin{border-color:var(--line)}
-.tri .k{font-size:14px;color:var(--muted)}
-.loop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 2px}
-.chain{display:flex;align-items:center;gap:4px;min-width:0}
-.chain img{width:30px;height:30px}
-.chain i{font-style:normal;color:var(--muted)}
-.gain{font:500 22px var(--body);color:var(--verd);white-space:nowrap}
-.cnt{color:var(--muted);font-size:15px;margin:0 0 6px}
-.row{border-top:1px solid var(--line)}
-.row button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;width:100%;padding:10px 0;cursor:pointer;min-height:64px}
-.row button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.row img.ic{width:44px;height:44px}
-.row b{font:500 18px/1.25 var(--body);display:block}
-.row small{display:block;font-size:15px;color:var(--muted);line-height:1.3}
-.gp{font:500 20px var(--body);color:var(--verd);text-align:right}
-.gp.low{color:var(--muted)}
-.det{display:none;margin:0 0 12px;padding:8px 10px;background:var(--surface);border:1px solid var(--line);border-radius:3px}
-.row.on .det{display:block}
-.det table{width:100%;border-collapse:collapse;font-size:15px}
-.det th{font-weight:400;color:var(--muted);text-align:right;padding:2px 0}
-.det th:first-child,.det td:first-child{text-align:left}
-.det td{text-align:right;padding:5px 0}
-.det td:first-child{display:flex;align-items:center;gap:8px}
-.det td img{width:22px;height:22px}
-.det .lo{color:var(--verd)}
-.det .hi{color:var(--gold)}
-.det p{margin:8px 0 0;font-size:14px;color:var(--muted)}
-.empty{border:1px dashed var(--line);border-radius:3px;padding:16px;margin-top:8px}
-.empty b{display:block;font:500 19px var(--body);margin-bottom:2px}
-.empty button{margin-top:10px;min-height:44px;padding:0 16px;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:3px;font:500 16px var(--body);cursor:pointer}
-.note{border-top:1px solid var(--line);margin-top:14px;padding-top:10px;color:var(--muted);font-size:14px}
+html,body{margin:0;background:var(--bg);color:var(--text)}
+body{font:400 19px/1.55 var(--body);padding-bottom:calc(76px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
+a{color:var(--lapis)}
+:focus-visible{outline:3px solid var(--lapis);outline-offset:2px}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+header{padding:calc(14px + env(safe-area-inset-top)) 0 12px;border-bottom:3px double var(--gold);margin-bottom:4px}
+.brand{font:700 34px/1.1 var(--black);margin:0;letter-spacing:.01em}
+.stamp{margin:4px 0 0;font:italic 400 17px var(--body);color:var(--muted)}
+
+.path{display:flex;gap:0;overflow-x:auto;padding:8px 16px 10px;margin:0 -16px;scrollbar-width:none}
+.path::-webkit-scrollbar{display:none}
+.node{flex:0 0 auto;min-width:48px;height:48px;display:flex;align-items:center;justify-content:center;
+  background:none;border:0;color:var(--muted);font:700 18px var(--display);cursor:pointer;position:relative;padding:0 6px}
+.node::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:var(--line);z-index:0}
+.node:first-child::before{left:50%}
+.node:last-child::before{right:50%}
+.node span{position:relative;z-index:1;min-width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--bg);border:2px solid var(--line);padding:0 8px}
+.node.wide span{border-radius:20px}
+.node[aria-current="true"]{color:var(--text)}
+.node[aria-current="true"] span{background:var(--surface);border-color:var(--gold);box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--gold)}
+
+.head{display:flex;gap:14px;align-items:center;margin:16px 0 10px}
+.lum{flex:0 0 auto;width:68px;height:68px;border:2px solid var(--gold);outline:1px solid var(--gold);outline-offset:3px;border-radius:2px;
+  display:flex;align-items:center;justify-content:center;background:var(--surface);color:var(--oxblood);font:700 40px/1 var(--display)}
+.lum svg{width:36px;height:36px}
+h2.act{font:italic 400 34px/1.1 var(--display);margin:0;text-wrap:balance}
+.lede{margin:0 0 16px;color:var(--muted);max-width:60ch}
+
+.subtabs{display:flex;gap:6px;overflow-x:auto;margin:0 -16px 14px;padding:0 16px;scrollbar-width:none}
+.subtabs::-webkit-scrollbar{display:none}
+.subtabs button{flex:0 0 auto;min-height:44px;padding:0 16px;border-radius:2px;background:var(--surface);border:1px solid var(--line);
+  color:var(--muted);font:700 17px var(--display);cursor:pointer}
+.subtabs button[aria-selected="true"]{color:var(--text);border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.legend button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 10px;border-radius:2px;
+  background:var(--surface);border:1px solid var(--line);color:var(--text);font:700 16px var(--body);cursor:pointer}
+.legend button[aria-pressed="true"]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.legend button[aria-pressed="false"]{opacity:.55}
+
+.tips{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.tip{background:var(--surface);border:1px solid var(--line);border-radius:2px;padding:15px 15px 12px;
+  box-shadow:inset 0 0 0 3px var(--surface),inset 0 0 0 4px var(--line)}
+.tip svg{margin-top:3px}
+.tip h3{margin:0;font:700 20px/1.3 var(--display)}
+.tip p{margin:4px 0 0;color:var(--muted);font-size:18px;max-width:60ch}
+.tip .meta{grid-column:2;margin-top:6px;font-size:16px;color:var(--muted)}
+.tip .meta b{font-weight:700;color:var(--text)}
+
+.bhead{display:flex;gap:14px;align-items:center;margin:0 0 14px;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:2px;
+  box-shadow:inset 0 0 0 3px var(--surface),inset 0 0 0 4px var(--line)}
+.bhead img{width:64px;height:64px;flex:0 0 auto}
+.bhead h2{margin:0;font:italic 400 30px/1.1 var(--display)}
+.bhead .cls{margin:2px 0 0;color:var(--muted);font-size:17px}
+.bpitch{margin:0 0 16px;color:var(--muted);max-width:60ch}
+.stagetabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:6px 16px;line-height:1.15}
+.stagetabs button small{font:400 14px var(--body);color:var(--muted)}
+.fade{position:relative}
+.fade::after{content:"";position:absolute;right:-16px;top:0;bottom:14px;width:28px;pointer-events:none;background:linear-gradient(90deg,transparent,var(--bg))}
+.bsticky{position:sticky;top:0;z-index:5;background:var(--bg);margin:0 -16px 10px;padding:6px 16px 8px;border-bottom:1px solid var(--line)}
+.bsticky .subtabs{margin:0 -16px 6px}
+.jump{display:flex;gap:6px}
+.jump button{flex:1;min-height:40px;border-radius:2px;background:transparent;border:1px solid var(--line);color:var(--muted);font:700 16px var(--body);cursor:pointer}
+.attr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 4px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:2px;color:var(--muted);font-size:16px}
+.attr b{padding:1px 8px;border:1px solid var(--line);border-radius:2px;color:var(--text)}
+.sech{font:700 15px var(--body);color:var(--gold);margin:22px 0 8px;letter-spacing:.04em;scroll-margin-top:116px}
+.snote{margin:0 0 10px;color:var(--muted);font-size:16px;max-width:60ch}
+.gone{margin:0 0 10px;color:var(--oxblood);font-size:16px}
+.sks,.grs,.notes,.steps,.ord,.sups,.mods{list-style:none;margin:0;padding:0}
+.sks,.grs{display:flex;flex-direction:column;gap:10px}
+.sk{display:grid;grid-template-columns:56px 1fr;gap:14px;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:2px}
+.gi,.gi2{position:relative;width:56px;height:56px}
+.gi img{width:56px;height:56px;object-fit:contain}
+.gi b,.gi2 b{position:absolute;right:-4px;bottom:-4px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:var(--gold);color:var(--bg);font:700 14px/22px var(--body);text-align:center}
+.sk h4,.gr h4{margin:0;font:700 20px/1.3 var(--display)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tg{padding:1px 8px;border:1px solid var(--line);border-radius:2px;font:700 14px var(--body);color:var(--verdigris)}
+.tg.nw{color:var(--gold);border-color:var(--gold)}
+.sups{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.sups li{display:flex;align-items:center;gap:10px;font-size:17px;min-height:28px}
+.sups li img{width:24px;height:24px;object-fit:contain;flex:0 0 auto}
+.sups li.held{color:var(--lapis);font-weight:700}
+.drop{margin:8px 0 0;color:var(--oxblood);font-size:16px}
+.gr{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:2px}
+.gi2{width:44px;height:44px}
+.gi2 img{width:44px;height:44px;object-fit:contain}
+.gi2 b{min-width:20px;height:20px;font-size:13px;line-height:20px}
+.gr .slot{margin:0;color:var(--muted);font-size:15px}
+.gr h4.uq{color:var(--gold)}
+.mods{margin-top:4px;color:var(--muted);font-size:16px}
+.notes{display:flex;flex-direction:column;gap:8px;margin:0 0 12px}
+.notes li{position:relative;padding-left:16px;color:var(--text);font-size:17px;max-width:60ch}
+.notes li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:1px;background:var(--gold)}
+.steps{counter-reset:st;display:flex;flex-direction:column;gap:8px;margin:0 0 12px}
+.steps li{counter-increment:st;display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:2px}
+.steps li::before{content:counter(st);width:26px;height:26px;border-radius:13px;background:var(--gold);color:var(--bg);font:700 15px/26px var(--body);text-align:center}
+.pass{padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:2px}
+.pass p{margin:0 0 6px}
+.plab{margin:12px 0 4px!important;font:700 15px var(--body);color:var(--gold)}
+.ord{counter-reset:o;display:flex;flex-wrap:wrap;gap:6px}
+.ord li{counter-increment:o;padding:2px 10px 2px 8px;border:1px solid var(--line);border-radius:2px;font-size:16px}
+.ord li::before{content:counter(o) " ";color:var(--muted);margin-right:4px}
+.ord.asc li::before{color:var(--gold)}
+.pass details{margin-top:8px}
+.pass summary{cursor:pointer;color:var(--lapis);min-height:32px;display:flex;align-items:center}
+.cred{margin-top:24px;font-size:15px}
+.pass details .ord{counter-reset:o 8}
+
+.gi b,.gi2 b,.steps li::before{color:#FFFBF0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .gi b,:root:not([data-theme="light"]) .gi2 b,:root:not([data-theme="light"]) .steps li::before{color:var(--bg)}}
+:root[data-theme="dark"] .gi b,:root[data-theme="dark"] .gi2 b,:root[data-theme="dark"] .steps li::before{color:var(--bg)}
+.sc-meta{margin:0 0 12px;color:var(--muted);font-size:16px}
+.sc-bn{border:1px solid var(--oxblood);background:var(--surface);color:var(--oxblood);border-radius:2px;padding:9px 12px;font-size:16px;margin:0 0 12px}
+.sc-fl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.sc-fl label{display:block;border:1px solid var(--line);border-radius:2px;padding:6px 8px;background:var(--surface)}
+.sc-fl span{display:block;font-size:14px;color:var(--muted)}
+.sc-fl select{width:100%;min-height:32px;background:transparent;color:var(--text);border:0;font:700 17px var(--body);padding:0}
+.sc-fl select:focus-visible{outline:2px solid var(--lapis);outline-offset:3px}
+.sc-tri{border:1px solid var(--gold);border-radius:2px;padding:10px 12px;margin:0 0 14px;background:var(--surface)}
+.sc-tri.thin{border-color:var(--line)}
+.sc-tri .k{font-size:15px;color:var(--muted)}
+.sc-loop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 2px}
+.sc-chain{display:flex;align-items:center;gap:4px;min-width:0}
+.sc-chain img{width:30px;height:30px}
+.sc-chain i{font-style:normal;color:var(--muted)}
+.sc-gain{font:700 22px var(--body);color:var(--verdigris);white-space:nowrap}
+.sc-cnt{color:var(--muted);font-size:16px;margin:0 0 6px}
+.sc-row{border-top:1px solid var(--line)}
+.sc-row>button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;width:100%;padding:10px 0;cursor:pointer;min-height:64px}
+.sc-row>button:focus-visible{outline:2px solid var(--lapis);outline-offset:2px}
+.sc-row img.ic{width:44px;height:44px}
+.sc-row b{font:700 18px/1.25 var(--body);display:block}
+.sc-row small{display:block;font-size:15px;color:var(--muted);line-height:1.3}
+.sc-gp{font:700 20px var(--body);color:var(--verdigris);text-align:right}
+.sc-det{display:none;margin:0 0 12px;padding:8px 10px;background:var(--surface);border:1px solid var(--line);border-radius:2px}
+.sc-row.on .sc-det{display:block}
+.sc-det table{width:100%;border-collapse:collapse;font-size:16px}
+.sc-det th{font-weight:400;color:var(--muted);text-align:right;padding:2px 0;font-size:14px}
+.sc-det th:first-child,.sc-det td:first-child{text-align:left}
+.sc-det td{text-align:right;padding:5px 0}
+.sc-det td:first-child{display:flex;align-items:center;gap:8px}
+.sc-det td img{width:22px;height:22px}
+.sc-det .lo{color:var(--verdigris)}
+.sc-det .hi{color:var(--gold)}
+.sc-det p{margin:8px 0 0;font-size:15px;color:var(--muted)}
+.sc-empty{border:1px dashed var(--line);border-radius:2px;padding:16px;margin-top:8px}
+.sc-empty b{display:block;font:700 19px var(--body);margin-bottom:2px}
+.sc-empty button{margin-top:10px;min-height:44px;padding:0 16px;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:2px;font:700 16px var(--body);cursor:pointer}
+.sc-note{border-top:1px solid var(--line);margin-top:14px;padding-top:10px;color:var(--muted);font-size:15px}
+.hold{border:1px dashed var(--line);border-radius:2px;padding:16px;margin-top:12px}
+.hold h3{margin:0 0 4px;font:700 20px var(--display)}
+.hold p{margin:0;color:var(--muted)}
+.sec{margin:22px 0 10px;font:italic 400 24px/1.2 var(--display)}
+
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:3px double var(--gold);
+  display:flex;padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:5}
+nav.tabs button{flex:1;min-height:52px;background:none;border:0;color:var(--muted);font:700 15px var(--display);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;border-radius:2px}
+nav.tabs button[aria-current="true"]{color:var(--text)}
+nav.tabs button[aria-current="true"] svg{color:var(--oxblood)}
 </style>
 </head>
 <body>
-<main>
- <div class="top"><h1>Currency scanner</h1><span class="lg" id="lg"></span></div>
- <div class="upd" id="upd">Loading prices</div>
- <div id="bn"></div>
- <div class="fl">
-  <label><span>Min volume / hr</span><select id="fv"></select></label>
-  <label><span>Min gap</span><select id="fg"></select></label>
-  <label><span>Sort by</span><select id="fs"></select></label>
- </div>
- <div id="tri"></div>
- <div class="cnt" id="cnt"></div>
- <div id="list"></div>
- <div class="note">Gaps use average market prices, so they are signals, not guaranteed profit.</div>
-</main>
+<div class="wrap">
+  <header>
+    <h1 class="brand">Exile Companion</h1>
+    <p class="stamp">PoE2 1.0.0</p>
+  </header>
+  <main id="main"></main>
+</div>
+<nav class="tabs" aria-label="Sections" id="tabs"></nav>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="s-confirmed" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="var(--surface)" stroke-width="1.4"/></symbol>
+    <symbol id="s-common" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></symbol>
+    <symbol id="s-unverified" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="3.2 2.6"/></symbol>
+  </defs>
+</svg>
+
 <script>
-const MK={divine:"Divine",exalted:"Exalted",chaos:"Chaos"};
-const VOLS=[0,1,2,5,10,25,50,100], GAPS=[0,5,10,25,50,100], SORTS={gap:"Gap",vol:"Volume",chg:"7 day change"};
-const F=Object.assign({v:5,g:10,s:"gap"},JSON.parse(localStorage.getItem("pcs-f")||"{}"));
-let D=null,S=null,open=null;
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const icon=(id,c)=>`<img class="${c||""}" src="assets/icons/${esc(id)}.png" alt="" width="44" height="44" onerror="this.style.visibility='hidden'">`;
-function num(x){if(x==null)return"-";const a=Math.abs(x);return a>=100?Math.round(x).toLocaleString():a>=10?x.toFixed(1):a>=1?x.toFixed(2):a>=0.01?x.toFixed(3):x.toPrecision(2)}
-function pct(x,sign){if(x==null)return"-";const v=x*100,a=Math.abs(v),t=a>=100?Math.round(v):a>=10?v.toFixed(0):v.toFixed(1);return(sign&&v>0?"+":v<0?"−":"")+String(t).replace("-","")+"%"}
-function ago(t){const m=Math.max(0,Math.round((Date.now()-new Date(t))/60000));return m<2?"just now":m<90?m+" min ago":Math.round(m/60)+" h ago"}
-function fill(sel,vals,cur,fmt){sel.innerHTML=vals.map(v=>`<option value="${v}"${v==cur?" selected":""}>${fmt(v)}</option>`).join("")}
-function save(){localStorage.setItem("pcs-f",JSON.stringify(F))}
-function init(){
- fill($("fv"),VOLS,F.v,v=>v?v+" Div":"Any");fill($("fg"),GAPS,F.g,v=>v?v+"%":"Any");
- $("fs").innerHTML=Object.entries(SORTS).map(([k,v])=>`<option value="${k}"${k==F.s?" selected":""}>${v}</option>`).join("");
- $("fv").onchange=e=>{F.v=+e.target.value;save();render()};$("fg").onchange=e=>{F.g=+e.target.value;save();render()};$("fs").onchange=e=>{F.s=e.target.value;save();render()};
+const KIND={
+  confirmed:{label:"Confirmed",hint:"Stated in the 1.0.0 patch notes"},
+  common:{label:"Common advice",hint:"Repeated by several guides"},
+  unverified:{label:"Unverified",hint:"One source, not checked"}
+};
+const SRC={
+  notes:["poe2db 1.0.0 patch notes","https://poe2db.tw/Version_1.0.0"],
+  cfn:["CFNBoost campaign guide","https://cfnboost.com/blog/path-of-exile-2/guides/poe-2-campaign-leveling-guide"],
+  mtmmo:["MTMMO leveling guide","https://www.mtmmo.com/news/2374--poe-2-10-fast-leveling-campaign--atlas-progression-guide"],
+  musa:["MusaBots leveling guide","https://musabots.com/blog/poe2-xp-farm-leveling"],
+  game8:["Game8 beginner guide","https://game8.co/games/Path-of-Exile-2/archives/485788"],
+  vgamer:["VideoGamer beginner guide","https://www.videogamer.com/guides/path-of-exile-2-beginner-guide"]
+};
+const GENERAL=[
+ {k:"confirmed",t:"The campaign has six acts",d:"Acts 5 and 6 add 24 areas, 18 unique bosses and over 20 champion rare fights.",s:["notes"]},
+ {k:"confirmed",t:"Interludes are gone",d:"Their content moved elsewhere. Any guide that sends you through Interludes is out of date.",s:["notes"]},
+ {k:"confirmed",t:"A wrong gem pick can be undone",d:"The Hooded One reshapes a skill or support gem for gold into an uncut gem of the same type and level.",s:["notes"]},
+ {k:"confirmed",t:"Interrupted skills keep their cooldown",d:"Cooldowns now start when the skill's effect begins, so getting hit mid-cast no longer wastes it.",s:["notes"]},
+ {k:"common",t:"Do not full-clear zones",d:"Follow the route to the next objective and kill what is in the way. Clear more only when you are underleveled.",s:["cfn","musa"]},
+ {k:"common",t:"Take every permanent-reward quest",d:"Some quests give lasting character bonuses. Skipping them makes the later acts harder.",s:["cfn","mtmmo"]},
+ {k:"common",t:"Upgrade your weapon early",d:"It is the biggest damage multiplier in the campaign.",s:["cfn","mtmmo"]},
+ {k:"common",t:"Put supports on your main skill first",d:"One skill with five supports out-damages five skills with one support each.",s:["vgamer","game8"]},
+ {k:"common",t:"Stay within two levels of the area",d:"Keep your level inside two above or below the area level, and bring resistances close to cap by Acts 3 and 4.",s:["game8"]},
+];
+const ACTS=[
+ {id:"general",n:"General",roman:"All"},
+ {id:"act-1",roman:"I"},{id:"act-2",roman:"II"},{id:"act-3",roman:"III"},
+ {id:"act-4",roman:"IV"},{id:"act-5",roman:"V"},{id:"act-6",roman:"VI"}
+];
+const CURRENCY=[
+ {t:"Pick up every orb",d:"Include shards. Ten Transmutation Shards combine into one Orb of Transmutation."},
+ {t:"Spend the cheap orbs freely",d:"Use Transmutation, Augmentation and Regal orbs on your leveling gear through Act 3. Their trade value is small."},
+ {t:"Weapons and flasks first",d:"A Regal on a magic item with two good mods is a strong early upgrade. Flasks have a small mod pool, so they roll useful mods quickly."},
+ {t:"Hold Chaos, Exalted and Annulment orbs",d:"Wait until you run Tier 8 or higher maps. Spend Exalted orbs only on a rare with 4 or 5 good mods and one open slot."},
+ {t:"Keep every uncut gem",d:"Quest rewards are mostly uncut gems. You choose what to cut, so pick the skill or support you need."},
+ {t:"Disenchant rares, sell magic items",d:"Take rares to Una for Regal shards (10 make a Regal Orb). Sell blue items for gold. Identify items before you sell them. White gear is not worth picking up."},
+ {t:"Keep a gold reserve",d:"The Hooded One reshapes gems and refunds passive points for gold, so a wrong pick costs gold, not a new character."},
+ {t:"Check prices at launch",d:"Currency values in guides come from earlier patches. 1.0 starts a fresh economy."}
+];
+const ACT_SECTIONS={
+ "act-2":[
+  {tab:"Rewards",items:[
+   {t:"Kabala, Constrictor Queen",d:"Optional boss in Keth, in a marked pit with a checkpoint. Drops a Book of Specialisation for +2 passive points and +2 weapon swap passive points."},
+   {t:"The Fallen Dekhara",d:"A corpse in Deshar. Take the quest item to the town NPC for +2 passive points and +2 weapon swap points."},
+   {t:"Sisters of Garukhan Shrine",d:"The Spires of Deshar. A permanent +10% Lightning Resistance. Take it before Jamanra."},
+   {t:"Relics for the Titans",d:"Sun Clan Relic drops in the Bone Pits, Kabala Clan Relic in Keth. Place both at the altar in the Valley of the Titans. Choose 30% more charm charges or 30% longer charm duration. Both give +1 charm slot."},
+   {t:"The Ancient Passage",d:"In Traitor's Passage. A boss fight, then the door to the Trial of the Sekhemas for your Ascendancy."}
+  ]},
+  {tab:"Zones",items:[
+   {t:"Mawdun Quarry",d:"Faridun cache holds an Artificer's Orb. Tinker's Tools only appears if you never returned the smithing tools to Renly in Act I."},
+   {t:"Traitor's Passage",d:"Find the Ancient Passage and the exit. A small gold trail leads to a rare chest, so don't go out of your way."},
+   {t:"Mastodon Badlands and Bone Pits",d:"Shrine of Bones gives an uncut support gem. Kill monsters in the Bone Pits for the Sun Clan Relic."},
+   {t:"Keth",d:"Kill monsters for the Kabala Clan Relic. The Abandoned Shrine has a rare chest with a guaranteed magic amulet."},
+   {t:"The Lost City",d:"The richest zone in the act. The Golden Chest gives an uncut spirit gem. The Gilded Beetle drops a random jewel."},
+   {t:"Buried Shrines",d:"Elemental Offerings: choose one resistance ring. The Guarded Sarcophagus drops an uncut gem."},
+   {t:"Valley of the Titans",d:"Flip the switches at the Titans to open the grotto. Titan's Sword gives a random rune."},
+   {t:"Deshar and the Path of Mourning",d:"Watchful Twins guard a Djinn Barya, a key for one Trial of the Sekhemas. Shifting Vases give an uncut support gem."}
+  ]},
+  {tab:"Currency",items:[
+   {t:"Pick the resistance ring",d:"At the Elemental Offerings, take the ring for the resistance you lack most. Lightning is a good default for Jamanra."},
+   {t:"Uncut gems",d:"Shrine of Bones, Golden Chest, Guarded Sarcophagus, Shifting Vases. All one time rewards."},
+   {t:"Artificer's Orbs",d:"One from the Faridun cache in Mawdun Quarry. Another from The Unremembered in Deshar."},
+   {t:"Lost City jewel",d:"The Gilded Beetle is worth a fight. Early jewels are hard to find and your tree has empty sockets."},
+   {t:"Djinn Barya",d:"Tradeable, or use it once for a Trial. Don't use it if you already got your Ascendancy points."},
+   {t:"Rare chests",d:"Zones reset, so random loot can be rerolled. Guaranteed rewards are one time only."}
+  ]},
+  {tab:"Final boss",items:[
+   {t:"Jamanra, the Abomination",d:"Dreadnaught Vanguard, at the end of the zone. Physical, lightning and fire damage. Not the same as Jamanra, the Risen King, who is earlier."},
+   {t:"Lightning resistance first",d:"Most attacks are lightning. Take the +10% shrine in the Spires of Deshar and a lightning resistance ring from the Offerings."},
+   {t:"Fire resistance too",d:"His early projectiles can kill you before lightning matters. Cold is his listed weakness."},
+   {t:"Gear and setup",d:"Bring a single target skill, an area skill for adds, and a crowd control skill. Swap in physical mitigation and life recovery gear."},
+   {t:"Beacons",d:"When he throws beacons, run past him to avoid the lightning. The second phase adds a knockback whip and tornadoes of obsidian shards."},
+   {t:"Watch the arena",d:"High damage makes mechanics overlap and shrinks the safe zones. Keep moving and do not stand still."}
+  ]}
+ ],
+ "act-3":[
+  {tab:"Rewards",items:[
+   {t:"Silverfist",d:"Jungle Ruins. Dodge roll training and +2 passive and weapon swap points. The fight is dangerous, so be ready."},
+   {t:"Blood Sacrifice",d:"Aggorat. +2 passive and weapon swap points."},
+   {t:"Ignagduk, the Bog Witch",d:"Azak Bog. +30 Spirit and an uncut spirit gem. Do not miss her."},
+   {t:"Blackjaw, the Remnant",d:"Jiquani's Machinarium. A permanent +10% Fire Resistance."},
+   {t:"Venom Draught",d:"Take the Corpse-snake Venom from the Venom Crypts to Servi. Choose 25% stun threshold, 30% elemental ailment threshold or 25% mana regeneration. You cannot change it."},
+   {t:"Trial of Chaos",d:"Xyclucian, the Chimera, in the Chimeral Wetlands drops the Chimeral Ultimatum for your Ascendancy."}
+  ]},
+  {tab:"Zones",items:[
+   {t:"Sandswept Marsh",d:"Orok Campfire gives a Lesser Jeweller's Orb. Rootdredge drops a level 9 uncut skill gem. The Hanging Tree gives a random ring."},
+   {t:"Jungle Ruins",d:"Jungle Grave: choose a rare belt. Gwendolyn Albright sells better armour and has a chest with rare gloves."},
+   {t:"Infested Barrens",d:"Troubled Camp has a chest with guaranteed rare boots. Check them for movement speed. Sebastian Carroway sells weapons."},
+   {t:"Azak Bog",d:"Complete the Flameskin Ritual by lighting the fires. It gives temporary fire resistance and item rarity for Ignagduk."},
+   {t:"Chimeral Wetlands",d:"Toxic Bloom is a rare monster with a guaranteed magic amulet. Check it."},
+   {t:"Jiquani's Sanctum",d:"The Corruption Altar corrupts an item like a Vaal Orb. Only use it on an item you are happy to risk."},
+   {t:"The Molten Vault",d:"Mektul, the Forgemaster, unlocks the Reforging Bench. He is very resistant to fire and physical, and the area floods with molten metal after about 4 minutes."},
+   {t:"Apex of Filth",d:"The Gentle Crone sells better jewellery and spellcaster gear. Three fungi at the Cauldron give quality life and mana flasks."}
+  ]},
+  {tab:"Currency",items:[
+   {t:"Golden idols",d:"Sell them for gold. Houses in Utzaal and the Peculiar Fortunes in Aggorat."},
+   {t:"Uncut gems",d:"Rootdredge (level 9 skill), Ignagduk (spirit) and the Molten Vault quest turn in."},
+   {t:"Artificer's Orbs",d:"One from the Venom Crypts and one from the Molten Vault."},
+   {t:"Vendors reset",d:"Gwendolyn's wares reset every time you level up. Check her for boots, helmets, gloves and body armour."},
+   {t:"Boots first",d:"The guaranteed rare boots in Infested Barrens are the best movement speed chance in the act."}
+  ]},
+  {tab:"Final boss",items:[
+   {t:"Doryani, Royal Thaumaturge",d:"The Black Chambers. Physical, fire, lightning and cold. After half health he enters a mech, then flies in the final phase."},
+   {t:"Fire and lightning first",d:"Take Blackjaw's +10% Fire Resistance. Then raise lightning. Cold matters in the mech phase."},
+   {t:"Orbital laser and fist",d:"Keep moving while the giant fist follows you. When it slows, dodge roll at the edge of the slam."},
+   {t:"Soul traps",d:"Avoid running over the spikes. If you trigger one, dodge roll."},
+   {t:"Setup",d:"Single target skill, an area skill and a dash. High movement speed boots help a lot."}
+  ]}
+ ],
+ "act-4":[
+  {tab:"Rewards",items:[
+   {t:"Journey's End",d:"Free Freya Hartlin for Tujen, then defeat Omniphobia. Tujen gives +2 weapon set passive points and a level 13 uncut skill gem."},
+   {t:"Trial of the Ancestors",d:"Beat Yama in the Halls of the Dead. Navali gives +2 weapon set passive points."},
+   {t:"Silent Halls",d:"Halls of the Dead, hidden behind a checkpoint. A permanent +5% maximum mana."},
+   {t:"Tattoos from the tests",d:"Each test gives a choice of +5 attribute or +5% resistance. Permanent, so pick the resistance you lack."},
+   {t:"Goddess of Justice",d:"Abandoned Prison chapel. Choose 30% more life recovery or 30% more mana recovery from flasks. You can change it later."}
+  ]},
+  {tab:"Zones",items:[
+   {t:"Order",d:"Act IV is not linear. Do the zones in whatever order you like. Kingsmarch is the first town."},
+   {t:"Isle of Kin",d:"Voltaxic Spire gives Sulphite Infusion: movement speed, resistances and damage until you leave. The Blind Beast is optional. Volcanic Warrens has Krutog."},
+   {t:"Kedge Bay and Journey's End",d:"Look for the Weapon Pieces. Free Freya Hartlin and expect a boss turn."},
+   {t:"Abandoned Prison",d:"The Prisoner heals at 50%, 25% and 10% health. He is immune while staggered, so wait."},
+   {t:"Ngakanu",d:"Crabshell Cavern, Shark Pit and the Singing Caverns have optional rare monsters that drop gems. A Beckoning Clam gives a rare amulet."},
+   {t:"Shrike Island",d:"Scourge of the Skies. Free Matiki to unlock the Eye of Hinekora."},
+   {t:"Halls of the Dead",d:"Yama, the White. Physical and chaos. He stops time and sends clones, so get move speed boots."}
+  ]},
+  {tab:"Currency",items:[
+   {t:"Uncut gems",d:"Beast Pen and Crabshell Cavern drop level 4 uncut support gems. Omniphobia gives a level 13 skill gem."},
+   {t:"Rare amulet",d:"The Beckoning Clam in the Singing Caverns gives a rare pearlescent amulet. Defeat the ambush first."},
+   {t:"Volcanic Nest",d:"Two rare volcanic golems in the Volcanic Warrens. Each drops a rare item."},
+   {t:"Rog",d:"Kingsmarch vendor. Disenchants magic and rare items into Transmutation or Regal shards."},
+  ]},
+  {tab:"Final boss",items:[
+   {t:"Tavakai, the Chieftain",d:"Heart of the Tribe, reached from Ngakanu. Physical, fire, cold and lightning. Three forms: Chieftain, then Fallen at 50%, then Consumed at 25%."},
+   {t:"Resist everything",d:"Use the resistance tattoos and rings. Boiling Blood Volley shocks, ignites and curses your fire resistance down."},
+   {t:"Listen for the cue",d:"When the avoid sound plays, run away fast from Jade Slam and Seething Rage."},
+   {t:"Jade statues",d:"Warrior spirits chase you. In phase 2, 3 to 5 appear at once. Kill them or keep moving."},
+   {t:"Blood crystals",d:"Do not walk over Corrupted Spikes. Wait for Corrupted Sunder to explode from a safe place."},
+   {t:"Setup",d:"Single target skill, area skill, dash, and fast boots. Keep flask charges for the last phase."}
+  ]}
+ ],
+ "act-1":[
+  {tab:"New in 1.0",items:[
+   {t:"Finding the Forge starts earlier",d:"The quest now begins from Renly after you heal the Hooded One in Clearfell."},
+   {t:"Una comes with you sooner",d:"You can summon Una in the Grim Tangle right after freeing the Hooded One from the Tree of Souls. No trip back to Clearfell."},
+   {t:"Less underleveled",d:"Campaign experience was adjusted so you fall behind the monsters less often."}
+  ]},
+  {tab:"Rewards",items:[
+   {t:"Beira of the Rotten Pack",d:"Clearfell. Drops the Head of the Winter Wolf: permanent +10% cold resistance. You can kill her as early as level 2."},
+   {t:"The King in the Mists",d:"Freythorn. Drops the Gembloom Skull: +30 Spirit and your first persistent buff gem (uncut Spirit gem, level 4). Do Freythorn before Ogham Farmlands."},
+   {t:"Candlemass",d:"Ogham Manor, first floor. Drops Candlemass' Essence: +20 maximum Life. Fire themed, melee and ranged attacks."},
+   {t:"The Crowbell",d:"Hunting Grounds. Gives 2 weapon set passive points. You can kill it on first entry or come back later."},
+   {t:"The Lost Lute",d:"Ogham Farmlands. Find Una's Lute in a hut, then hand it to Una in town for 2 weapon set passive points."},
+   {t:"Finding the Forge",d:"Ogham Village. Bring Renly's Smithing Tools back to unlock the Salvage Bench. The Blacksmith's Chest nearby gives an Artificer's Orb and a Blank Rune."},
+   {t:"Charm from Finn",d:"After the King in the Mists, Finn offers a normal Ruby, Sapphire or Topaz Charm. Pick one."}
+  ]},
+  {tab:"Zones",items:[
+   {t:"The Riverbank",d:"Kill the zombie for your starting weapon and equip it. A large chest mid-zone holds your first skill gem. Boss: Bloated Miller."},
+   {t:"Clearfell Encampment",d:"Town. Renly sells weapons and armour. Una sells flasks, wands, staves, rings and amulets. Finn gambles gold."},
+   {t:"Clearfell",d:"No required quest. Optional: Beira, and an Abandoned Stash with a level 1 uncut skill gem. The Mud Burrow has the optional Devourer boss. Dodge roll through its chaos projectile barrage."},
+   {t:"The Grelwood",d:"Start the Secrets in the Dark quest. Go to the Red Vale before the Tree of Souls. Areagne, the optional witch, teleports and drops an uncut support gem. Her hut has a cauldron with a flask."},
+   {t:"The Red Vale",d:"Three Obelisks of Rust give three Runed Girdles. The third spawns the Rust King. Take the girdles to Renly for the Runed Spikes, then stab the three Runic Seals at the Tree of Souls."},
+   {t:"The Grim Tangle",d:"A narrow winding zone. Ervig is an optional boss with an uncut support gem."},
+   {t:"Cemetery of the Eternals",d:"Beat Asinia in the Tomb of the Consort and Draven in the Mausoleum. Each drops a key piece. Open the Memorial Gate to fight Lachlann. Along the zone edge, the Ancient Ruins hold a guaranteed Iron or Lazuli Ring."},
+   {t:"The Hunting Grounds",d:"Dangerous monsters. Find Freythorn first. Along the edge, the Dryadic Ritual secret drops an uncut support gem."},
+   {t:"Freythorn",d:"Cleanse three Ritual Altars, then the large one to spawn the King in the Mists. Purple debuff: keep moving. Red debuff: stand still, or stun him while it is on you."},
+   {t:"Ogham Village",d:"The Executioner is required. His slams are lethal, so watch the animation and dodge roll. After he falls, free the prisoner and speak to Leitis in town for a level 5 uncut skill gem."},
+   {t:"The Manor Ramparts",d:"No quest or boss. The Gallows secret on the edge has an uncut support gem."},
+   {t:"Ogham Manor",d:"Candlemass is on the first floor. Count Geonor is on the final floor. Below half health he turns to wolf form and fights from fog, lunging after each voice line. Afterwards, speak to the Hooded One in town and choose Follow the Beast's trail."}
+  ]},
+  {tab:"Currency",items:[
+   {t:"Blacksmith's Chest",d:"Ogham Village, near Renly's Smithing Tools. Guaranteed Artificer's Orb and Blank Rune. Trade the rune to Renly for a Lesser Desert, Glacial, Storm or Iron Rune."},
+   {t:"Socket a Lesser elemental rune",d:"Put it in your weapon for extra damage. Pick up every rune you find."},
+   {t:"Uncut gems from secrets",d:"Each drops an uncut support gem: Haunted Treasure in the Tomb of the Consort, the Dryadic Ritual in the Hunting Grounds, and the Gallows on the Manor Ramparts."},
+   {t:"Uncut gems from bosses and quests",d:"Areagne and Ervig drop an uncut support gem. The Mud Burrow quest gives one plus gold. Leitis gives a level 5 uncut skill gem after the Executioner."},
+   {t:"Ancient Ruins ring",d:"Cemetery of the Eternals, along the zone edge. A guaranteed Iron or Lazuli Ring."},
+   {t:"Forgotten Riches",d:"Mausoleum of the Praetor. A large amount of gold and a rare chest."},
+   {t:"Disenchant rares, sell magic items",d:"Break rares into Regal shards at Una. Sell blue items for gold, and identify them first. Keep gold for the Hooded One."}
+  ]},
+  {tab:"Final boss",items:[
+   {t:"Count Geonor",d:"Ogham Manor, last floor. Physical and cold damage. He fights as a man first, then turns into a wolf below about half health. Suggested level 15 to 18."},
+   {t:"Cold resistance first",d:"Frost attacks hit in both phases. Even +10% cold resistance helps, so swap in rings or an amulet with cold resistance just for this fight. One guide asks for 60% or more. Killing Beira in Clearfell gives a permanent +10%, and a leveling guide says to equip a Sapphire Charm before this fight."},
+   {t:"Life and level",d:"Aim for about 350 life. Run the Manor a few times if you are under level 15."},
+   {t:"Candlemass first",d:"Optional boss on the first floor of the Manor. He gives +20 maximum life."},
+   {t:"Movement speed boots",d:"The fog dash and wolf leap punish slow characters. A magic pair with about 20% movement speed is enough."},
+   {t:"Keep flask charges",d:"Save at least 2 charges for the wolf phase. Most people burn them all on the man phase."},
+   {t:"Skills",d:"Use a single target skill with supports that match its tags, and keep your dash ready. Dodge roll cannot escape ground effects."},
+   {t:"In the fight",d:"Move when you see a telegraph, then attack once it ends. In the fog, keep moving sideways after his voice line and do not chase wolves."}
+  ]}
+ ]
+};
+const GENERAL_SECTIONS=[{tab:"Tips",items:GENERAL},{tab:"Currency",items:CURRENCY}];
+const ACT_FACTS={
+ "act-5":[{k:"confirmed",t:"New endgame of the story",d:"Acts 5 and 6 return you to Oriath to end the Twilight Order and the Beast. Area and boss lists are not written here yet.",s:["notes"]}],
+ "act-6":[{k:"confirmed",t:"Over 120 new base items",d:"Acts 5 and 6 together add base item types with new art. Watch for early upgrades there.",s:["notes"]}]
+};
+const TABS=[
+ {id:"campaign",label:"Campaign",icon:'<path d="M5 20V5l7 3 7-3v15l-7-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'},
+ {id:"scanner",label:"Scanner",icon:'<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v10M9.5 9.5c0-1 1-1.6 2.5-1.6s2.5.6 2.5 1.6-1 1.4-2.5 1.8-2.5.8-2.5 1.8 1 1.6 2.5 1.6 2.5-.6 2.5-1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>'},
+ {id:"endgame",label:"Endgame",icon:'<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/>'}
+];
+const state={tab:"campaign",act:"general",sec:0,on:{confirmed:true,common:true,unverified:true}};
+try{const s=localStorage.getItem("ec-act"); if(s && ACTS.some(a=>a.id===s)) state.act=s;}catch(e){}
+const h=location.hash.slice(1); if(ACTS.some(a=>a.id===h)) state.act=h; else if(TABS.some(t=>t.id===h)) state.tab=h;
+
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const sock=k=>`<svg class="g-${k}" width="24" height="24" aria-hidden="true"><use href="#s-${k}"/></svg>`;
+
+function tipHTML(x){
+  return `<li class="tip"><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></li>`;
 }
-function route(r){return`Buy with ${MK[r.buy]}, sell for ${MK[r.sell]}`}
-function rowHTML(r){
- const m=Object.entries(r.mk).sort((a,b)=>a[1][0]-b[1][0]);
- const chg=r.chg7==null?"":" · 7 d "+pct(r.chg7,true);
- const tb=m.map(([c,[p,v]])=>`<tr><td>${icon(c)}<span class="${c==r.buy?"lo":c==r.sell?"hi":""}">${MK[c]}${c==r.buy?" (cheapest)":c==r.sell?" (dearest)":""}</span></td><td>${num(p)}</td><td>${num(v)}</td></tr>`).join("");
- return`<div class="row${open===r.id?" on":""}" data-id="${esc(r.id)}"><button aria-expanded="${open===r.id}">${icon(r.id,"ic")}<span><b>${esc(r.name)}</b><small>${route(r)}</small><small>${num(r.effVol)} Div / hr${chg}</small></span><span class="gp">${pct(r.gap,true)}</span></button>
- <div class="det"><table><tr><th>Market</th><th>Price in Divine</th><th>Div / hr</th></tr>${tb}</table><p>Gap is the dearest market price over the cheapest. Volume shown is the thinner of those two markets.</p></div></div>`}
+function pathHTML(){
+  return `<div class="path" role="tablist" aria-label="Campaign act">`+ACTS.map(a=>{
+    const wide=a.id==="general"?" wide":"";
+    return `<button class="node${wide}" role="tab" data-act="${a.id}" aria-current="${a.id===state.act}" aria-selected="${a.id===state.act}"
+      aria-label="${a.id==="general"?"General tips":"Act "+a.roman}"><span>${a.id==="general"?"General":a.roman}</span></button>`}).join("")+`</div>`;
+}
+function secTabs(secs){
+  return `<div class="subtabs" role="tablist" aria-label="Section">`+secs.map((x,i)=>
+   `<button type="button" role="tab" data-sec="${i}" aria-selected="${i===state.sec}" aria-current="${i===state.sec}">${esc(x.tab)}</button>`).join("")+`</div>`;
+}
+function campaign(){
+  const a=ACTS.find(x=>x.id===state.act);
+  const secs=a.id==="general"?GENERAL_SECTIONS:ACT_SECTIONS[a.id];
+  const lum=a.id==="general"?'<svg viewBox="0 0 24 24"><path d="M12 2l3 6h6l-4.5 4 1.7 7L12 15.5 5.8 19l1.7-7L3 8h6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>':a.roman;
+  const title=a.id==="general"?"General tips":"Act "+a.roman;
+  let body=`<div class="head"><div class="lum" aria-hidden="true">${lum}</div><h2 class="act">${title}</h2></div>`;
+  if(secs){
+    if(state.sec>=secs.length) state.sec=0;
+    body+=secTabs(secs)+`<ul class="tips">${secs[state.sec].items.map(tipHTML).join("")}</ul>`;
+  }else{
+    const facts=(ACT_FACTS[a.id]||[]).map(tipHTML).join("");
+    body+=`<p class="lede">Route, bosses, quests and traps for this act.</p>
+      ${facts?`<h3 class="sec">Known so far</h3><ul class="tips">${facts}</ul>`:""}
+      <div class="hold"><h3>Not written yet</h3><p>No act notes here. The general tips still apply. We will fill this act in next.</p></div>`;
+  }
+  return pathHTML()+body;
+}
+
+function scanner(){
+  return `<div class="head"><h2 class="act">Currency scanner</h2></div>
+  <p class="sc-meta" id="sc-meta">Loading prices</p><div id="sc-bn"></div>
+  <div class="sc-fl"><label><span>Min volume / hr</span><select id="sc-fv"></select></label><label><span>Min gap</span><select id="sc-fg"></select></label><label><span>Sort by</span><select id="sc-fs"></select></label></div>
+  <div id="sc-tri"></div><div class="sc-cnt" id="sc-cnt"></div><div id="sc-list"></div>
+  <p class="sc-note">Gaps use average market prices, so they are signals, not guaranteed profit.</p>`;
+}
+(function(){
+  const MK={divine:"Divine",exalted:"Exalted",chaos:"Chaos"}, VOLS=[0,1,2,5,10,25,50,100], GAPS=[0,5,10,25,50,100], SORTS={gap:"Gap",vol:"Volume",chg:"7 day change"};
+  let F={v:5,g:10,s:"gap"}; try{Object.assign(F,JSON.parse(localStorage.getItem("sc-f")||"{}"))}catch(e){}
+  let D=null,S=null,open=null,last=0;
+  const g=id=>document.getElementById(id), e2=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const ico=(id,sz)=>`<img ${sz?"":'class="ic" '}src="assets/icons/${e2(id)}.png" alt="" width="${sz||44}" height="${sz||44}" onerror="this.style.visibility='hidden'">`;
+  function num(x){if(x==null)return"-";const a=Math.abs(x);return a>=100?Math.round(x).toLocaleString():a>=10?x.toFixed(1):a>=1?x.toFixed(2):a>=0.01?x.toFixed(3):x.toPrecision(2)}
+  function pct(x,sg){if(x==null)return"-";const v=x*100,a=Math.abs(v),t=a>=100?Math.round(a):a>=10?a.toFixed(0):a.toFixed(1);return(v<0?"−":sg&&v>0?"+":"")+t+"%"}
+  function ago(t){const m=Math.max(0,Math.round((Date.now()-new Date(t))/60000));return m<2?"just now":m<90?m+" min ago":Math.round(m/60)+" h ago"}
+  const save=()=>{try{localStorage.setItem("sc-f",JSON.stringify(F))}catch(e){}};
+  function fill(sel,vals,cur,fmt){sel.innerHTML=vals.map(v=>`<option value="${v}"${v==cur?" selected":""}>${fmt(v)}</option>`).join("")}
+  function setup(){
+    fill(g("sc-fv"),VOLS,F.v,v=>v?v+" Div":"Any"); fill(g("sc-fg"),GAPS,F.g,v=>v?v+"%":"Any");
+    g("sc-fs").innerHTML=Object.entries(SORTS).map(([k,v])=>`<option value="${k}"${k==F.s?" selected":""}>${v}</option>`).join("");
+    g("sc-fv").onchange=e=>{F.v=+e.target.value;save();draw()}; g("sc-fg").onchange=e=>{F.g=+e.target.value;save();draw()}; g("sc-fs").onchange=e=>{F.s=e.target.value;save();draw()};
+    g("sc-list").onclick=e=>{const row=e.target.closest(".sc-row");if(!row||!e.target.closest("button"))return;open=open===row.dataset.id?null:row.dataset.id;draw();const b=document.querySelector(`.sc-row[data-id="${CSS.escape(row.dataset.id)}"]>button`);if(b)b.focus()};
+  }
+  function rowHTML(r){
+    const m=Object.entries(r.mk).sort((a,b)=>a[1][0]-b[1][0]), chg=r.chg7==null?"":" · 7 d "+pct(r.chg7,true);
+    const tb=m.map(([c,[p,v]])=>`<tr><td>${ico(c,22)}<span class="${c==r.buy?"lo":c==r.sell?"hi":""}">${MK[c]}${c==r.buy?" (cheapest)":c==r.sell?" (dearest)":""}</span></td><td>${num(p)}</td><td>${num(v)}</td></tr>`).join("");
+    return `<div class="sc-row${open===r.id?" on":""}" data-id="${e2(r.id)}"><button type="button" aria-expanded="${open===r.id}">${ico(r.id)}<span><b>${e2(r.name)}</b><small>Buy with ${MK[r.buy]}, sell for ${MK[r.sell]}</small><small>${num(r.effVol)} Div / hr${chg}</small></span><span class="sc-gp">${pct(r.gap,true)}</span></button>
+    <div class="sc-det"><table><tr><th>Market</th><th>Price in Divine</th><th>Div / hr</th></tr>${tb}</table><p>Gap is the dearest market price over the cheapest. Volume shown is the thinner of those two markets.</p></div></div>`;
+  }
+  function draw(){
+    if(!g("sc-list"))return;
+    if(!D)return;
+    const items=D.items.filter(r=>r.id!=="exalted"&&r.id!=="chaos"&&r.gap!=null&&r.effVol>=F.v&&r.gap*100>=F.g);
+    const key={gap:r=>-r.gap,vol:r=>-r.effVol,chg:r=>-(r.chg7==null?-9:r.chg7)}[F.s]; items.sort((a,b)=>key(a)-key(b));
+    const t=D.triangle;
+    if(t){const ids=t.route.split(" > ").map(x=>x.toLowerCase()),thin=t.effVol<F.v;
+      g("sc-tri").innerHTML=`<div class="sc-tri${thin?" thin":""}"><div class="k">Base currencies loop${thin?" (thin market)":""}</div><div class="sc-loop"><span class="sc-chain">${ids.map((c,i)=>(i?"<i>›</i>":"")+ico(c,30)).join("")}</span><span class="sc-gain">${pct(t.gain,true)}</span></div><div class="k">Thinnest leg trades ${num(t.effVol)} Div / hr</div></div>`;
+    } else g("sc-tri").innerHTML="";
+    g("sc-cnt").textContent=items.length+(items.length===1?" signal matches":" signals match")+" your filters";
+    g("sc-list").innerHTML=items.length?items.map(rowHTML).join(""):`<div class="sc-empty"><b>No signals match</b>Lower the minimum volume or gap to see more.<br><button type="button" id="sc-rs">Reset filters</button></div>`;
+    const rs=g("sc-rs"); if(rs) rs.onclick=()=>{F={v:5,g:10,s:"gap"};save();setup();draw()};
+  }
+  function head(){
+    if(!D||!g("sc-meta"))return;
+    g("sc-meta").textContent=D.league+" · updated "+ago(D.generatedAt)+", hourly";
+    const age=(Date.now()-new Date(D.generatedAt))/60000; let b="";
+    if(S&&S.ok===false) b=`<div class="sc-bn">The last refresh failed, so these prices may be old.</div>`;
+    else if(age>90) b=`<div class="sc-bn">Data is ${Math.round(age/60)} h old. The hourly job may be running late.</div>`;
+    g("sc-bn").innerHTML=b;
+  }
+  async function load(){
+    last=Date.now();
+    try{
+      const q="?t="+Math.floor(Date.now()/600000);
+      const [a,b]=await Promise.all([fetch("data/latest.json"+q).then(r=>{if(!r.ok)throw 0;return r.json()}),fetch("data/status.json"+q).then(r=>r.ok?r.json():null).catch(()=>null)]);
+      D=a;S=b;head();draw();
+    }catch(e){ if(g("sc-meta")){g("sc-meta").textContent="";g("sc-bn").innerHTML=`<div class="sc-bn">Couldn't load prices. Check your connection and reload.</div>`} }
+  }
+  window.scInit=function(){ setup(); if(D){head();draw()} if(!D||Date.now()-last>600000) load(); };
+  setInterval(()=>{if(!document.hidden&&g("sc-list")&&Date.now()-last>600000)load()},60000);
+})();
+function other(t){
+  if(t==="scanner") return scanner();
+  const m={endgame:["Endgame","Atlas, Conquerors of Wraeclast league steps and boss notes will live here.","Nothing added yet."]}[t];
+  return `<div class="head"><h2 class="act">${m[0]}</h2></div><p class="lede">${m[1]}</p><div class="hold"><h3>Nothing here yet</h3><p>${m[2]}</p></div>`;
+}
 function render(){
- if(!D)return;
- const items=D.items.filter(r=>r.id!=="exalted"&&r.id!=="chaos"&&r.gap!=null&&r.effVol>=F.v&&r.gap*100>=F.g);
- const key={gap:r=>-r.gap,vol:r=>-r.effVol,chg:r=>-(r.chg7??-9)}[F.s];
- items.sort((a,b)=>key(a)-key(b));
- const t=D.triangle;
- if(t){const ids=t.route.split(" > ").map(x=>x.toLowerCase());const thin=t.effVol<F.v;
-  $("tri").innerHTML=`<div class="tri${thin?" thin":""}"><div class="k">Base currencies loop${thin?" (thin market)":""}</div><div class="loop"><span class="chain">${ids.map((c,i)=>`${i?"<i>›</i>":""}${icon(c).replace('width="44" height="44"','width="30" height="30"')}`).join("")}</span><span class="gain">${pct(t.gain,true)}</span></div><div class="k">Thinnest leg trades ${num(t.effVol)} Div / hr</div></div>`}
- else $("tri").innerHTML="";
- $("cnt").textContent=items.length+(items.length===1?" signal matches":" signals match")+" your filters";
- $("list").innerHTML=items.length?items.map(rowHTML).join(""):`<div class="empty"><b>No signals match</b>Lower the minimum volume or gap to see more.<br><button id="rs">Reset filters</button></div>`;
- const rs=$("rs");if(rs)rs.onclick=()=>{F.v=5;F.g=10;F.s="gap";save();init();render()};
+  document.getElementById("main").innerHTML= state.tab==="campaign"?campaign():other(state.tab);
+  document.getElementById("tabs").innerHTML=TABS.map(t=>`<button type="button" data-tab="${t.id}" aria-current="${t.id===state.tab}">
+    <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">${t.icon}</svg>${t.label}</button>`).join("");
+  if(state.tab==="scanner"&&window.scInit) scInit();
+  const cur=document.querySelector('.node[aria-current="true"]'); if(cur) cur.scrollIntoView({inline:"center",block:"nearest"});
 }
-$("list").addEventListener("click",e=>{const row=e.target.closest(".row");if(!row||!e.target.closest("button"))return;open=open===row.dataset.id?null:row.dataset.id;render();const r=document.querySelector(`.row[data-id="${CSS.escape(row.dataset.id)}"] button`);if(r)r.focus()});
-function head(){
- if(!D)return;
- $("lg").textContent=D.league;
- const age=(Date.now()-new Date(D.generatedAt))/60000;
- $("upd").textContent="Updated "+ago(D.generatedAt)+", hourly from poe.ninja";
- let b="";
- if(S&&S.ok===false)b+=`<div class="bn">The last refresh failed, so these prices may be old. ${esc(S.error||"")}</div>`;
- else if(age>90)b+=`<div class="bn">Data is ${Math.round(age/60)} h old. The hourly job may be running late.</div>`;
- $("bn").innerHTML=b;
-}
-async function load(){
- const q="?t="+Math.floor(Date.now()/600000);
- try{
-  const [a,b]=await Promise.all([fetch("data/latest.json"+q).then(r=>{if(!r.ok)throw 0;return r.json()}),fetch("data/status.json"+q).then(r=>r.ok?r.json():null).catch(()=>null)]);
-  D=a;S=b;head();render();
- }catch(e){$("upd").textContent="";$("bn").innerHTML=`<div class="bn">Couldn't load prices. Check your connection and reload.</div>`}
-}
-init();load();setInterval(()=>{if(!document.hidden)load()},600000);
+document.addEventListener("click",e=>{
+  const n=e.target.closest("[data-act]"), t=e.target.closest("[data-tab]"), k=e.target.closest("[data-k]"), sc=e.target.closest("[data-sec]"), jp=e.target.closest("[data-jump]");
+  if(n){state.act=n.dataset.act; state.sec=0; try{localStorage.setItem("ec-act",state.act)}catch(_){} history.replaceState(null,"","#"+state.act); render(); window.scrollTo(0,0);}
+  else if(t){state.tab=t.dataset.tab; history.replaceState(null,"","#"+(state.tab==="campaign"?state.act:state.tab)); render(); window.scrollTo(0,0);}
+  else if(jp){const el=document.getElementById("sec-"+jp.dataset.jump); if(el) el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});}
+  else if(sc){state.sec=+sc.dataset.sec; render(); }
+  else if(k){const x=k.dataset.k; state.on[x]=!state.on[x]; if(!Object.values(state.on).some(Boolean)) state.on[x]=true; render();}
+});
+render();
 </script>
 </body>
 </html>
