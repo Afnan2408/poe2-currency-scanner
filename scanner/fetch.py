@@ -184,7 +184,9 @@ def main():
         ch = {p["id"]: p for p in det["chaos"]["pairs"]}
         p_ed, p_ec, p_cd = ex["divine"]["rate"], ex["chaos"]["rate"], ch["divine"]["rate"]
         fwd = p_ec * p_cd / p_ed
-        legs = [ex["divine"]["volumePrimaryValue"], ex["chaos"]["volumePrimaryValue"], ch["divine"]["volumePrimaryValue"]]
+        legs = [ex["divine"]["volumePrimaryValue"],
+                min(ex["chaos"]["volumePrimaryValue"], ch["exalted"]["volumePrimaryValue"]),
+                ch["divine"]["volumePrimaryValue"]]
         if fwd >= 1:
             tri = {"route": "Divine > Exalted > Chaos > Divine", "gain": sig(fwd - 1)}
         else:
