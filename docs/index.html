@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PoE2 Currency Scanner</title>
+<meta name="description" content="Price gaps between the Divine, Exalted and Chaos markets for Path of Exile 2 currency. Updated hourly.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500;700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1A1613;--surface:#231E19;--line:#3B332A;--text:#EADFC8;--muted:#B3A68F;--gold:#D6A93E;--verd:#5FB89A;--ox:#E0847A;
+ --display:"IM Fell English","Iowan Old Style",Georgia,serif;--body:"Alegreya",Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+html{background:var(--bg);color-scheme:dark;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 17px/1.45 var(--body);color:var(--text);padding:0 0 max(24px,env(safe-area-inset-bottom))}
+main{max-width:560px;margin:0 auto;padding:16px 16px 8px}
+h1{margin:0;font:400 30px/1.15 var(--display);color:var(--gold)}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.lg{color:var(--muted);font-size:15px;white-space:nowrap}
+.upd{color:var(--muted);font-size:15px;margin:2px 0 12px}
+.bn{border:1px solid #6B2B27;background:#2A1A18;color:var(--ox);border-radius:3px;padding:9px 12px;font-size:15px;margin:0 0 12px}
+.fl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.fl label{display:block;border:1px solid var(--line);border-radius:3px;padding:6px 8px;background:var(--surface)}
+.fl span{display:block;font-size:13px;color:var(--muted)}
+.fl select{width:100%;min-height:32px;background:transparent;color:var(--text);border:0;font:500 17px var(--body);padding:0;outline-offset:3px}
+.tri{border:1px solid var(--gold);border-radius:3px;padding:10px 12px;margin:0 0 14px;background:var(--surface)}
+.tri.thin{border-color:var(--line)}
+.tri .k{font-size:14px;color:var(--muted)}
+.loop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 2px}
+.chain{display:flex;align-items:center;gap:4px;min-width:0}
+.chain img{width:30px;height:30px}
+.chain i{font-style:normal;color:var(--muted)}
+.gain{font:500 22px var(--body);color:var(--verd);white-space:nowrap}
+.cnt{color:var(--muted);font-size:15px;margin:0 0 6px}
+.row{border-top:1px solid var(--line)}
+.row button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;width:100%;padding:10px 0;cursor:pointer;min-height:64px}
+.row button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.row img.ic{width:44px;height:44px}
+.row b{font:500 18px/1.25 var(--body);display:block}
+.row small{display:block;font-size:15px;color:var(--muted);line-height:1.3}
+.gp{font:500 20px var(--body);color:var(--verd);text-align:right}
+.gp.low{color:var(--muted)}
+.det{display:none;margin:0 0 12px;padding:8px 10px;background:var(--surface);border:1px solid var(--line);border-radius:3px}
+.row.on .det{display:block}
+.det table{width:100%;border-collapse:collapse;font-size:15px}
+.det th{font-weight:400;color:var(--muted);text-align:right;padding:2px 0}
+.det th:first-child,.det td:first-child{text-align:left}
+.det td{text-align:right;padding:5px 0}
+.det td:first-child{display:flex;align-items:center;gap:8px}
+.det td img{width:22px;height:22px}
+.det .lo{color:var(--verd)}
+.det .hi{color:var(--gold)}
+.det p{margin:8px 0 0;font-size:14px;color:var(--muted)}
+.empty{border:1px dashed var(--line);border-radius:3px;padding:16px;margin-top:8px}
+.empty b{display:block;font:500 19px var(--body);margin-bottom:2px}
+.empty button{margin-top:10px;min-height:44px;padding:0 16px;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:3px;font:500 16px var(--body);cursor:pointer}
+.note{border-top:1px solid var(--line);margin-top:14px;padding-top:10px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<main>
+ <div class="top"><h1>Currency scanner</h1><span class="lg" id="lg"></span></div>
+ <div class="upd" id="upd">Loading prices</div>
+ <div id="bn"></div>
+ <div class="fl">
+  <label><span>Min volume / hr</span><select id="fv"></select></label>
+  <label><span>Min gap</span><select id="fg"></select></label>
+  <label><span>Sort by</span><select id="fs"></select></label>
+ </div>
+ <div id="tri"></div>
+ <div class="cnt" id="cnt"></div>
+ <div id="list"></div>
+ <div class="note">Gaps use average market prices, so they are signals, not guaranteed profit.</div>
+</main>
+<script>
+const MK={divine:"Divine",exalted:"Exalted",chaos:"Chaos"};
+const VOLS=[0,1,2,5,10,25,50,100], GAPS=[0,5,10,25,50,100], SORTS={gap:"Gap",vol:"Volume",chg:"7 day change"};
+const F=Object.assign({v:5,g:10,s:"gap"},JSON.parse(localStorage.getItem("pcs-f")||"{}"));
+let D=null,S=null,open=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const icon=(id,c)=>`<img class="${c||""}" src="assets/icons/${esc(id)}.png" alt="" width="44" height="44" onerror="this.style.visibility='hidden'">`;
+function num(x){if(x==null)return"-";const a=Math.abs(x);return a>=100?Math.round(x).toLocaleString():a>=10?x.toFixed(1):a>=1?x.toFixed(2):a>=0.01?x.toFixed(3):x.toPrecision(2)}
+function pct(x,sign){if(x==null)return"-";const v=x*100,a=Math.abs(v),t=a>=100?Math.round(v):a>=10?v.toFixed(0):v.toFixed(1);return(sign&&v>0?"+":v<0?"−":"")+String(t).replace("-","")+"%"}
+function ago(t){const m=Math.max(0,Math.round((Date.now()-new Date(t))/60000));return m<2?"just now":m<90?m+" min ago":Math.round(m/60)+" h ago"}
+function fill(sel,vals,cur,fmt){sel.innerHTML=vals.map(v=>`<option value="${v}"${v==cur?" selected":""}>${fmt(v)}</option>`).join("")}
+function save(){localStorage.setItem("pcs-f",JSON.stringify(F))}
+function init(){
+ fill($("fv"),VOLS,F.v,v=>v?v+" Div":"Any");fill($("fg"),GAPS,F.g,v=>v?v+"%":"Any");
+ $("fs").innerHTML=Object.entries(SORTS).map(([k,v])=>`<option value="${k}"${k==F.s?" selected":""}>${v}</option>`).join("");
+ $("fv").onchange=e=>{F.v=+e.target.value;save();render()};$("fg").onchange=e=>{F.g=+e.target.value;save();render()};$("fs").onchange=e=>{F.s=e.target.value;save();render()};
+}
+function route(r){return`Buy with ${MK[r.buy]}, sell for ${MK[r.sell]}`}
+function rowHTML(r){
+ const m=Object.entries(r.mk).sort((a,b)=>a[1][0]-b[1][0]);
+ const chg=r.chg7==null?"":" · 7 d "+pct(r.chg7,true);
+ const tb=m.map(([c,[p,v]])=>`<tr><td>${icon(c)}<span class="${c==r.buy?"lo":c==r.sell?"hi":""}">${MK[c]}${c==r.buy?" (cheapest)":c==r.sell?" (dearest)":""}</span></td><td>${num(p)}</td><td>${num(v)}</td></tr>`).join("");
+ return`<div class="row${open===r.id?" on":""}" data-id="${esc(r.id)}"><button aria-expanded="${open===r.id}">${icon(r.id,"ic")}<span><b>${esc(r.name)}</b><small>${route(r)}</small><small>${num(r.effVol)} Div / hr${chg}</small></span><span class="gp">${pct(r.gap,true)}</span></button>
+ <div class="det"><table><tr><th>Market</th><th>Price in Divine</th><th>Div / hr</th></tr>${tb}</table><p>Gap is the dearest market price over the cheapest. Volume shown is the thinner of those two markets.</p></div></div>`}
+function render(){
+ if(!D)return;
+ const items=D.items.filter(r=>r.id!=="exalted"&&r.id!=="chaos"&&r.gap!=null&&r.effVol>=F.v&&r.gap*100>=F.g);
+ const key={gap:r=>-r.gap,vol:r=>-r.effVol,chg:r=>-(r.chg7??-9)}[F.s];
+ items.sort((a,b)=>key(a)-key(b));
+ const t=D.triangle;
+ if(t){const ids=t.route.split(" > ").map(x=>x.toLowerCase());const thin=t.effVol<F.v;
+  $("tri").innerHTML=`<div class="tri${thin?" thin":""}"><div class="k">Base currencies loop${thin?" (thin market)":""}</div><div class="loop"><span class="chain">${ids.map((c,i)=>`${i?"<i>›</i>":""}${icon(c).replace('width="44" height="44"','width="30" height="30"')}`).join("")}</span><span class="gain">${pct(t.gain,true)}</span></div><div class="k">Thinnest leg trades ${num(t.effVol)} Div / hr</div></div>`}
+ else $("tri").innerHTML="";
+ $("cnt").textContent=items.length+(items.length===1?" signal matches":" signals match")+" your filters";
+ $("list").innerHTML=items.length?items.map(rowHTML).join(""):`<div class="empty"><b>No signals match</b>Lower the minimum volume or gap to see more.<br><button id="rs">Reset filters</button></div>`;
+ const rs=$("rs");if(rs)rs.onclick=()=>{F.v=5;F.g=10;F.s="gap";save();init();render()};
+}
+$("list").addEventListener("click",e=>{const row=e.target.closest(".row");if(!row||!e.target.closest("button"))return;open=open===row.dataset.id?null:row.dataset.id;render();const r=document.querySelector(`.row[data-id="${CSS.escape(row.dataset.id)}"] button`);if(r)r.focus()});
+function head(){
+ if(!D)return;
+ $("lg").textContent=D.league;
+ const age=(Date.now()-new Date(D.generatedAt))/60000;
+ $("upd").textContent="Updated "+ago(D.generatedAt)+", hourly from poe.ninja";
+ let b="";
+ if(S&&S.ok===false)b+=`<div class="bn">The last refresh failed, so these prices may be old. ${esc(S.error||"")}</div>`;
+ else if(age>90)b+=`<div class="bn">Data is ${Math.round(age/60)} h old. The hourly job may be running late.</div>`;
+ $("bn").innerHTML=b;
+}
+async function load(){
+ const q="?t="+Math.floor(Date.now()/600000);
+ try{
+  const [a,b]=await Promise.all([fetch("data/latest.json"+q).then(r=>{if(!r.ok)throw 0;return r.json()}),fetch("data/status.json"+q).then(r=>r.ok?r.json():null).catch(()=>null)]);
+  D=a;S=b;head();render();
+ }catch(e){$("upd").textContent="";$("bn").innerHTML=`<div class="bn">Couldn't load prices. Check your connection and reload.</div>`}
+}
+init();load();setInterval(()=>{if(!document.hidden)load()},600000);
+</script>
+</body>
+</html>
