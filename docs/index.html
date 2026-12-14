@@ -518,12 +518,15 @@ function scanner(){
   function routes(h,A,C){
     const out=[], c0=conv(h,"divine",C); if(!c0)return out; const vh=c0.q;
     const inH=(u,x)=>{const c=conv(u,h,C);return c?x*c.q:0};
-    const hop=(from,to,amt)=>{ if(from===to){const w=Math.floor(amt);return{got:w,used:w,left:amt-w}}
-      const c=conv(from,to,C); if(!c)return null; const got=Math.floor(amt*c.q); return{got,used:got/c.q,left:amt-got/c.q,v:c.v}};
+    // Whole units only: give a whole number, receive a whole number, carry the fractions as leftovers.
+    const hop=(from,to,amt)=>{ const give=Math.floor(amt); if(give<1)return null;
+      if(from===to)return{got:give,used:give,left:amt-give,dust:0,toU:to,v:Infinity};
+      const c=conv(from,to,C); if(!c)return null; const raw=give*c.q, got=Math.floor(raw); if(got<1)return null;
+      return{got,used:give,left:amt-give,dust:raw-got,toU:to,v:c.v}};
     const oth=BASES.filter(x=>x!==h);
     for(const [a,b] of [[oth[0],oth[1]],[oth[1],oth[0]]]){
-      const s1=hop(h,a,A); if(!s1||s1.got<1)continue; const s2=hop(a,b,s1.got); if(!s2||s2.got<1)continue; const s3=hop(b,h,s2.got); if(!s3||s3.got<1)continue;
-      const end=s3.got+s1.left+inH(a,s2.left)+inH(b,s3.left), vol=Math.min(s1.v,s2.v,s3.v);
+      const s1=hop(h,a,A); if(!s1)continue; const s2=hop(a,b,s1.got); if(!s2)continue; const s3=hop(b,h,s2.got); if(!s3)continue;
+      const end=s3.got+s1.left+inH(a,s1.dust+s2.left)+inH(b,s2.dust+s3.left)+s3.dust, vol=Math.min(s1.v,s2.v,s3.v);
       out.push({id:"loop-"+a+b,ret:end/A,cap:0.1*vol/vh,end,steps:[[h,s1.used,a,s1.got],[a,s2.used,b,s2.got],[b,s3.used,h,s3.got]]});
     }
     for(const r of D.items){
@@ -531,14 +534,14 @@ function scanner(){
       let best=null;
       for(const b of ms)for(const s of ms){
         if(b===s)continue;
-        const s1=hop(h,b,A); if(!s1||s1.got<1)continue;
+        const s1=hop(h,b,A); if(!s1)continue;
         const rb=r.mk[b][0]*C.pd[b], rs=r.mk[s][0]*C.pd[s]; if(!(rb>0&&rs>0))continue;
-        const n=Math.floor(s1.got/rb); if(n<1)continue; const bLeft=s1.got-n*rb;
-        const sg=n*rs, sw=Math.floor(sg); if(sw<1)continue; const sLeft=sg-sw;
-        const s2=hop(s,h,sw); if(!s2||s2.got<1)continue;
-        const end=s2.got+s1.left+inH(b,bLeft)+inH(s,sLeft)+inH(s,s2.left);
-        const vol=Math.min(s1.v==null?Infinity:s1.v,r.mk[b][1],r.mk[s][1],s2.v==null?Infinity:s2.v);
-        const o={id:r.id,r,ret:end/A,cap:0.1*vol/vh,end,steps:[[h,s1.used,b,s1.got],[b,n*rb,r.id,n],[r.id,n,s,sw],[s,s2.used,h,s2.got]].filter(x=>x[0]!==x[2])};
+        let n=Math.floor(s1.got/rb); while(n>0&&Math.ceil(n*rb)>s1.got)n--; if(n<1)continue;
+        const pay=Math.ceil(n*rb), bLeft=s1.got-pay, sg=n*rs, sw=Math.floor(sg); if(sw<1)continue;
+        const s2=hop(s,h,sw); if(!s2)continue;
+        const end=s2.got+s1.left+inH(b,s1.dust+bLeft)+inH(s,sg-sw)+inH(s,s2.left)+s2.dust;
+        const vol=Math.min(s1.v,r.mk[b][1],r.mk[s][1],s2.v);
+        const o={id:r.id,r,ret:end/A,cap:0.1*vol/vh,end,steps:[[h,s1.used,b,s1.got],[b,pay,r.id,n],[r.id,n,s,sw],[s,s2.used,h,s2.got]].filter(x=>x[0]!==x[2])};
         if(!best||Math.min(A,o.cap)*(o.ret-1)>Math.min(A,best.cap)*(best.ret-1))best=o;
       }
       if(best)out.push(best);
@@ -546,7 +549,7 @@ function scanner(){
     return out;
   }
   function stepHTML(i,fi,fa,ti,ta,item){
-    const nm=id=>item&&id===item.id?item.name:MK[id];const f=(id,a)=>(item&&id===item.id)||Number.isInteger(a)?Math.round(a).toLocaleString():num(a);
+    const nm=id=>item&&id===item.id?item.name:MK[id];const f=(id,a)=>Math.round(a).toLocaleString();
     return `<li><em>${i}.</em>${ico(fi,26)}<span>Trade <b>${f(fi,fa)}</b> ${e2(nm(fi))} for <b>${f(ti,ta)}</b> ${e2(nm(ti))}</span>${ico(ti,26)}</li>`;
   }
   function plan(){
