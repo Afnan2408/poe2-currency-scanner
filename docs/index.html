@@ -684,7 +684,7 @@ function scanner(){
     rs.sort((x,y)=>((x.ret>1.15)-(y.ret>1.15))||(Math.min(A,y.cap)*(y.ret-1)-Math.min(A,x.cap)*(x.ret-1)));
     const base=rs.filter(o=>!o.r).slice(0,2), gaps=gapRows(A).slice(0,3), ords=orderRows(A).slice(0,5), N=MK[H.c], fw=x=>Math.round(x).toLocaleString();
     const dgAge=SP&&SP.lastHour?` Item gaps use averages from GGG's trade digest for the hour ending ${new Date((SP.lastHour+3600)*1000).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})}.`:"";
-    const age=`<p class="sc-age${ageM>90?" old":""}">Based on prices from ${ago(D.generatedAt)}${ageM>90?", older than expected":""}.${gaps.length?dgAge:""}</p>`;
+    const age=`<p class="sc-age${ageM>90?" old":""}">Based on prices from ${ago(D.generatedAt)}${ageM>90?", older than expected":""}.${gaps.length||ords.length?dgAge:""}</p>`;
     const card=o=>{
       const st=o.steps.filter(x=>!(x[0]===H.c&&x[2]===H.c)).map((x,i)=>stepHTML(i+1,...x,o.r)).join("");
       const fit=A>o.cap?`Fits about ${num(o.cap)} ${N} an hour, so your ${num(A)} takes about ${Math.ceil(A/o.cap)} hours.`:`Fits about ${num(o.cap)} ${N} an hour, enough for all of yours.`;
@@ -692,7 +692,7 @@ function scanner(){
       return `<div class="sc-rt"><div class="sc-rh"><b>${pct(o.ret-1,true)}</b><span>${Math.round(A).toLocaleString()} \u2192 ${Math.round(o.end).toLocaleString()} ${N}</span></div><ol>${st}</ol><div class="sc-rm${o.ret>1.15?" warn":""}">${fit}${quirk}</div></div>`;
     };
     const gap=o=>`<div class="sc-gr">${ico(o.r.id)}<div><span class="nm">${e2(o.r.name)}</span><p>Buy <b>${fw(o.n)}</b> for <b>${fw(o.pay)}</b> ${N}. Sell them for <b>${fw(o.got)}</b> ${MK[o.s]}, worth about <b>${fw(o.worth)}</b> ${N} at the average Divine price.</p><p class="sm">${o.cap<A?"Fits about "+fw(o.cap)+" "+N+" an hour. ":""}${num(o.v)} Div / hr. Test with a small amount first.</p></div><b class="gp">${pct(o.m,true)}</b></div>`;
-    const ord=o=>`<div class="sc-gr">${ico(o.w.id)}<div><span class="nm">${e2(o.w.name)}</span><p>Buy order: <b>${fw(o.pay)}</b> ${N} for <b>${fw(o.n)}</b>. Sell order: <b>${fw(o.n)}</b> for <b>${fw(o.got)}</b> ${N}.</p><p class="sm">Hourly average price ranged ${num(o.w.lo)} to ${num(o.w.hi)} ${N} each over ${o.w.seen} hours. ${o.cap<A?"Fits about "+fw(o.cap)+" "+N+" an hour. ":""}Takes hours to fill and the price can move.</p></div><b class="gp">${pct(o.m,true)}</b></div>`;
+    const ord=o=>`<div class="sc-gr">${ico(o.w.id)}<div><span class="nm">${e2(o.w.name)}</span><p>Buy order: <b>${fw(o.pay)}</b> ${N} for <b>${fw(o.n)}</b> ${e2(o.w.name)}. Sell order: <b>${fw(o.n)}</b> ${e2(o.w.name)} for <b>${fw(o.got)}</b> ${N}.</p><p class="sm">${fw(o.w.vol)} traded an hour. Hourly average price ranged ${num(o.w.lo)} to ${num(o.w.hi)} ${N} each over ${o.w.seen} hours. ${o.cap<A?"Fits about "+fw(o.cap)+" "+N+" an hour. ":""}Takes hours to fill and the price can move.</p></div><b class="gp">${pct(o.m,true)}</b></div>`;
     el.innerHTML=`<h4 class="sc-sub">Buy an item, sell it for another currency</h4>`+(gaps.length?gaps.map(gap).join(""):`<p class="sc-age">No item gap starts from your ${fw(A)} ${N} right now.</p>`)
       +`<h4 class="sc-sub">Orders to check in game</h4>`+(ords.length?ords.map(ord).join("")+`<p class="sc-age">These come from hourly average prices, not the live book. Check the exchange in game before you place them.</p>`:`<p class="sc-age">No price swing worth an order for your ${fw(A)} ${N} right now.</p>`)
       +(base.length?`<h4 class="sc-sub">Between Divine, Exalted and Chaos</h4>`+base.map(card).join(""):`<h4 class="sc-sub">Between Divine, Exalted and Chaos</h4><p class="sc-age">No trade grows your ${fw(A)} ${N} right now.</p>`)+age;
@@ -721,7 +721,8 @@ function scanner(){
       if(!(profit>=1&&m>=0.04))continue;
       out.push({w,n,pay,got,profit,m,cap});
     }
-    return out.sort((x,y)=>y.profit-x.profit);
+    const tier=w=>w.vol>=1000?0:w.vol>=100?1:2;
+    return out.sort((x,y)=>(tier(x.w)-tier(y.w))||(y.profit-x.profit));
   }
   function gapRows(A){
     const pd={divine:1,exalted:D.rates.exalted,chaos:D.rates.chaos}, out=[], items=(SP&&SP.league===D.league&&SP.items)||[];

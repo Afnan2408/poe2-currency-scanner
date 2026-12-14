@@ -185,7 +185,7 @@ def digest_items(hours, last, tracked, skip, pd):
     return out
 
 
-def watch_items(hours, last, allr):
+def watch_items(hours, last, allr, prices, pd):
     """Pairs whose hourly volume-weighted price swung by 8% or more over the last hours.
 
     VWAP is backed by real trades and is not rounded, unlike the hourly lows and highs. The order
@@ -200,19 +200,27 @@ def watch_items(hours, last, allr):
         bs, it, base_first = (a, b, True) if a in BASE_META else (b, a, False)
         if it not in allr:
             continue
-        ser, units = [], []
+        ser, units, bunits = [], [], []
         for t in win:
             r = hrs.get(t)
             if not r or not r.get("vw"):
                 continue
             ser.append(r["vw"] if base_first else 1 / r["vw"])
             units.append(r["vb"] if base_first else r["va"])
-        if len(ser) < 4 or statistics.median(units) < MIN_VALUE_VOL:
+            bunits.append(r["va"] if base_first else r["vb"])
+        # both sides must trade: a side with only a few units an hour makes the average jump on rounding alone
+        if len(ser) < 4 or statistics.median(units) < MIN_VALUE_VOL or statistics.median(bunits) < MIN_VALUE_VOL:
             continue
         rng = max(ser) / min(ser) - 1
         if rng < 0.08 or abs(ser[-1] / ser[0] - 1) >= 0.7 * rng:
             continue
         o = sorted(ser)
+        gran = statistics.median(1 / u + 1 / v for u, v in zip(units, bunits))     # rounding error of one hourly average
+        if gran > (o[-2] / o[1] - 1) / 3:
+            continue
+        ref = prices.get(it)
+        if ref and abs(statistics.median(ser) / pd[bs] / ref - 1) > 0.3:          # disagrees with poe.ninja: likely a wrong match
+            continue
         out.append({"id": it, "name": allr[it]["name"], "b": bs, "lo": sig(o[1]), "hi": sig(o[-2]),
                     "mid": sig(statistics.median(ser)), "rng": sig(rng), "vol": sig(statistics.median(units), 3), "seen": len(ser)})
     out.sort(key=lambda w: -w["vol"])
@@ -281,7 +289,7 @@ def main():
     have_items = False
     if os.path.exists(sp):
         try:
-            have_items = json.load(open(sp, encoding="utf-8")).get("v") == 3
+            have_items = json.load(open(sp, encoding="utf-8")).get("v") == 4
         except ValueError:
             pass
     if fetched == 0 and have_items:
@@ -303,7 +311,8 @@ def main():
     tr = {r["id"]: r for r in tracked if r["id"] not in skip}
     allr = {r["id"]: r for r in tracked + extra if r["id"] not in BASE_META}
     ditems = digest_items(kept_hours, last, tr, skip, pd)
-    watch = watch_items(kept_hours, last, allr)
+    prices = {r["id"]: r["price"] for r in tracked if r.get("price")}
+    watch = watch_items(kept_hours, last, allr, prices, pd)
     icons = {}
     try:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -317,7 +326,7 @@ def main():
     except Exception as e:  # noqa: BLE001
         print("icons skipped:", e)
     result = {"generatedAt": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-              "league": league, "lastHour": last, "unmapped": unmapped, "ambiguous": ambiguous, "pairs": out_pairs, "items": ditems, "watch": watch, "icons": icons, "v": 3}
+              "league": league, "lastHour": last, "unmapped": unmapped, "ambiguous": ambiguous, "pairs": out_pairs, "items": ditems, "watch": watch, "icons": icons, "v": 4}
     with open(os.path.join(DATA, "spreads.json"), "w", encoding="utf-8") as f:
         json.dump(result, f, separators=(",", ":"))
     with open(path, "w", encoding="utf-8") as f:
