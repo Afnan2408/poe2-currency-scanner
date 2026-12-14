@@ -130,6 +130,56 @@ def clean(hours):
             "volB": sig(statistics.median([r["vb"] for _, r in win]), 3)}
 
 
+def digest_items(hours, last, tracked, skip, pd):
+    """Per-market prices for tracked non-base items, from the digest VWAPs of the last WINDOW hours.
+
+    Each item gets mk[base] = [price in Divine, Divine traded per hour], like poe.ninja's markets, plus
+    the direction (cheapest market, dearest market) and how many of the hours agreed on it.
+    """
+    win = [str(last - i * 3600) for i in range(WINDOW)]
+    byit = {}
+    for k, hrs in hours.items():
+        a, b = k.split("|")
+        if (a in pd) == (b in pd):
+            continue
+        bs, it, base_first = (a, b, True) if a in pd else (b, a, False)
+        if it in skip or it not in tracked:
+            continue
+        for t in win:
+            r = hrs.get(t)
+            if not r or not r.get("vw"):
+                continue
+            bpi = r["vw"] if base_first else 1 / r["vw"]           # base units per 1 item
+            pdiv = bpi / pd[bs]
+            vol = (r["vb"] if base_first else r["va"]) * pdiv        # Divine traded per hour
+            byit.setdefault(it, {}).setdefault(bs, {})[t] = (pdiv, vol)
+    out = []
+    for it, m in byit.items():
+        use = {bs: v for bs, v in m.items() if len(v) >= MIN_KEPT}
+        if len(use) < 2:
+            continue
+        mk = {bs: [sig(statistics.median(p for p, _ in v.values())), sig(statistics.median(q for _, q in v.values()))]
+              for bs, v in use.items()}
+        ref = tracked[it].get("price")
+        med = statistics.median(x[0] for x in mk.values())
+        if ref and abs(med / ref - 1) > 0.3:           # digest price disagrees with poe.ninja: likely a wrong match
+            continue
+        votes = {}
+        for t in win:
+            ps = {bs: v[t][0] for bs, v in use.items() if t in v}
+            if len(ps) >= 2:
+                d = (min(ps, key=ps.get), max(ps, key=ps.get))
+                votes[d] = votes.get(d, 0) + 1
+        if not votes:
+            continue
+        d, c = max(votes.items(), key=lambda x: x[1])
+        if c < 4:
+            continue
+        out.append({"id": it, "name": tracked[it]["name"], "mk": mk, "dir": list(d), "cons": c,
+                    "seen": min(len(v) for v in use.values())})
+    return out
+
+
 def main():
     latest = json.load(open(os.path.join(DATA, "latest.json"), encoding="utf-8"))
     league = latest["league"]
@@ -180,7 +230,14 @@ def main():
             break
         h = nxt
         time.sleep(DELAY)
-    if fetched == 0:
+    sp = os.path.join(DATA, "spreads.json")
+    have_items = False
+    if os.path.exists(sp):
+        try:
+            have_items = "items" in json.load(open(sp, encoding="utf-8"))
+        except ValueError:
+            pass
+    if fetched == 0 and have_items:
         print("up to date" if store else "nothing fetched")
         return 0
     cutoff = (last or now_h) - (KEEP_HOURS - 1) * 3600
@@ -194,15 +251,19 @@ def main():
         c = clean(series)
         if c:
             out_pairs[k] = c
+    pd = {"divine": 1.0, **{k: float(v) for k, v in latest["rates"].items()}}
+    skip = {r["id"] for r in latest["items"]} | set(BASE_META)
+    tr = {r["id"]: r for r in tracked if r["id"] not in skip}
+    ditems = digest_items(kept_hours, last, tr, skip, pd)
     result = {"generatedAt": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-              "league": league, "lastHour": last, "unmapped": unmapped, "ambiguous": ambiguous, "pairs": out_pairs}
+              "league": league, "lastHour": last, "unmapped": unmapped, "ambiguous": ambiguous, "pairs": out_pairs, "items": ditems}
     with open(os.path.join(DATA, "spreads.json"), "w", encoding="utf-8") as f:
         json.dump(result, f, separators=(",", ":"))
     with open(path, "w", encoding="utf-8") as f:
         json.dump({"league": league, "lastHour": last,
                    "hours": {k: {t: {a: sig(b, 5) for a, b in r.items()} for t, r in v.items()} for k, v in kept_hours.items()}},
                   f, separators=(",", ":"))
-    print(f"ok league={league} fetched={fetched} lastHour={last} pairs={len(out_pairs)} unmapped={unmapped}")
+    print(f"ok league={league} fetched={fetched} lastHour={last} pairs={len(out_pairs)} items={len(ditems)} unmapped={unmapped}")
     return 0
 
 

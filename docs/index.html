@@ -591,6 +591,7 @@ function scanner(){
     const b=C.bi[Y]&&C.bi[Y].mk[X]; if(b&&b[0]>0)return{q:1/(b[0]*C.pd[X]),v:b[1]};
     return null;
   }
+  let XI=[];
   function routes(h,A,C){
     const out=[], c0=conv(h,"divine",C); if(!c0)return out; const vh=c0.q;
     const inH=(u,x)=>{const c=conv(u,h,C);return c?x*c.q:0};
@@ -605,11 +606,12 @@ function scanner(){
       const end=(A-s1.used)+s3.got, vol=Math.min(s1.v,s2.v,s3.v);
       out.push({id:"loop-"+a+b,ret:end/A,cap:0.1*vol/vh,end,steps:[[h,s1.used,a,s1.got],[a,s2.used,b,s2.got],[b,s3.used,h,s3.got]]});
     }
-    for(const r of D.items){
+    for(const r of XI){
       if(BASES.includes(r.id)||!r.mk)continue; const ms=Object.keys(r.mk); if(ms.length<2)continue;
       let best=null;
       for(const b of ms)for(const s of ms){
         if(b===s)continue;
+        if(r.dg&&(b!==r.dir[0]||s!==r.dir[1]))continue;   // digest items: only the direction most hours agreed on
         const s1=hop(h,b,A); if(!s1)continue;
         const rb=r.mk[b][0]*C.pd[b], rs=r.mk[s][0]*C.pd[s]; if(!(rb>0&&rs>0))continue;
         let n=Math.floor(s1.got/rb); while(n>0&&Math.ceil(n*rb)>s1.got)n--; if(n<1)continue;
@@ -669,10 +671,12 @@ function scanner(){
     const A=Math.floor(parseFloat(String(H.a).replace(/,/g,""))); const ageM=(Date.now()-new Date(D.generatedAt))/60000;
     if(!(A>0)){el.innerHTML=`<p class="sc-age">Enter how many you hold and the best trades appear here.</p>`;return}
     const C={pd:{divine:1,exalted:D.rates.exalted,chaos:D.rates.chaos},bi:{}}; D.items.forEach(r=>{if(r.id==="exalted"||r.id==="chaos")C.bi[r.id]=r});
+    const dgOk=SP&&SP.items&&SP.league===D.league; XI=D.items.concat(dgOk?SP.items.map(r=>Object.assign({dg:true},r)):[]);
     const rs=routes(H.c,A,C).filter(o=>o.ret>1&&o.cap>0&&isFinite(o.ret));
     rs.sort((x,y)=>((x.ret>1.15)-(y.ret>1.15))||(Math.min(A,y.cap)*(y.ret-1)-Math.min(A,x.cap)*(x.ret-1)));
     const top=rs.slice(0,3), N=MK[H.c];
-    const age=`<p class="sc-age${ageM>90?" old":""}">Based on prices from ${ago(D.generatedAt)}${ageM>90?", older than expected":""}.</p>`;
+    const useDg=top.some(o=>o.r&&o.r.dg), dgAge=useDg?` Item routes use averages from GGG's trade digest for the hour ending ${new Date((SP.lastHour+3600)*1000).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})}.`:"";
+    const age=`<p class="sc-age${ageM>90?" old":""}">Based on prices from ${ago(D.generatedAt)}${ageM>90?", older than expected":""}.${dgAge}</p>`;
     if(!top.length){el.innerHTML=`<p class="sc-age">No trade grows your ${Math.round(A).toLocaleString()} ${N} right now.</p>`+age;return}
     el.innerHTML=top.map(o=>{
       const st=o.steps.filter(x=>!(x[0]===H.c&&x[2]===H.c)).map((x,i)=>stepHTML(i+1,...x,o.r)).join("");
