@@ -25,6 +25,11 @@ jobs:
         env:
           SKIP_IF_FRESH_MIN: ${{ github.event_name == 'schedule' && '50' || '' }}
         run: python3 scanner/fetch.py
+      - name: Fetch other item prices
+        continue-on-error: true
+        env:
+          SKIP_IF_FRESH_MIN: ${{ github.event_name == 'schedule' && '50' || '' }}
+        run: python3 scanner/items.py
       - name: Read official exchange digests
         continue-on-error: true
         run: python3 scanner/spreads.py

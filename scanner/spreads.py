@@ -45,10 +45,18 @@ def get(hour):
 
 
 def idmap(items):
-    """metadata id -> our id, for the base currencies and every item we track."""
+    """metadata id -> our id, for the base currencies and every item we track.
+
+    Icon names can be shared by several items (gem levels, rune tiers). Such a name is
+    ambiguous, so it is dropped rather than letting the last item win.
+    """
     m = {meta: cid for cid, meta in BASE_META.items()}
-    by_img = {r["img"]: r["id"] for r in items if r.get("img")}
-    return m, by_img
+    seen = {}
+    for r in items:
+        if r.get("img"):
+            seen.setdefault(r["img"], set()).add(r["id"])
+    by_img = {k: next(iter(v)) for k, v in seen.items() if len(v) == 1}
+    return m, by_img, sum(1 for v in seen.values() if len(v) > 1)
 
 
 def meta_to_id(meta, m, by_img):
@@ -125,7 +133,16 @@ def clean(hours):
 def main():
     latest = json.load(open(os.path.join(DATA, "latest.json"), encoding="utf-8"))
     league = latest["league"]
-    m, by_img = idmap(latest["items"])
+    tracked = list(latest["items"])
+    ip = os.path.join(DATA, "items.json")
+    if os.path.exists(ip):
+        try:
+            it = json.load(open(ip, encoding="utf-8"))
+            if it.get("league") == league:
+                tracked += [r for rows in it["cats"].values() for r in rows]
+        except (ValueError, KeyError):
+            pass
+    m, by_img, ambiguous = idmap(tracked)
     if not by_img:
         print("skip: latest.json has no image names yet")
         return 0
@@ -178,7 +195,7 @@ def main():
         if c:
             out_pairs[k] = c
     result = {"generatedAt": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-              "league": league, "lastHour": last, "unmapped": unmapped, "pairs": out_pairs}
+              "league": league, "lastHour": last, "unmapped": unmapped, "ambiguous": ambiguous, "pairs": out_pairs}
     with open(os.path.join(DATA, "spreads.json"), "w", encoding="utf-8") as f:
         json.dump(result, f, separators=(",", ":"))
     with open(path, "w", encoding="utf-8") as f:

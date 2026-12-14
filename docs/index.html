@@ -177,6 +177,7 @@ h2.act{font:italic 400 34px/1.1 var(--display);margin:0;text-wrap:balance}
 .sc-meta{margin:0 0 12px;color:var(--muted);font-size:16px}
 .sc-bn{border:1px solid var(--oxblood);background:var(--surface);color:var(--oxblood);border-radius:2px;padding:9px 12px;font-size:16px;margin:0 0 12px}
 .sc-fl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.sc-fl .wide{grid-column:1/-1}
 .sc-fl label{display:block;border:1px solid var(--line);border-radius:2px;padding:6px 8px;background:var(--surface)}
 .sc-fl span{display:block;font-size:14px;color:var(--muted)}
 .sc-fl select{width:100%;min-height:32px;background:transparent;color:var(--text);border:0;font:700 17px var(--body);padding:0}
@@ -193,6 +194,8 @@ h2.act{font:italic 400 34px/1.1 var(--display);margin:0;text-wrap:balance}
 .sc-row{border-top:1px solid var(--line)}
 .sc-row>button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;width:100%;padding:10px 0;cursor:pointer;min-height:64px}
 .sc-row>button:focus-visible{outline:2px solid var(--lapis);outline-offset:2px}
+.sc-row.it .sc-gp{color:var(--text)}
+.sc-row.it{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:10px 0;min-height:64px}
 .sc-row img.ic{width:44px;height:44px}
 .sc-row b{font:700 18px/1.25 var(--body);display:block}
 .sc-row small{display:block;font-size:15px;color:var(--muted);line-height:1.3}
@@ -545,14 +548,14 @@ function scanner(){
   <p class="sc-meta" id="sc-meta">Loading prices</p><div id="sc-bn"></div>
   <section class="sc-me"><h3>My currency</h3><div class="sc-mr"><label><span>How many I have</span><input id="sc-ha" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 500"></label><label><span>Currency</span><select id="sc-hc"><option value="exalted">Exalted</option><option value="chaos">Chaos</option><option value="divine">Divine</option></select></label></div><div id="sc-plan"></div><div id="sc-spread"></div></section>
   <h3 class="sc-h3">All market gaps</h3>
-  <div class="sc-fl"><label><span>Min volume / hr</span><select id="sc-fv"></select></label><label><span>Min gap</span><select id="sc-fg"></select></label><label><span>Sort by</span><select id="sc-fs"></select></label></div>
+  <div class="sc-fl"><label class="wide"><span>Category</span><select id="sc-fc"></select></label><label id="sc-lv"><span>Min volume / hr</span><select id="sc-fv"></select></label><label id="sc-lg"><span>Min gap</span><select id="sc-fg"></select></label><label><span>Sort by</span><select id="sc-fs"></select></label></div>
   <div id="sc-tri"></div><div class="sc-cnt" id="sc-cnt"></div><div id="sc-list"></div>
   <p class="sc-note">Gaps use average market prices, so they are signals, not guaranteed profit.</p>`;
 }
 (function(){
   const MK={divine:"Divine",exalted:"Exalted",chaos:"Chaos"}, VOLS=[0,1,2,5,10,25,50,100], GAPS=[0,5,10,25,50,100], SORTS={gap:"Gap",vol:"Volume",chg:"7 day change"};
-  let F={v:5,g:10,s:"gap"}; try{Object.assign(F,JSON.parse(localStorage.getItem("sc-f")||"{}"))}catch(e){}
-  let D=null,S=null,SP=null,open=null,last=0;
+  let F={v:5,g:10,s:"gap",c:"Currency"}; try{Object.assign(F,JSON.parse(localStorage.getItem("sc-f")||"{}"))}catch(e){}
+  let D=null,S=null,SP=null,IT=null,open=null,last=0;
   const g=id=>document.getElementById(id), e2=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const ico=(id,sz)=>`<img ${sz?"":'class="ic" '}src="assets/icons/${e2(id)}.${(D&&D.icons&&D.icons[id])||"png"}" alt="" width="${sz||44}" height="${sz||44}" onerror="if(!this.dataset.w){this.dataset.w=1;this.src=this.src.replace(/\.(png|webp)$/,e=>e==='.png'?'.webp':'.png')}else{this.style.visibility='hidden'}">`;
   function num(x){if(x==null)return"-";const a=Math.abs(x);return a>=100?Math.round(x).toLocaleString():a>=10?x.toFixed(1):a>=1?x.toFixed(2):a>=0.01?x.toFixed(3):x.toPrecision(2)}
@@ -564,7 +567,12 @@ function scanner(){
     g("sc-ha").value=H.a; g("sc-hc").value=H.c;
     g("sc-ha").oninput=e=>{H.a=e.target.value;saveH();both()}; g("sc-hc").onchange=e=>{H.c=e.target.value;saveH();both()};
     fill(g("sc-fv"),VOLS,F.v,v=>v?v+" Div":"Any"); fill(g("sc-fg"),GAPS,F.g,v=>v?v+"%":"Any");
-    g("sc-fs").innerHTML=Object.entries(SORTS).map(([k,v])=>`<option value="${k}"${k==F.s?" selected":""}>${v}</option>`).join("");
+    const cats=["Currency",...(IT&&IT.cats?Object.keys(IT.cats):[])]; if(!cats.includes(F.c))F.c="Currency";
+    g("sc-fc").innerHTML=cats.map(c=>`<option${c==F.c?" selected":""}>${e2(c)}</option>`).join("");
+    g("sc-fc").onchange=e=>{F.c=e.target.value;open=null;save();setup();draw()};
+    const cur=F.c==="Currency"; g("sc-lg").style.display=cur?"":"none";
+    const SS=cur?SORTS:{vol:"Volume",chg:"7 day change",price:"Price"}; if(!SS[F.s])F.s=cur?"gap":"vol";
+    g("sc-fs").innerHTML=Object.entries(SS).map(([k,v])=>`<option value="${k}"${k==F.s?" selected":""}>${v}</option>`).join("");
     g("sc-fv").onchange=e=>{F.v=+e.target.value;save();draw()}; g("sc-fg").onchange=e=>{F.g=+e.target.value;save();draw()}; g("sc-fs").onchange=e=>{F.s=e.target.value;save();draw()};
     g("sc-list").onclick=e=>{const row=e.target.closest(".sc-row");if(!row||!e.target.closest("button"))return;open=open===row.dataset.id?null:row.dataset.id;draw();const b=document.querySelector(`.sc-row[data-id="${CSS.escape(row.dataset.id)}"]>button`);if(b)b.focus()};
   }
@@ -616,11 +624,12 @@ function scanner(){
     }
     return out;
   }
+  function itName(id){if(!IT)return null;for(const k in IT.cats){const r=IT.cats[k].find(x=>x.id===id);if(r)return r.name}return null}
   function spread(){
     const el=g("sc-spread"); if(!el)return;
     const A=Math.floor(parseFloat(String(H.a).replace(/,/g,""))); if(!D||!(A>=1)){el.innerHTML="";return}
     if(!SP||!SP.pairs||SP.league!==D.league){el.innerHTML="";return}
-    const fw=x=>Math.round(x).toLocaleString(), N=MK[H.c], nm=id=>MK[id]||((D.items.find(r=>r.id===id)||{}).name)||id, rows=[];
+    const fw=x=>Math.round(x).toLocaleString(), N=MK[H.c], nm=id=>MK[id]||((D.items.find(r=>r.id===id)||{}).name)||itName(id)||id, rows=[];
     for(const [k,v] of Object.entries(SP.pairs)){
       const [a,b]=k.split("|"); if(a!==H.c&&b!==H.c)continue; const o=a===H.c?b:a;
       const first=a===H.c, lo=first?v.lo:1/v.hi, hi=first?v.hi:1/v.lo, vw=first?v.vw:1/v.vw, volH=first?v.volA:v.volB;
@@ -676,6 +685,7 @@ function scanner(){
     if(!g("sc-list"))return;
     if(!D)return;
     both();
+    if(F.c!=="Currency"&&IT&&IT.cats&&IT.cats[F.c]){ drawItems(); return }
     const items=D.items.filter(r=>r.id!=="exalted"&&r.id!=="chaos"&&r.gap!=null&&r.effVol>=F.v&&r.gap*100>=F.g);
     const key={gap:r=>-r.gap,vol:r=>-r.effVol,chg:r=>-(r.chg7==null?-9:r.chg7)}[F.s]; items.sort((a,b)=>key(a)-key(b));
     const t=D.triangle;
@@ -685,6 +695,14 @@ function scanner(){
     g("sc-cnt").textContent=items.length+(items.length===1?" signal matches":" signals match")+" your filters";
     g("sc-list").innerHTML=items.length?items.map(rowHTML).join(""):`<div class="sc-empty"><b>No signals match</b>Lower the minimum volume or gap to see more.<br><button type="button" id="sc-rs">Reset filters</button></div>`;
     const rs=g("sc-rs"); if(rs) rs.onclick=()=>{F={v:5,g:10,s:"gap"};save();setup();draw()};
+  }
+  function drawItems(){
+    const rows=IT.cats[F.c].filter(r=>r.vol>=F.v);
+    const key={vol:r=>-r.vol,chg:r=>-(r.chg7==null?-9:r.chg7),price:r=>-r.price}[F.s]; rows.sort((a,b)=>key(a)-key(b));
+    const price=p=>{const x=p*D.rates.exalted; if(p>=0.1)return num(p)+" Divine"; if(x>=0.5)return num(x)+" Exalted"; return num(p*D.rates.chaos)+" Chaos"};
+    g("sc-tri").innerHTML="";
+    g("sc-cnt").textContent=rows.length+(rows.length===1?" item matches":" items match")+" your filters";
+    g("sc-list").innerHTML=rows.length?rows.map(r=>`<div class="sc-row it">${ico(r.id)}<span><b>${e2(r.name)}</b><small>${num(r.vol)} Div / hr${r.chg7==null?"":" · 7 d "+pct(r.chg7,true)}</small></span><span class="sc-gp">${price(r.price)}</span></div>`).join(""):`<div class="sc-empty"><b>No items match</b>Lower the minimum volume to see more.</div>`;
   }
   function head(){
     if(!D||!g("sc-meta"))return;
@@ -698,8 +716,9 @@ function scanner(){
     last=Date.now();
     try{
       const q="?t="+Math.floor(Date.now()/600000);
-      const [a,b,c]=await Promise.all([fetch("data/latest.json"+q).then(r=>{if(!r.ok)throw 0;return r.json()}),fetch("data/status.json"+q).then(r=>r.ok?r.json():null).catch(()=>null),fetch("data/spreads.json"+q).then(r=>r.ok?r.json():null).catch(()=>null)]);
-      D=a;S=b;SP=c;head();draw();
+      const [a,b,c,d]=await Promise.all([fetch("data/latest.json"+q).then(r=>{if(!r.ok)throw 0;return r.json()}),fetch("data/status.json"+q).then(r=>r.ok?r.json():null).catch(()=>null),fetch("data/spreads.json"+q).then(r=>r.ok?r.json():null).catch(()=>null),fetch("data/items.json"+q).then(r=>r.ok?r.json():null).catch(()=>null)]);
+      D=a;S=b;SP=c;IT=d&&d.league===a.league?d:null; if(IT)D.icons=Object.assign({},IT.icons,D.icons);
+      setup();head();draw();
     }catch(e){ if(g("sc-meta")){g("sc-meta").textContent="";g("sc-bn").innerHTML=`<div class="sc-bn">Couldn't load prices. Check your connection and reload.</div>`} }
   }
   window.scInit=function(){ setup(); if(D){head();draw()} if(!D||Date.now()-last>600000) load(); };
