@@ -15,6 +15,7 @@ import fetch  # noqa: E402  (shares the rate limiter, icon download and writer)
 
 # poe.ninja category -> label shown on the page. A category that returns no lines is skipped.
 TYPES = {
+    "Currency": "Other currency",
     "Fragments": "Fragments",
     "Essences": "Essences",
     "SoulCores": "Soul cores",
@@ -62,7 +63,7 @@ def main():
         rows = []
         for l in ov.get("lines", []):
             m, v, p = meta.get(l["id"]), l.get("volumePrimaryValue") or 0, l.get("primaryValue")
-            if not m or not p or v < MIN_VOL:
+            if not m or not p or v < MIN_VOL or l["id"] in ("divine", "exalted", "chaos"):
                 continue
             ch = (l.get("sparkline") or {}).get("totalChange")
             rows.append({

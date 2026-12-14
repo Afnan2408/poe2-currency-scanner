@@ -195,6 +195,13 @@ h2.act{font:italic 400 34px/1.1 var(--display);margin:0;text-wrap:balance}
 .sc-row>button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;width:100%;padding:10px 0;cursor:pointer;min-height:64px}
 .sc-row>button:focus-visible{outline:2px solid var(--lapis);outline-offset:2px}
 .sc-sub{font:700 17px var(--body);color:var(--muted);margin:14px 0 6px}
+.sc-gr{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:start;border-top:1px solid var(--line);padding:10px 0}
+.sc-gr img.ic{width:44px;height:44px}
+.sc-gr .nm{display:block;font:700 18px/1.25 var(--body)}
+.sc-gr p{margin:2px 0 0;font-size:16px;line-height:1.35}
+.sc-gr p.sm{font-size:15px;color:var(--muted)}
+.sc-gr b{font-weight:700}
+.sc-gr b.gp{font:700 20px var(--body);color:var(--verdigris);white-space:nowrap}
 .sc-row.it .sc-gp{color:var(--text)}
 .sc-row.it{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:10px 0;min-height:64px}
 .sc-row img.ic{width:44px;height:44px}
@@ -568,11 +575,11 @@ function scanner(){
     g("sc-ha").value=H.a; g("sc-hc").value=H.c;
     g("sc-ha").oninput=e=>{H.a=e.target.value;saveH();both()}; g("sc-hc").onchange=e=>{H.c=e.target.value;saveH();both()};
     fill(g("sc-fv"),VOLS,F.v,v=>v?v+" Div":"Any"); fill(g("sc-fg"),GAPS,F.g,v=>v?v+"%":"Any");
-    const cats=["Currency","Item gaps",...(IT&&IT.cats?Object.keys(IT.cats):[])]; if(!cats.includes(F.c))F.c="Currency";
+    const cats=["Currency",...(IT&&IT.cats?Object.keys(IT.cats):[])]; if(!cats.includes(F.c))F.c="Currency";
     g("sc-fc").innerHTML=cats.map(c=>`<option${c==F.c?" selected":""}>${e2(c)}</option>`).join("");
     g("sc-fc").onchange=e=>{F.c=e.target.value;open=null;save();setup();draw()};
     const cur=F.c==="Currency"; g("sc-lg").style.display=cur?"":"none";
-    const SS=cur?SORTS:F.c==="Item gaps"?{gap:"Profit"}:{vol:"Volume",chg:"7 day change",price:"Price"}; if(!SS[F.s])F.s=cur?"gap":"vol";
+    const SS=cur?SORTS:{vol:"Volume",chg:"7 day change",price:"Price"}; if(!SS[F.s])F.s=cur?"gap":"vol";
     g("sc-fs").innerHTML=Object.entries(SS).map(([k,v])=>`<option value="${k}"${k==F.s?" selected":""}>${v}</option>`).join("");
     g("sc-fv").onchange=e=>{F.v=+e.target.value;save();draw()}; g("sc-fg").onchange=e=>{F.g=+e.target.value;save();draw()}; g("sc-fs").onchange=e=>{F.s=e.target.value;save();draw()};
     g("sc-list").onclick=e=>{const row=e.target.closest(".sc-row");if(!row||!e.target.closest("button"))return;open=open===row.dataset.id?null:row.dataset.id;draw();const b=document.querySelector(`.sc-row[data-id="${CSS.escape(row.dataset.id)}"]>button`);if(b)b.focus()};
@@ -662,7 +669,7 @@ function scanner(){
       ${r.v.moving?`<p class="sm warn">The price is moving as much as the spread, so it may not hold.</p>`:""}</div>`}).join(""):`<p class="sm">No pair with ${N} has a clear spread right now.</p>`;
     el.innerHTML=`<div class="sc-sp"><h4>Buy low, sell high</h4>${body}<p class="sm">From GGG's trade digest for the hour ending ${when}. Gold fees are not included, and both offers may not fill.</p></div>`;
   }
-  function both(){plan();spread();if(F.c==="Item gaps"&&D&&g("sc-list"))drawGaps()}
+  function both(){plan();spread()}
   function stepHTML(i,fi,fa,ti,ta,item){
     const nm=id=>item&&id===item.id?item.name:MK[id];const f=(id,a)=>Math.round(a).toLocaleString();
     return `<li><em>${i}.</em>${ico(fi,26)}<span>Trade <b>${f(fi,fa)}</b> ${e2(nm(fi))} for <b>${f(ti,ta)}</b> ${e2(nm(ti))}</span>${ico(ti,26)}</li>`;
@@ -675,24 +682,23 @@ function scanner(){
     const dgOk=SP&&SP.items&&SP.league===D.league; XI=dgOk?SP.items.map(r=>Object.assign({dg:true},r)):[];   // poe.ninja item routes are hidden: their prices cannot be traded at
     const rs=routes(H.c,A,C).filter(o=>o.ret>1&&o.cap>0&&isFinite(o.ret));
     rs.sort((x,y)=>((x.ret>1.15)-(y.ret>1.15))||(Math.min(A,y.cap)*(y.ret-1)-Math.min(A,x.cap)*(x.ret-1)));
-    const base=rs.filter(o=>!o.r).slice(0,2), thru=rs.filter(o=>o.r).slice(0,3), N=MK[H.c];
-    const dgAge=thru.length?` Item trades use averages from GGG's trade digest for the hour ending ${new Date((SP.lastHour+3600)*1000).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})}.`:"";
-    const age=`<p class="sc-age${ageM>90?" old":""}">Based on prices from ${ago(D.generatedAt)}${ageM>90?", older than expected":""}.${dgAge}</p>`;
-    if(!base.length&&!thru.length){el.innerHTML=`<p class="sc-age">No trade grows your ${Math.round(A).toLocaleString()} ${N} right now.</p>`+age;return}
+    const base=rs.filter(o=>!o.r).slice(0,2), gaps=gapRows(A).slice(0,3), N=MK[H.c], fw=x=>Math.round(x).toLocaleString();
+    const dgAge=SP&&SP.lastHour?` Item gaps use averages from GGG's trade digest for the hour ending ${new Date((SP.lastHour+3600)*1000).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})}.`:"";
+    const age=`<p class="sc-age${ageM>90?" old":""}">Based on prices from ${ago(D.generatedAt)}${ageM>90?", older than expected":""}.${gaps.length?dgAge:""}</p>`;
     const card=o=>{
       const st=o.steps.filter(x=>!(x[0]===H.c&&x[2]===H.c)).map((x,i)=>stepHTML(i+1,...x,o.r)).join("");
       const fit=A>o.cap?`Fits about ${num(o.cap)} ${N} an hour, so your ${num(A)} takes about ${Math.ceil(A/o.cap)} hours.`:`Fits about ${num(o.cap)} ${N} an hour, enough for all of yours.`;
       const quirk=(o.ret>1.15?" Probably a pricing quirk.":"")+(o.r?" Test with a small amount first.":"");
       return `<div class="sc-rt"><div class="sc-rh"><b>${pct(o.ret-1,true)}</b><span>${Math.round(A).toLocaleString()} \u2192 ${Math.round(o.end).toLocaleString()} ${N}</span></div><ol>${st}</ol><div class="sc-rm${o.ret>1.15?" warn":""}">${fit}${quirk}</div></div>`;
     };
-    el.innerHTML=(base.length?`<h4 class="sc-sub">Between Divine, Exalted and Chaos</h4>`+base.map(card).join(""):"")
-      +(thru.length?`<h4 class="sc-sub">Buy an item, sell it in another currency</h4>`+thru.map(card).join(""):`<h4 class="sc-sub">Buy an item, sell it in another currency</h4><p class="sc-age">No item trade grows your ${Math.round(A).toLocaleString()} ${N} right now.</p>`)+age;
+    const gap=o=>`<div class="sc-gr">${ico(o.r.id)}<div><span class="nm">${e2(o.r.name)}</span><p>Buy <b>${fw(o.n)}</b> for <b>${fw(o.pay)}</b> ${N}. Sell them for <b>${fw(o.got)}</b> ${MK[o.s]}, worth <b>${fw(o.worth)}</b> ${N}.</p><p class="sm">${o.cap<A?"Fits about "+fw(o.cap)+" "+N+" an hour. ":""}${num(o.v)} Div / hr. Test with a small amount first.</p></div><b class="gp">${pct(o.m,true)}</b></div>`;
+    el.innerHTML=`<h4 class="sc-sub">Buy an item, sell it for another currency</h4>`+(gaps.length?gaps.map(gap).join(""):`<p class="sc-age">No item gap starts from your ${fw(A)} ${N} right now.</p>`)
+      +(base.length?`<h4 class="sc-sub">Between Divine, Exalted and Chaos</h4>`+base.map(card).join(""):`<h4 class="sc-sub">Between Divine, Exalted and Chaos</h4><p class="sc-age">No trade grows your ${fw(A)} ${N} right now.</p>`)+age;
   }
   function draw(){
     if(!g("sc-list"))return;
     if(!D)return;
     both();
-    if(F.c==="Item gaps"){ drawGaps(); return }
     if(F.c!=="Currency"&&IT&&IT.cats&&IT.cats[F.c]){ drawItems(); return }
     const items=D.items.filter(r=>r.id!=="exalted"&&r.id!=="chaos"&&r.gap!=null&&r.effVol>=F.v&&r.gap*100>=F.g);
     const key={gap:r=>-r.gap,vol:r=>-r.effVol,chg:r=>-(r.chg7==null?-9:r.chg7)}[F.s]; items.sort((a,b)=>key(a)-key(b));
@@ -704,14 +710,12 @@ function scanner(){
     g("sc-list").innerHTML=items.length?items.map(rowHTML).join(""):`<div class="sc-empty"><b>No signals match</b>Lower the minimum volume or gap to see more.<br><button type="button" id="sc-rs">Reset filters</button></div>`;
     const rs=g("sc-rs"); if(rs) rs.onclick=()=>{F={v:5,g:10,s:"gap"};save();setup();draw()};
   }
-  function drawGaps(){
+  function gapRows(A){
     const pd={divine:1,exalted:D.rates.exalted,chaos:D.rates.chaos}, out=[], items=(SP&&SP.league===D.league&&SP.items)||[];
-    const A=Math.floor(parseFloat(String(H.a).replace(/,/g,""))), mine=A>=1, N=MK[H.c], fw=x=>Math.round(x).toLocaleString();
     for(const r of items){
       let best=null;
       for(const b of Object.keys(r.ex||{}))for(const s of Object.keys(r.ex)){
-        if(b===s||(mine&&b!==H.c))continue; const v=Math.min(r.mk[b][1],r.mk[s][1]); if(v<F.v)continue;
-        if(!mine){ const m=(r.ex[s][1]/pd[s])/(r.ex[b][0]/pd[b])-1; if(m>0.02&&(!best||m>best.m))best={r,b,s,m,v}; continue }
+        if(b!==H.c||s===b)continue; const v=Math.min(r.mk[b][1],r.mk[s][1]);
         const cap=0.1*v*pd[H.c], spend=Math.min(A,cap), n=Math.floor(spend/r.ex[b][0]); if(n<1)continue;
         const pay=Math.ceil(n*r.ex[b][0]), got=Math.floor(n*r.ex[s][1]); if(got<1)continue;
         const worth=Math.floor(got*pd[H.c]/pd[s]), profit=worth-pay, m=profit/pay; if(!(profit>=1&&m>0.02))continue;
@@ -719,13 +723,7 @@ function scanner(){
       }
       if(best)out.push(best);
     }
-    out.sort((x,y)=>mine?y.profit-x.profit:y.m-x.m);
-    g("sc-tri").innerHTML="";
-    g("sc-cnt").textContent=out.length+(out.length===1?" item gap":" item gaps")+(mine?" for your "+fw(A)+" "+N:" at tradeable prices");
-    const when=SP&&SP.lastHour?new Date((SP.lastHour+3600)*1000).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"}):"";
-    const row=o=>mine?`<div class="sc-row it">${ico(o.r.id)}<span><b>${e2(o.r.name)}</b><small>Buy <b>${fw(o.n)}</b> for <b>${fw(o.pay)}</b> ${N}. Sell for <b>${fw(o.got)}</b> ${MK[o.s]}, worth <b>${fw(o.worth)}</b> ${N}.</small><small>${o.cap<A?"Fits about "+fw(o.cap)+" "+N+" an hour. ":""}${num(o.v)} Div / hr</small></span><span class="sc-gp">${pct(o.m,true)}</span></div>`
-      :`<div class="sc-row it">${ico(o.r.id)}<span><b>${e2(o.r.name)}</b><small>Buy with ${MK[o.b]}, sell for ${MK[o.s]}</small><small>${num(o.v)} Div / hr</small></span><span class="sc-gp">${pct(o.m,true)}</span></div>`;
-    g("sc-list").innerHTML=(out.length?out.map(row).join(""):`<div class="sc-empty"><b>${mine?"No item gap starts from your "+N+" right now":"No item gap is tradeable right now"}</b>Lower the minimum volume to see thinner ones.</div>`)+`<p class="sc-note">${mine?"Sized to your "+fw(A)+" "+N+", whole amounts only. ":""}Priced at the worse side of each market: you pay the higher price and receive the lower one. From GGG's trade digest for the hour ending ${when}. Test with a small amount first.</p>`;
+    return out.sort((x,y)=>y.profit-x.profit);
   }
   function drawItems(){
     const rows=IT.cats[F.c].filter(r=>r.vol>=F.v);
