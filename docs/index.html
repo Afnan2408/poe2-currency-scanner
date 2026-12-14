@@ -662,7 +662,7 @@ function scanner(){
       ${r.v.moving?`<p class="sm warn">The price is moving as much as the spread, so it may not hold.</p>`:""}</div>`}).join(""):`<p class="sm">No pair with ${N} has a clear spread right now.</p>`;
     el.innerHTML=`<div class="sc-sp"><h4>Buy low, sell high</h4>${body}<p class="sm">From GGG's trade digest for the hour ending ${when}. Gold fees are not included, and both offers may not fill.</p></div>`;
   }
-  function both(){plan();spread()}
+  function both(){plan();spread();if(F.c==="Item gaps"&&D&&g("sc-list"))drawGaps()}
   function stepHTML(i,fi,fa,ti,ta,item){
     const nm=id=>item&&id===item.id?item.name:MK[id];const f=(id,a)=>Math.round(a).toLocaleString();
     return `<li><em>${i}.</em>${ico(fi,26)}<span>Trade <b>${f(fi,fa)}</b> ${e2(nm(fi))} for <b>${f(ti,ta)}</b> ${e2(nm(ti))}</span>${ico(ti,26)}</li>`;
@@ -705,20 +705,27 @@ function scanner(){
     const rs=g("sc-rs"); if(rs) rs.onclick=()=>{F={v:5,g:10,s:"gap"};save();setup();draw()};
   }
   function drawGaps(){
-    const pd={divine:1,exalted:D.rates.exalted,chaos:D.rates.chaos}, out=[];
-    for(const r of (SP&&SP.league===D.league&&SP.items)||[]){
+    const pd={divine:1,exalted:D.rates.exalted,chaos:D.rates.chaos}, out=[], items=(SP&&SP.league===D.league&&SP.items)||[];
+    const A=Math.floor(parseFloat(String(H.a).replace(/,/g,""))), mine=A>=1, N=MK[H.c], fw=x=>Math.round(x).toLocaleString();
+    for(const r of items){
       let best=null;
       for(const b of Object.keys(r.ex||{}))for(const s of Object.keys(r.ex)){
-        if(b===s)continue; const m=(r.ex[s][1]/pd[s])/(r.ex[b][0]/pd[b])-1, v=Math.min(r.mk[b][1],r.mk[s][1]);
-        if(m>0.02&&v>=F.v&&(!best||m>best.m))best={r,b,s,m,v};
+        if(b===s||(mine&&b!==H.c))continue; const v=Math.min(r.mk[b][1],r.mk[s][1]); if(v<F.v)continue;
+        if(!mine){ const m=(r.ex[s][1]/pd[s])/(r.ex[b][0]/pd[b])-1; if(m>0.02&&(!best||m>best.m))best={r,b,s,m,v}; continue }
+        const cap=0.1*v*pd[H.c], spend=Math.min(A,cap), n=Math.floor(spend/r.ex[b][0]); if(n<1)continue;
+        const pay=Math.ceil(n*r.ex[b][0]), got=Math.floor(n*r.ex[s][1]); if(got<1)continue;
+        const worth=Math.floor(got*pd[H.c]/pd[s]), profit=worth-pay, m=profit/pay; if(!(profit>=1&&m>0.02))continue;
+        if(!best||profit>best.profit)best={r,b,s,m,v,n,pay,got,worth,profit,cap};
       }
       if(best)out.push(best);
     }
-    out.sort((x,y)=>y.m-x.m);
+    out.sort((x,y)=>mine?y.profit-x.profit:y.m-x.m);
     g("sc-tri").innerHTML="";
-    g("sc-cnt").textContent=out.length+(out.length===1?" item gap":" item gaps")+" at tradeable prices";
+    g("sc-cnt").textContent=out.length+(out.length===1?" item gap":" item gaps")+(mine?" for your "+fw(A)+" "+N:" at tradeable prices");
     const when=SP&&SP.lastHour?new Date((SP.lastHour+3600)*1000).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"}):"";
-    g("sc-list").innerHTML=(out.length?out.map(o=>`<div class="sc-row it">${ico(o.r.id)}<span><b>${e2(o.r.name)}</b><small>Buy with ${MK[o.b]}, sell for ${MK[o.s]}</small><small>${num(o.v)} Div / hr</small></span><span class="sc-gp">${pct(o.m,true)}</span></div>`).join(""):`<div class="sc-empty"><b>No item gap is tradeable right now</b>Lower the minimum volume to see thinner ones.</div>`)+`<p class="sc-note">Priced at the worse side of each market: you pay the higher price and receive the lower one. From GGG's trade digest for the hour ending ${when}. Test with a small amount first.</p>`;
+    const row=o=>mine?`<div class="sc-row it">${ico(o.r.id)}<span><b>${e2(o.r.name)}</b><small>Buy <b>${fw(o.n)}</b> for <b>${fw(o.pay)}</b> ${N}. Sell for <b>${fw(o.got)}</b> ${MK[o.s]}, worth <b>${fw(o.worth)}</b> ${N}.</small><small>${o.cap<A?"Fits about "+fw(o.cap)+" "+N+" an hour. ":""}${num(o.v)} Div / hr</small></span><span class="sc-gp">${pct(o.m,true)}</span></div>`
+      :`<div class="sc-row it">${ico(o.r.id)}<span><b>${e2(o.r.name)}</b><small>Buy with ${MK[o.b]}, sell for ${MK[o.s]}</small><small>${num(o.v)} Div / hr</small></span><span class="sc-gp">${pct(o.m,true)}</span></div>`;
+    g("sc-list").innerHTML=(out.length?out.map(row).join(""):`<div class="sc-empty"><b>${mine?"No item gap starts from your "+N+" right now":"No item gap is tradeable right now"}</b>Lower the minimum volume to see thinner ones.</div>`)+`<p class="sc-note">${mine?"Sized to your "+fw(A)+" "+N+", whole amounts only. ":""}Priced at the worse side of each market: you pay the higher price and receive the lower one. From GGG's trade digest for the hour ending ${when}. Test with a small amount first.</p>`;
   }
   function drawItems(){
     const rows=IT.cats[F.c].filter(r=>r.vol>=F.v);
