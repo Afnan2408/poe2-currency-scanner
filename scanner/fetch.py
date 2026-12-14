@@ -54,19 +54,23 @@ CDN = "https://web.poecdn.com"      # GGG's image server, same files the game si
 
 
 def ensure_icon(cid, image_path):
-    """Download a currency icon once; never re-download. Failure is not fatal."""
-    dest = os.path.join(ICONS, cid + ".png")
-    if os.path.exists(dest) or not image_path:
+    """Download a currency icon once (PNG or WebP); never re-download. Failure is not fatal."""
+    if not image_path or any(os.path.exists(os.path.join(ICONS, cid + e)) for e in (".png", ".webp")):
         return
     _last_wait()
     try:
-        req = urllib.request.Request(CDN + image_path, headers={"User-Agent": UA})
+        url = image_path if image_path.startswith("http") else CDN + image_path
+        req = urllib.request.Request(url, headers={"User-Agent": UA})
         with urllib.request.urlopen(req, timeout=25) as r:
             body = r.read(200_000)
-        if not body.startswith(b"\x89PNG"):
+        if body.startswith(b"\x89PNG"):
+            ext = ".png"
+        elif body[:4] == b"RIFF" and body[8:12] == b"WEBP":
+            ext = ".webp"
+        else:
             return
         os.makedirs(ICONS, exist_ok=True)
-        with open(dest, "wb") as f:
+        with open(os.path.join(ICONS, cid + ext), "wb") as f:
             f.write(body)
     except Exception:  # noqa: BLE001
         return
@@ -106,7 +110,24 @@ def trend(pairs, perdiv):
     return chg, sum(vols) / len(vols)
 
 
+def fresh_enough():
+    """Skip a scheduled run when the data is already newer than SKIP_IF_FRESH_MIN minutes."""
+    try:
+        mins = float(os.environ.get("SKIP_IF_FRESH_MIN") or 0)
+        if not mins:
+            return False
+        with open(os.path.join("docs", "data", "latest.json"), encoding="utf-8") as f:
+            t = json.load(f)["generatedAt"]
+        age = (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(t.replace("Z", "+00:00"))).total_seconds() / 60
+        return age < mins
+    except Exception:
+        return False
+
+
 def main():
+    if fresh_enough():
+        print("skip: data is fresh")
+        return
     os.makedirs(DATA, exist_ok=True)
     leagues = get(f"{BASE}/leagues")
     cands = [l["id"] for l in leagues]
@@ -176,6 +197,12 @@ def main():
     for cid in ["divine"] + [r["id"] for r in items]:
         if cid in meta:
             ensure_icon(cid, meta[cid].get("image"))
+    icons = {}
+    for cid in ["divine"] + [r["id"] for r in items]:
+        for e in ("png", "webp"):
+            if os.path.exists(os.path.join(ICONS, cid + "." + e)):
+                icons[cid] = e
+                break
 
     # Triangle Div -> Exalted -> Chaos -> Div, using the direct market in each leg.
     tri = None
@@ -196,7 +223,7 @@ def main():
         tri = None
 
     t = now().isoformat().replace("+00:00", "Z")
-    latest = {"generatedAt": t, "league": league, "source": "poe.ninja", "rates": rates,
+    latest = {"generatedAt": t, "league": league, "icons": icons, "source": "poe.ninja", "rates": rates,
               "triangle": tri, "items": items, "skipped": skipped}
     write("latest.json", latest)
 

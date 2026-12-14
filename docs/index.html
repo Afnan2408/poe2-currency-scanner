@@ -142,6 +142,27 @@ h2.act{font:italic 400 34px/1.1 var(--display);margin:0;text-wrap:balance}
 .gi b,.gi2 b,.steps li::before{color:#FFFBF0}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .gi b,:root:not([data-theme="light"]) .gi2 b,:root:not([data-theme="light"]) .steps li::before{color:var(--bg)}}
 :root[data-theme="dark"] .gi b,:root[data-theme="dark"] .gi2 b,:root[data-theme="dark"] .steps li::before{color:var(--bg)}
+.sc-me{border:1px solid var(--gold);border-radius:2px;background:var(--surface);padding:12px;margin:0 0 18px}
+.sc-me h3{font:italic 400 24px/1.1 var(--display);margin:0 0 10px}
+.sc-mr{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:8px}
+.sc-mr label{display:block;border:1px solid var(--line);border-radius:2px;padding:6px 8px;background:var(--bg)}
+.sc-mr span{display:block;font-size:14px;color:var(--muted)}
+.sc-mr input,.sc-mr select{width:100%;min-height:36px;background:transparent;color:var(--text);border:0;font:700 22px var(--body);padding:0}
+.sc-mr select{font-size:18px}
+.sc-mr input:focus-visible,.sc-mr select:focus-visible{outline:2px solid var(--lapis);outline-offset:3px}
+.sc-age{margin:10px 0 0;color:var(--muted);font-size:15px}
+.sc-age.old{color:var(--oxblood)}
+.sc-rt{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+.sc-rh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.sc-rh b{font:700 24px var(--body);color:var(--verdigris)}
+.sc-rh span{font-size:17px;text-align:right}
+.sc-rt ol{list-style:none;margin:8px 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.sc-rt li{display:flex;align-items:center;gap:8px;font-size:17px;line-height:1.3}
+.sc-rt li img{width:26px;height:26px;flex:none}
+.sc-rt li em{font-style:normal;color:var(--muted);min-width:1.1em}
+.sc-rm{font-size:15px;color:var(--muted)}
+.sc-rm.warn{color:var(--oxblood)}
+.sc-h3{font:italic 400 24px/1.1 var(--display);margin:0 0 8px}
 .sc-meta{margin:0 0 12px;color:var(--muted);font-size:16px}
 .sc-bn{border:1px solid var(--oxblood);background:var(--surface);color:var(--oxblood);border-radius:2px;padding:9px 12px;font-size:16px;margin:0 0 12px}
 .sc-fl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px}
@@ -454,6 +475,8 @@ function campaign(){
 function scanner(){
   return `<div class="head"><h2 class="act">Currency scanner</h2></div>
   <p class="sc-meta" id="sc-meta">Loading prices</p><div id="sc-bn"></div>
+  <section class="sc-me"><h3>My currency</h3><div class="sc-mr"><label><span>How many I have</span><input id="sc-ha" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 500"></label><label><span>Currency</span><select id="sc-hc"><option value="exalted">Exalted</option><option value="chaos">Chaos</option><option value="divine">Divine</option></select></label></div><div id="sc-plan"></div></section>
+  <h3 class="sc-h3">All market gaps</h3>
   <div class="sc-fl"><label><span>Min volume / hr</span><select id="sc-fv"></select></label><label><span>Min gap</span><select id="sc-fg"></select></label><label><span>Sort by</span><select id="sc-fs"></select></label></div>
   <div id="sc-tri"></div><div class="sc-cnt" id="sc-cnt"></div><div id="sc-list"></div>
   <p class="sc-note">Gaps use average market prices, so they are signals, not guaranteed profit.</p>`;
@@ -463,13 +486,15 @@ function scanner(){
   let F={v:5,g:10,s:"gap"}; try{Object.assign(F,JSON.parse(localStorage.getItem("sc-f")||"{}"))}catch(e){}
   let D=null,S=null,open=null,last=0;
   const g=id=>document.getElementById(id), e2=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-  const ico=(id,sz)=>`<img ${sz?"":'class="ic" '}src="assets/icons/${e2(id)}.png" alt="" width="${sz||44}" height="${sz||44}" onerror="this.style.visibility='hidden'">`;
+  const ico=(id,sz)=>`<img ${sz?"":'class="ic" '}src="assets/icons/${e2(id)}.${(D&&D.icons&&D.icons[id])||"png"}" alt="" width="${sz||44}" height="${sz||44}" onerror="if(!this.dataset.w){this.dataset.w=1;this.src=this.src.replace(/\.(png|webp)$/,e=>e==='.png'?'.webp':'.png')}else{this.style.visibility='hidden'}">`;
   function num(x){if(x==null)return"-";const a=Math.abs(x);return a>=100?Math.round(x).toLocaleString():a>=10?x.toFixed(1):a>=1?x.toFixed(2):a>=0.01?x.toFixed(3):x.toPrecision(2)}
   function pct(x,sg){if(x==null)return"-";const v=x*100,a=Math.abs(v),t=a>=100?Math.round(a):a>=10?a.toFixed(0):a.toFixed(1);return(v<0?"−":sg&&v>0?"+":"")+t+"%"}
   function ago(t){const m=Math.max(0,Math.round((Date.now()-new Date(t))/60000));return m<2?"just now":m<90?m+" min ago":Math.round(m/60)+" h ago"}
   const save=()=>{try{localStorage.setItem("sc-f",JSON.stringify(F))}catch(e){}};
   function fill(sel,vals,cur,fmt){sel.innerHTML=vals.map(v=>`<option value="${v}"${v==cur?" selected":""}>${fmt(v)}</option>`).join("")}
   function setup(){
+    g("sc-ha").value=H.a; g("sc-hc").value=H.c;
+    g("sc-ha").oninput=e=>{H.a=e.target.value;saveH();plan()}; g("sc-hc").onchange=e=>{H.c=e.target.value;saveH();plan()};
     fill(g("sc-fv"),VOLS,F.v,v=>v?v+" Div":"Any"); fill(g("sc-fg"),GAPS,F.g,v=>v?v+"%":"Any");
     g("sc-fs").innerHTML=Object.entries(SORTS).map(([k,v])=>`<option value="${k}"${k==F.s?" selected":""}>${v}</option>`).join("");
     g("sc-fv").onchange=e=>{F.v=+e.target.value;save();draw()}; g("sc-fg").onchange=e=>{F.g=+e.target.value;save();draw()}; g("sc-fs").onchange=e=>{F.s=e.target.value;save();draw()};
@@ -481,9 +506,63 @@ function scanner(){
     return `<div class="sc-row${open===r.id?" on":""}" data-id="${e2(r.id)}"><button type="button" aria-expanded="${open===r.id}">${ico(r.id)}<span><b>${e2(r.name)}</b><small>Buy with ${MK[r.buy]}, sell for ${MK[r.sell]}</small><small>${num(r.effVol)} Div / hr${chg}</small></span><span class="sc-gp">${pct(r.gap,true)}</span></button>
     <div class="sc-det"><table><tr><th>Market</th><th>Price in Divine</th><th>Div / hr</th></tr>${tb}</table><p>Gap is the dearest market price over the cheapest. Volume shown is the thinner of those two markets.</p></div></div>`;
   }
+  const BASES=["divine","exalted","chaos"];
+  let H={c:"exalted",a:""}; try{Object.assign(H,JSON.parse(localStorage.getItem("sc-h")||"{}"))}catch(e){}
+  const saveH=()=>{try{localStorage.setItem("sc-h",JSON.stringify(H))}catch(e){}};
+  function conv(X,Y,C){
+    if(X===Y)return{q:1,v:Infinity};
+    const a=C.bi[X]&&C.bi[X].mk[Y]; if(a)return{q:a[0]*C.pd[Y],v:a[1]};
+    const b=C.bi[Y]&&C.bi[Y].mk[X]; if(b&&b[0]>0)return{q:1/(b[0]*C.pd[X]),v:b[1]};
+    return null;
+  }
+  function routes(h,A,C){
+    const out=[], c0=conv(h,"divine",C); if(!c0)return out; const vh=c0.q;
+    const oth=BASES.filter(x=>x!==h);
+    for(const [a,b] of [[oth[0],oth[1]],[oth[1],oth[0]]]){
+      const l=[conv(h,a,C),conv(a,b,C),conv(b,h,C)]; if(l.some(x=>!x))continue;
+      const m1=A*l[0].q, m2=m1*l[1].q, end=m2*l[2].q, vol=Math.min(...l.map(x=>x.v));
+      out.push({id:"loop-"+a+b,ret:end/A,cap:0.1*vol/vh,end,steps:[[h,A,a,m1],[a,m1,b,m2],[b,m2,h,end]]});
+    }
+    for(const r of D.items){
+      if(BASES.includes(r.id)||!r.mk)continue; const ms=Object.keys(r.mk); if(ms.length<2)continue;
+      let best=null;
+      for(const b of ms)for(const s of ms){
+        if(b===s)continue; const c1=conv(h,b,C), c2=conv(s,h,C); if(!c1||!c2)continue;
+        const rb=r.mk[b][0]*C.pd[b], rs=r.mk[s][0]*C.pd[s]; if(!(rb>0&&rs>0))continue;
+        const nb=A*c1.q, n=Math.floor(nb/rb); if(n<1)continue; const got=n*rs, end=got*c2.q+(nb-n*rb)/c1.q, vol=Math.min(c1.v,r.mk[b][1],r.mk[s][1],c2.v);
+        const o={id:r.id,r,b,s,ret:end/A,cap:0.1*vol/vh,end,n,nb,got};
+        if(!best||Math.min(A,o.cap)*(o.ret-1)>Math.min(A,best.cap)*(best.ret-1))best=o;
+      }
+      if(best)out.push(best);
+    }
+    return out;
+  }
+  function stepHTML(i,fi,fa,ti,ta,item){
+    const nm=id=>item&&id===item.id?item.name:MK[id];const f=(id,a)=>item&&id===item.id?Math.round(a).toLocaleString():num(a);
+    return `<li><em>${i}.</em>${ico(fi,26)}<span>Trade <b>${f(fi,fa)}</b> ${e2(nm(fi))} for <b>${f(ti,ta)}</b> ${e2(nm(ti))}</span>${ico(ti,26)}</li>`;
+  }
+  function plan(){
+    const el=g("sc-plan"); if(!el||!D)return;
+    const A=parseFloat(String(H.a).replace(/,/g,"")); const ageM=(Date.now()-new Date(D.generatedAt))/60000;
+    if(!(A>0)){el.innerHTML=`<p class="sc-age">Enter how many you hold and the best trades appear here.</p>`;return}
+    const C={pd:{divine:1,exalted:D.rates.exalted,chaos:D.rates.chaos},bi:{}}; D.items.forEach(r=>{if(r.id==="exalted"||r.id==="chaos")C.bi[r.id]=r});
+    const rs=routes(H.c,A,C).filter(o=>o.ret>1&&o.cap>0&&isFinite(o.ret));
+    rs.sort((x,y)=>((x.ret>1.15)-(y.ret>1.15))||(Math.min(A,y.cap)*(y.ret-1)-Math.min(A,x.cap)*(x.ret-1)));
+    const top=rs.slice(0,3), N=MK[H.c];
+    const age=`<p class="sc-age${ageM>90?" old":""}">Based on prices from ${ago(D.generatedAt)}${ageM>90?", older than expected":""}.</p>`;
+    if(!top.length){el.innerHTML=`<p class="sc-age">No trade grows your ${num(A)} ${N} right now.</p>`+age;return}
+    el.innerHTML=top.map(o=>{
+      const st=o.steps?o.steps.map((x,i)=>stepHTML(i+1,...x)).join(""):
+        (o.b!==H.c?stepHTML(1,H.c,A,o.b,o.nb):"")+stepHTML(o.b!==H.c?2:1,o.b,o.nb,o.r.id,o.n,o.r.id?o.r:null)+stepHTML(o.b!==H.c?3:2,o.r.id,o.n,o.s,o.got,o.r)+(o.s!==H.c?stepHTML(o.b!==H.c?4:3,o.s,o.got,H.c,o.end):"");
+      const fit=A>o.cap?`Fits about ${num(o.cap)} ${N} an hour, so your ${num(A)} takes about ${Math.ceil(A/o.cap)} hours.`:`Fits about ${num(o.cap)} ${N} an hour, enough for all of yours.`;
+      const quirk=o.ret>1.15?` Probably a pricing quirk. Test with a small amount first.`:"";
+      return `<div class="sc-rt"><div class="sc-rh"><b>${pct(o.ret-1,true)}</b><span>${num(A)} \u2192 ${num(o.end)} ${N}</span></div><ol>${st}</ol><div class="sc-rm${quirk?" warn":""}">${fit}${quirk}</div></div>`;
+    }).join("")+age;
+  }
   function draw(){
     if(!g("sc-list"))return;
     if(!D)return;
+    plan();
     const items=D.items.filter(r=>r.id!=="exalted"&&r.id!=="chaos"&&r.gap!=null&&r.effVol>=F.v&&r.gap*100>=F.g);
     const key={gap:r=>-r.gap,vol:r=>-r.effVol,chg:r=>-(r.chg7==null?-9:r.chg7)}[F.s]; items.sort((a,b)=>key(a)-key(b));
     const t=D.triangle;
@@ -496,10 +575,10 @@ function scanner(){
   }
   function head(){
     if(!D||!g("sc-meta"))return;
-    g("sc-meta").textContent=D.league+" · updated "+ago(D.generatedAt)+", hourly";
+    g("sc-meta").textContent=D.league+" · updated "+ago(D.generatedAt);
     const age=(Date.now()-new Date(D.generatedAt))/60000; let b="";
     if(S&&S.ok===false) b=`<div class="sc-bn">The last refresh failed, so these prices may be old.</div>`;
-    else if(age>90) b=`<div class="sc-bn">Data is ${Math.round(age/60)} h old. The hourly job may be running late.</div>`;
+    else if(age>90) b=`<div class="sc-bn">Data is ${Math.round(age/60)} h old. The scheduled update may be running late.</div>`;
     g("sc-bn").innerHTML=b;
   }
   async function load(){
