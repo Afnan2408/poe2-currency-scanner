@@ -143,6 +143,13 @@ def main():
     while h <= newest and fetched < MAX_FETCH:
         d = get(h)
         if d is None:
+            if h <= newest - 2 * 3600:      # long past: treat as lost, do not get stuck on it
+                print(f"hour {h} missing, skipping")
+                last = h
+                h += 3600
+                fetched += 1
+                time.sleep(DELAY)
+                continue
             print(f"hour {h} not published yet; stopping")
             break
         fetched += 1
