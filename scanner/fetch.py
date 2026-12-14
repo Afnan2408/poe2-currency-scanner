@@ -177,6 +177,7 @@ def main():
         chg7, vol7 = trend(d["pairs"], perdiv)
         rec = {
             "id": cid, "name": m["name"],
+            "img": os.path.splitext(os.path.basename((meta.get(cid) or {}).get("image") or ""))[0].lower() or None,
             "price": sig(ov_by_id[cid]["primaryValue"]) if cid in ov_by_id else None,
             "vol": sig(ov_by_id[cid].get("volumePrimaryValue")) if cid in ov_by_id else None,
             "chg7": sig(chg7) if chg7 is not None else None,

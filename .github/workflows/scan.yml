@@ -25,6 +25,9 @@ jobs:
         env:
           SKIP_IF_FRESH_MIN: ${{ github.event_name == 'schedule' && '50' || '' }}
         run: python3 scanner/fetch.py
+      - name: Read official exchange digests
+        continue-on-error: true
+        run: python3 scanner/spreads.py
       - name: Save data
         if: always()
         run: |

@@ -162,6 +162,17 @@ h2.act{font:italic 400 34px/1.1 var(--display);margin:0;text-wrap:balance}
 .sc-rt li em{font-style:normal;color:var(--muted);min-width:1.1em}
 .sc-rm{font-size:15px;color:var(--muted)}
 .sc-rm.warn{color:var(--oxblood)}
+.sc-sp{border-top:1px solid var(--line);margin-top:14px;padding-top:10px}
+.sc-sp h4{font:italic 400 22px/1.1 var(--display);margin:0 0 6px}
+.sc-sp .row{border-top:1px solid var(--line);padding:10px 0}
+.sc-sp .row:first-of-type{border-top:0}
+.sc-sp .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.sc-sp .top b{font:700 22px var(--body);color:var(--verdigris)}
+.sc-sp .top span{font-size:17px;text-align:right}
+.sc-sp p{margin:6px 0 0;font-size:17px;line-height:1.35}
+.sc-sp p img{width:24px;height:24px;vertical-align:-6px}
+.sc-sp .sm{font-size:15px;color:var(--muted)}
+.sc-sp .sm.warn{color:var(--oxblood)}
 .sc-h3{font:italic 400 24px/1.1 var(--display);margin:0 0 8px}
 .sc-meta{margin:0 0 12px;color:var(--muted);font-size:16px}
 .sc-bn{border:1px solid var(--oxblood);background:var(--surface);color:var(--oxblood);border-radius:2px;padding:9px 12px;font-size:16px;margin:0 0 12px}
@@ -475,7 +486,7 @@ function campaign(){
 function scanner(){
   return `<div class="head"><h2 class="act">Currency scanner</h2></div>
   <p class="sc-meta" id="sc-meta">Loading prices</p><div id="sc-bn"></div>
-  <section class="sc-me"><h3>My currency</h3><div class="sc-mr"><label><span>How many I have</span><input id="sc-ha" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 500"></label><label><span>Currency</span><select id="sc-hc"><option value="exalted">Exalted</option><option value="chaos">Chaos</option><option value="divine">Divine</option></select></label></div><div id="sc-plan"></div></section>
+  <section class="sc-me"><h3>My currency</h3><div class="sc-mr"><label><span>How many I have</span><input id="sc-ha" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 500"></label><label><span>Currency</span><select id="sc-hc"><option value="exalted">Exalted</option><option value="chaos">Chaos</option><option value="divine">Divine</option></select></label></div><div id="sc-plan"></div><div id="sc-spread"></div></section>
   <h3 class="sc-h3">All market gaps</h3>
   <div class="sc-fl"><label><span>Min volume / hr</span><select id="sc-fv"></select></label><label><span>Min gap</span><select id="sc-fg"></select></label><label><span>Sort by</span><select id="sc-fs"></select></label></div>
   <div id="sc-tri"></div><div class="sc-cnt" id="sc-cnt"></div><div id="sc-list"></div>
@@ -484,7 +495,7 @@ function scanner(){
 (function(){
   const MK={divine:"Divine",exalted:"Exalted",chaos:"Chaos"}, VOLS=[0,1,2,5,10,25,50,100], GAPS=[0,5,10,25,50,100], SORTS={gap:"Gap",vol:"Volume",chg:"7 day change"};
   let F={v:5,g:10,s:"gap"}; try{Object.assign(F,JSON.parse(localStorage.getItem("sc-f")||"{}"))}catch(e){}
-  let D=null,S=null,open=null,last=0;
+  let D=null,S=null,SP=null,open=null,last=0;
   const g=id=>document.getElementById(id), e2=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const ico=(id,sz)=>`<img ${sz?"":'class="ic" '}src="assets/icons/${e2(id)}.${(D&&D.icons&&D.icons[id])||"png"}" alt="" width="${sz||44}" height="${sz||44}" onerror="if(!this.dataset.w){this.dataset.w=1;this.src=this.src.replace(/\.(png|webp)$/,e=>e==='.png'?'.webp':'.png')}else{this.style.visibility='hidden'}">`;
   function num(x){if(x==null)return"-";const a=Math.abs(x);return a>=100?Math.round(x).toLocaleString():a>=10?x.toFixed(1):a>=1?x.toFixed(2):a>=0.01?x.toFixed(3):x.toPrecision(2)}
@@ -494,7 +505,7 @@ function scanner(){
   function fill(sel,vals,cur,fmt){sel.innerHTML=vals.map(v=>`<option value="${v}"${v==cur?" selected":""}>${fmt(v)}</option>`).join("")}
   function setup(){
     g("sc-ha").value=H.a; g("sc-hc").value=H.c;
-    g("sc-ha").oninput=e=>{H.a=e.target.value;saveH();plan()}; g("sc-hc").onchange=e=>{H.c=e.target.value;saveH();plan()};
+    g("sc-ha").oninput=e=>{H.a=e.target.value;saveH();both()}; g("sc-hc").onchange=e=>{H.c=e.target.value;saveH();both()};
     fill(g("sc-fv"),VOLS,F.v,v=>v?v+" Div":"Any"); fill(g("sc-fg"),GAPS,F.g,v=>v?v+"%":"Any");
     g("sc-fs").innerHTML=Object.entries(SORTS).map(([k,v])=>`<option value="${k}"${k==F.s?" selected":""}>${v}</option>`).join("");
     g("sc-fv").onchange=e=>{F.v=+e.target.value;save();draw()}; g("sc-fg").onchange=e=>{F.g=+e.target.value;save();draw()}; g("sc-fs").onchange=e=>{F.s=e.target.value;save();draw()};
@@ -548,6 +559,28 @@ function scanner(){
     }
     return out;
   }
+  function spread(){
+    const el=g("sc-spread"); if(!el)return;
+    const A=parseFloat(String(H.a).replace(/,/g,"")); if(!D||!(A>0)){el.innerHTML="";return}
+    if(!SP||!SP.pairs||SP.league!==D.league){el.innerHTML="";return}
+    const fw=x=>Math.round(x).toLocaleString(), N=MK[H.c], nm=id=>MK[id]||((D.items.find(r=>r.id===id)||{}).name)||id, rows=[];
+    for(const [k,v] of Object.entries(SP.pairs)){
+      const [a,b]=k.split("|"); if(a!==H.c&&b!==H.c)continue; const o=a===H.c?b:a;
+      const first=a===H.c, lo=first?v.lo:1/v.hi, hi=first?v.hi:1/v.lo, vw=first?v.vw:1/v.vw, volH=first?v.volA:v.volB;
+      const spend=Math.min(A,0.1*volH); let n=Math.floor(spend/lo); while(n>0&&Math.ceil(n*lo)>spend)n--; if(n<1)continue;
+      const cost=Math.ceil(n*lo), back=Math.floor(n*hi), profit=back-cost; if(profit<1)continue;
+      rows.push({o,lo,hi,vw,n,cost,back,profit,v,capped:A>spend,cap:0.1*volH});
+    }
+    rows.sort((x,y)=>y.profit-x.profit);
+    const end=new Date((SP.lastHour+3600)*1000), hrsOld=Math.max(0,Math.round((Date.now()-end)/3600000));
+    const when=end.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})+", "+hrsOld+" h ago";
+    const body=rows.length?rows.slice(0,3).map(r=>`<div class="row"><div class="top"><b>${pct(r.profit/r.cost,true)}</b><span>${fw(r.cost)} \u2192 ${fw(r.back)} ${N}</span></div>
+      <p>Buy <b>${fw(r.n)}</b> ${ico(r.o,24)} ${e2(nm(r.o))} at <b>${num(r.lo)}</b> ${N} each or less. Sell at <b>${num(r.hi)}</b> or more.</p>
+      <p class="sm">Average ${num(r.vw)} ${N}. Range seen in ${Math.min(r.v.seenLo,r.v.seenHi)} of ${r.v.of} hours.${r.capped?` About ${num(r.cap)} ${N} of this trades per hour.`:""}</p>
+      ${r.v.moving?`<p class="sm warn">The price is moving as much as the spread, so it may not hold.</p>`:""}</div>`).join(""):`<p class="sm">No pair with ${N} has a clear spread right now.</p>`;
+    el.innerHTML=`<div class="sc-sp"><h4>Buy low, sell high</h4>${body}<p class="sm">From GGG's trade digest for the hour ending ${when}. Gold fees are not included, and both offers may not fill.</p></div>`;
+  }
+  function both(){plan();spread()}
   function stepHTML(i,fi,fa,ti,ta,item){
     const nm=id=>item&&id===item.id?item.name:MK[id];const f=(id,a)=>Math.round(a).toLocaleString();
     return `<li><em>${i}.</em>${ico(fi,26)}<span>Trade <b>${f(fi,fa)}</b> ${e2(nm(fi))} for <b>${f(ti,ta)}</b> ${e2(nm(ti))}</span>${ico(ti,26)}</li>`;
@@ -572,7 +605,7 @@ function scanner(){
   function draw(){
     if(!g("sc-list"))return;
     if(!D)return;
-    plan();
+    both();
     const items=D.items.filter(r=>r.id!=="exalted"&&r.id!=="chaos"&&r.gap!=null&&r.effVol>=F.v&&r.gap*100>=F.g);
     const key={gap:r=>-r.gap,vol:r=>-r.effVol,chg:r=>-(r.chg7==null?-9:r.chg7)}[F.s]; items.sort((a,b)=>key(a)-key(b));
     const t=D.triangle;
@@ -595,8 +628,8 @@ function scanner(){
     last=Date.now();
     try{
       const q="?t="+Math.floor(Date.now()/600000);
-      const [a,b]=await Promise.all([fetch("data/latest.json"+q).then(r=>{if(!r.ok)throw 0;return r.json()}),fetch("data/status.json"+q).then(r=>r.ok?r.json():null).catch(()=>null)]);
-      D=a;S=b;head();draw();
+      const [a,b,c]=await Promise.all([fetch("data/latest.json"+q).then(r=>{if(!r.ok)throw 0;return r.json()}),fetch("data/status.json"+q).then(r=>r.ok?r.json():null).catch(()=>null),fetch("data/spreads.json"+q).then(r=>r.ok?r.json():null).catch(()=>null)]);
+      D=a;S=b;SP=c;head();draw();
     }catch(e){ if(g("sc-meta")){g("sc-meta").textContent="";g("sc-bn").innerHTML=`<div class="sc-bn">Couldn't load prices. Check your connection and reload.</div>`} }
   }
   window.scInit=function(){ setup(); if(D){head();draw()} if(!D||Date.now()-last>600000) load(); };
