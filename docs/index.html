@@ -537,7 +537,7 @@ function scanner(){
     const oth=BASES.filter(x=>x!==h);
     for(const [a,b] of [[oth[0],oth[1]],[oth[1],oth[0]]]){
       const s1=hop(h,a,A); if(!s1)continue; const s2=hop(a,b,s1.got); if(!s2)continue; const s3=hop(b,h,s2.got); if(!s3)continue;
-      const end=s3.got+s1.left+inH(a,s1.dust+s2.left)+inH(b,s2.dust+s3.left)+s3.dust, vol=Math.min(s1.v,s2.v,s3.v);
+      const end=(A-s1.used)+s3.got, vol=Math.min(s1.v,s2.v,s3.v);
       out.push({id:"loop-"+a+b,ret:end/A,cap:0.1*vol/vh,end,steps:[[h,s1.used,a,s1.got],[a,s2.used,b,s2.got],[b,s3.used,h,s3.got]]});
     }
     for(const r of D.items){
@@ -550,7 +550,7 @@ function scanner(){
         let n=Math.floor(s1.got/rb); while(n>0&&Math.ceil(n*rb)>s1.got)n--; if(n<1)continue;
         const pay=Math.ceil(n*rb), bLeft=s1.got-pay, sg=n*rs, sw=Math.floor(sg); if(sw<1)continue;
         const s2=hop(s,h,sw); if(!s2)continue;
-        const end=s2.got+s1.left+inH(b,s1.dust+bLeft)+inH(s,sg-sw)+inH(s,s2.left)+s2.dust;
+        const end=(A-s1.used)+s2.got;
         const vol=Math.min(s1.v,r.mk[b][1],r.mk[s][1],s2.v);
         const o={id:r.id,r,ret:end/A,cap:0.1*vol/vh,end,steps:[[h,s1.used,b,s1.got],[b,pay,r.id,n],[r.id,n,s,sw],[s,s2.used,h,s2.got]].filter(x=>x[0]!==x[2])};
         if(!best||Math.min(A,o.cap)*(o.ret-1)>Math.min(A,best.cap)*(best.ret-1))best=o;
@@ -561,23 +561,36 @@ function scanner(){
   }
   function spread(){
     const el=g("sc-spread"); if(!el)return;
-    const A=parseFloat(String(H.a).replace(/,/g,"")); if(!D||!(A>0)){el.innerHTML="";return}
+    const A=Math.floor(parseFloat(String(H.a).replace(/,/g,""))); if(!D||!(A>=1)){el.innerHTML="";return}
     if(!SP||!SP.pairs||SP.league!==D.league){el.innerHTML="";return}
     const fw=x=>Math.round(x).toLocaleString(), N=MK[H.c], nm=id=>MK[id]||((D.items.find(r=>r.id===id)||{}).name)||id, rows=[];
     for(const [k,v] of Object.entries(SP.pairs)){
       const [a,b]=k.split("|"); if(a!==H.c&&b!==H.c)continue; const o=a===H.c?b:a;
       const first=a===H.c, lo=first?v.lo:1/v.hi, hi=first?v.hi:1/v.lo, vw=first?v.vw:1/v.vw, volH=first?v.volA:v.volB;
-      const spend=Math.min(A,0.1*volH); let n=Math.floor(spend/lo); while(n>0&&Math.ceil(n*lo)>spend)n--; if(n<1)continue;
-      const cost=Math.ceil(n*lo), back=Math.floor(n*hi), profit=back-cost; if(profit<1)continue;
-      rows.push({o,lo,hi,vw,n,cost,back,profit,v,capped:A>spend,cap:0.1*volH});
+      const spend=Math.min(A,Math.floor(0.1*volH)); if(spend<1)continue;
+      let r;
+      if(vw>=1){ // the other currency is dearer: quote prices in the held currency per 1 of it
+        const buy=Math.ceil(lo), sell=Math.floor(hi); if(sell<=buy)continue;
+        const n=Math.floor(spend/buy); if(n<1)continue; const cost=n*buy, back=n*sell;
+        r={o,n,cost,back,profit:back-cost,dear:true,buy,sell,avg:vw};
+      } else {  // the other currency is cheaper: quote how many of it you get for 1 held
+        const buy=Math.floor(1/lo), sell=Math.ceil(1/hi); if(buy<=sell||buy<1||sell<1)continue;
+        const n=spend, back=Math.floor(n*buy/sell); if(back-n<1)continue;
+        r={o,n,cost:n,back,profit:back-n,dear:false,buy,sell,avg:1/vw};
+      }
+      Object.assign(r,{v,capped:A>spend,cap:spend}); rows.push(r);
     }
     rows.sort((x,y)=>y.profit-x.profit);
     const end=new Date((SP.lastHour+3600)*1000), hrsOld=Math.max(0,Math.round((Date.now()-end)/3600000));
     const when=end.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})+", "+hrsOld+" h ago";
-    const body=rows.length?rows.slice(0,3).map(r=>`<div class="row"><div class="top"><b>${pct(r.profit/r.cost,true)}</b><span>${fw(r.cost)} \u2192 ${fw(r.back)} ${N}</span></div>
-      <p>Buy <b>${fw(r.n)}</b> ${ico(r.o,24)} ${e2(nm(r.o))} at <b>${num(r.lo)}</b> ${N} each or less. Sell at <b>${num(r.hi)}</b> or more.</p>
-      <p class="sm">Average ${num(r.vw)} ${N}. Range seen in ${Math.min(r.v.seenLo,r.v.seenHi)} of ${r.v.of} hours.${r.capped?` About ${num(r.cap)} ${N} of this trades per hour.`:""}</p>
-      ${r.v.moving?`<p class="sm warn">The price is moving as much as the spread, so it may not hold.</p>`:""}</div>`).join(""):`<p class="sm">No pair with ${N} has a clear spread right now.</p>`;
+    const body=rows.length?rows.slice(0,3).map(r=>{
+      const O=e2(nm(r.o)), steps=r.dear?
+        `<p>Trade <b>${fw(r.buy)}</b> ${N} or fewer for <b>1</b> ${ico(r.o,24)} ${O}. Then trade <b>1</b> ${O} for <b>${fw(r.sell)}</b> ${N} or more.</p>`:
+        `<p>Trade <b>1</b> ${N} for <b>${fw(r.buy)}</b> ${ico(r.o,24)} ${O} or more. Then trade <b>${fw(r.sell)}</b> ${O} or fewer for <b>1</b> ${N}.</p>`;
+      const avg=r.dear?`${fw(r.avg)} ${N} per ${O}`:`${fw(r.avg)} ${O} per ${N}`;
+      return `<div class="row"><div class="top"><b>${pct(r.profit/r.cost,true)}</b><span>${fw(r.cost)} \u2192 ${fw(r.back)} ${N}</span></div>${steps}
+      <p class="sm">Average ${avg}. Range seen in ${Math.min(r.v.seenLo,r.v.seenHi)} of ${r.v.of} hours.${r.capped?` Fits about ${fw(r.cap)} ${N} an hour.`:""}</p>
+      ${r.v.moving?`<p class="sm warn">The price is moving as much as the spread, so it may not hold.</p>`:""}</div>`}).join(""):`<p class="sm">No pair with ${N} has a clear spread right now.</p>`;
     el.innerHTML=`<div class="sc-sp"><h4>Buy low, sell high</h4>${body}<p class="sm">From GGG's trade digest for the hour ending ${when}. Gold fees are not included, and both offers may not fill.</p></div>`;
   }
   function both(){plan();spread()}
@@ -587,19 +600,19 @@ function scanner(){
   }
   function plan(){
     const el=g("sc-plan"); if(!el||!D)return;
-    const A=parseFloat(String(H.a).replace(/,/g,"")); const ageM=(Date.now()-new Date(D.generatedAt))/60000;
+    const A=Math.floor(parseFloat(String(H.a).replace(/,/g,""))); const ageM=(Date.now()-new Date(D.generatedAt))/60000;
     if(!(A>0)){el.innerHTML=`<p class="sc-age">Enter how many you hold and the best trades appear here.</p>`;return}
     const C={pd:{divine:1,exalted:D.rates.exalted,chaos:D.rates.chaos},bi:{}}; D.items.forEach(r=>{if(r.id==="exalted"||r.id==="chaos")C.bi[r.id]=r});
     const rs=routes(H.c,A,C).filter(o=>o.ret>1&&o.cap>0&&isFinite(o.ret));
     rs.sort((x,y)=>((x.ret>1.15)-(y.ret>1.15))||(Math.min(A,y.cap)*(y.ret-1)-Math.min(A,x.cap)*(x.ret-1)));
     const top=rs.slice(0,3), N=MK[H.c];
     const age=`<p class="sc-age${ageM>90?" old":""}">Based on prices from ${ago(D.generatedAt)}${ageM>90?", older than expected":""}.</p>`;
-    if(!top.length){el.innerHTML=`<p class="sc-age">No trade grows your ${num(A)} ${N} right now.</p>`+age;return}
+    if(!top.length){el.innerHTML=`<p class="sc-age">No trade grows your ${Math.round(A).toLocaleString()} ${N} right now.</p>`+age;return}
     el.innerHTML=top.map(o=>{
       const st=o.steps.filter(x=>!(x[0]===H.c&&x[2]===H.c)).map((x,i)=>stepHTML(i+1,...x,o.r)).join("");
       const fit=A>o.cap?`Fits about ${num(o.cap)} ${N} an hour, so your ${num(A)} takes about ${Math.ceil(A/o.cap)} hours.`:`Fits about ${num(o.cap)} ${N} an hour, enough for all of yours.`;
       const quirk=(o.ret>1.15?" Probably a pricing quirk.":"")+(o.r?" Test with a small amount first.":"");
-      return `<div class="sc-rt"><div class="sc-rh"><b>${pct(o.ret-1,true)}</b><span>${num(A)} \u2192 ${num(o.end)} ${N}</span></div><ol>${st}</ol><div class="sc-rm${o.ret>1.15?" warn":""}">${fit}${quirk}</div></div>`;
+      return `<div class="sc-rt"><div class="sc-rh"><b>${pct(o.ret-1,true)}</b><span>${Math.round(A).toLocaleString()} \u2192 ${Math.round(o.end).toLocaleString()} ${N}</span></div><ol>${st}</ol><div class="sc-rm${o.ret>1.15?" warn":""}">${fit}${quirk}</div></div>`;
     }).join("")+age;
   }
   function draw(){

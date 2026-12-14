@@ -10,6 +10,7 @@ import os
 import statistics
 import sys
 import time
+import urllib.error
 import urllib.request
 
 CX = "https://web.poecdn.com/api/currency-exchange/poe2/{}"
@@ -31,9 +32,16 @@ DELAY = 1.5
 
 
 def get(hour):
+    """Digest for one closed hour, or None when GGG has not published it yet (404 / empty)."""
     req = urllib.request.Request(CX.format(hour), headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=90) as r:
-        return json.loads(r.read())
+    try:
+        with urllib.request.urlopen(req, timeout=90) as r:
+            d = json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return None
+        raise
+    return d if d.get("markets") else None
 
 
 def idmap(items):
@@ -129,8 +137,14 @@ def main():
     start = (last + 3600) if last else now_h - 8 * 3600
     start = max(start, now_h - KEEP_HOURS * 3600)
     fetched, unmapped, h = 0, 0, start
-    while h < now_h and fetched < MAX_FETCH:           # never the current, incomplete hour
+    # Only hours that closed at least 20 minutes ago: an unpublished hour answers 404 with a
+    # one-year cache header, so asking too early could lock in a 404 for that URL.
+    newest = (now_h - 1200) // 3600 * 3600 - 3600
+    while h <= newest and fetched < MAX_FETCH:
         d = get(h)
+        if d is None:
+            print(f"hour {h} not published yet; stopping")
+            break
         fetched += 1
         pairs, un = one_hour(d, league, m, by_img)
         unmapped = un
