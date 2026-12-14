@@ -139,7 +139,7 @@ def main():
     fetched, unmapped, h = 0, 0, start
     # Only hours that closed at least 20 minutes ago: an unpublished hour answers 404 with a
     # one-year cache header, so asking too early could lock in a 404 for that URL.
-    newest = (now_h - 1200) // 3600 * 3600 - 3600
+    newest = (int(time.time()) - 1200 - 3600) // 3600 * 3600   # hour h is closed once now >= h + 3600 + 20 min
     while h <= newest and fetched < MAX_FETCH:
         d = get(h)
         if d is None:
