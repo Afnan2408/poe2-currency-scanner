@@ -567,11 +567,11 @@ function scanner(){
     g("sc-ha").value=H.a; g("sc-hc").value=H.c;
     g("sc-ha").oninput=e=>{H.a=e.target.value;saveH();both()}; g("sc-hc").onchange=e=>{H.c=e.target.value;saveH();both()};
     fill(g("sc-fv"),VOLS,F.v,v=>v?v+" Div":"Any"); fill(g("sc-fg"),GAPS,F.g,v=>v?v+"%":"Any");
-    const cats=["Currency",...(IT&&IT.cats?Object.keys(IT.cats):[])]; if(!cats.includes(F.c))F.c="Currency";
+    const cats=["Currency","Item gaps",...(IT&&IT.cats?Object.keys(IT.cats):[])]; if(!cats.includes(F.c))F.c="Currency";
     g("sc-fc").innerHTML=cats.map(c=>`<option${c==F.c?" selected":""}>${e2(c)}</option>`).join("");
     g("sc-fc").onchange=e=>{F.c=e.target.value;open=null;save();setup();draw()};
     const cur=F.c==="Currency"; g("sc-lg").style.display=cur?"":"none";
-    const SS=cur?SORTS:{vol:"Volume",chg:"7 day change",price:"Price"}; if(!SS[F.s])F.s=cur?"gap":"vol";
+    const SS=cur?SORTS:F.c==="Item gaps"?{gap:"Profit"}:{vol:"Volume",chg:"7 day change",price:"Price"}; if(!SS[F.s])F.s=cur?"gap":"vol";
     g("sc-fs").innerHTML=Object.entries(SS).map(([k,v])=>`<option value="${k}"${k==F.s?" selected":""}>${v}</option>`).join("");
     g("sc-fv").onchange=e=>{F.v=+e.target.value;save();draw()}; g("sc-fg").onchange=e=>{F.g=+e.target.value;save();draw()}; g("sc-fs").onchange=e=>{F.s=e.target.value;save();draw()};
     g("sc-list").onclick=e=>{const row=e.target.closest(".sc-row");if(!row||!e.target.closest("button"))return;open=open===row.dataset.id?null:row.dataset.id;draw();const b=document.querySelector(`.sc-row[data-id="${CSS.escape(row.dataset.id)}"]>button`);if(b)b.focus()};
@@ -689,6 +689,7 @@ function scanner(){
     if(!g("sc-list"))return;
     if(!D)return;
     both();
+    if(F.c==="Item gaps"){ drawGaps(); return }
     if(F.c!=="Currency"&&IT&&IT.cats&&IT.cats[F.c]){ drawItems(); return }
     const items=D.items.filter(r=>r.id!=="exalted"&&r.id!=="chaos"&&r.gap!=null&&r.effVol>=F.v&&r.gap*100>=F.g);
     const key={gap:r=>-r.gap,vol:r=>-r.effVol,chg:r=>-(r.chg7==null?-9:r.chg7)}[F.s]; items.sort((a,b)=>key(a)-key(b));
@@ -699,6 +700,22 @@ function scanner(){
     g("sc-cnt").textContent=items.length+(items.length===1?" signal matches":" signals match")+" your filters";
     g("sc-list").innerHTML=items.length?items.map(rowHTML).join(""):`<div class="sc-empty"><b>No signals match</b>Lower the minimum volume or gap to see more.<br><button type="button" id="sc-rs">Reset filters</button></div>`;
     const rs=g("sc-rs"); if(rs) rs.onclick=()=>{F={v:5,g:10,s:"gap"};save();setup();draw()};
+  }
+  function drawGaps(){
+    const pd={divine:1,exalted:D.rates.exalted,chaos:D.rates.chaos}, out=[];
+    for(const r of (SP&&SP.league===D.league&&SP.items)||[]){
+      let best=null;
+      for(const b of Object.keys(r.ex||{}))for(const s of Object.keys(r.ex)){
+        if(b===s)continue; const m=(r.ex[s][1]/pd[s])/(r.ex[b][0]/pd[b])-1, v=Math.min(r.mk[b][1],r.mk[s][1]);
+        if(m>0.02&&v>=F.v&&(!best||m>best.m))best={r,b,s,m,v};
+      }
+      if(best)out.push(best);
+    }
+    out.sort((x,y)=>y.m-x.m);
+    g("sc-tri").innerHTML="";
+    g("sc-cnt").textContent=out.length+(out.length===1?" item gap":" item gaps")+" at tradeable prices";
+    const when=SP&&SP.lastHour?new Date((SP.lastHour+3600)*1000).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"}):"";
+    g("sc-list").innerHTML=(out.length?out.map(o=>`<div class="sc-row it">${ico(o.r.id)}<span><b>${e2(o.r.name)}</b><small>Buy with ${MK[o.b]}, sell for ${MK[o.s]}</small><small>${num(o.v)} Div / hr</small></span><span class="sc-gp">${pct(o.m,true)}</span></div>`).join(""):`<div class="sc-empty"><b>No item gap is tradeable right now</b>Lower the minimum volume to see thinner ones.</div>`)+`<p class="sc-note">Priced at the worse side of each market: you pay the higher price and receive the lower one. From GGG's trade digest for the hour ending ${when}. Test with a small amount first.</p>`;
   }
   function drawItems(){
     const rows=IT.cats[F.c].filter(r=>r.vol>=F.v);
