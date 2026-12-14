@@ -325,7 +325,7 @@ const ACT_SECTIONS={
    {t:"Blood Sacrifice",d:"Aggorat. +2 passive and weapon swap points."},
    {t:"Ignagduk, the Bog Witch",d:"Azak Bog. +30 Spirit and an uncut spirit gem. Do not miss her."},
    {t:"Blackjaw, the Remnant",d:"Jiquani's Machinarium. A permanent +10% Fire Resistance."},
-   {t:"Venom Draught",d:"Take the Corpse-snake Venom from the Venom Crypts to Servi. Choose 25% stun threshold, 30% elemental ailment threshold or 25% mana regeneration. You cannot change it."},
+   {t:"Venom Draught",d:"Take the Corpse-snake Venom from the Venom Crypts to Servi. Choose 25% stun threshold, 30% elemental ailment threshold or 25% mana regeneration. You can change the choice later on the Passive Skill screen."},
    {t:"Trial of Chaos",d:"Xyclucian, the Chimera, in the Chimeral Wetlands drops the Chimeral Ultimatum for your Ascendancy."}
   ]},
   {tab:"Zones",items:[
@@ -436,10 +436,67 @@ const ACT_SECTIONS={
  ]
 };
 const GENERAL_SECTIONS=[{tab:"Tips",items:GENERAL},{tab:"Currency",items:CURRENCY}];
-const ACT_FACTS={
- "act-5":[{k:"confirmed",t:"New endgame of the story",d:"Acts 5 and 6 return you to Oriath to end the Twilight Order and the Beast. Area and boss lists are not written here yet.",s:["notes"]}],
- "act-6":[{k:"confirmed",t:"Over 120 new base items",d:"Acts 5 and 6 together add base item types with new art. Watch for early upgrades there.",s:["notes"]}]
-};
+ACT_SECTIONS["act-5"]=[
+  {tab:"Rewards",items:[
+   {t:"Restoring the Supply",d:"The Cisterns. Destroy the Roach Nests on the Waterwheel, then drink the Mysterious Vial Elwynian gives you in the Hideaway. Permanent 5% increased maximum Life."},
+   {t:"Dear Veronica",d:"Kill Thrax in the Grand Arena, pick up Veronica and bring her to the Hideaway. Cedrus or Elwynian gives a Book of Specialisation for +2 weapon set passive points."},
+   {t:"The Blighted",d:"Blighted Crypt, off the Hallowed Tombs. Destroy the Heart of the Blight and consume the Gemcrust Skull for +40 Spirit and a level 14 uncut skill gem. It is the only Spirit in the act."},
+   {t:"Pleasure and Pain",d:"Den of Pleasure, off the Fallen Estates. Kill Armando in the Theater of Flesh and read his Book of Specialisation for +2 weapon set passive points."},
+   {t:"No choices",d:"Every reward in this act is a flat bonus, and all of them sit in optional areas. Do not skip the three side areas."}
+  ]},
+  {tab:"Zones",items:[
+   {t:"Getting here",d:"Act 5 opens after Tavakai. Sail from Kingsmarch to Oriath Harbour. There are no Interludes between Act 4 and Act 5."},
+   {t:"Oriath Harbour and the Slums",d:"Levels 54. Kill the rare Admiral for the key to the chest on The Fair Marylene. Free Cedrus, then kill Odyg before he reports the Hideaway. The Slums have no waypoint, so go straight to the Cisterns."},
+   {t:"The Cisterns and Plaza of Patrons",d:"Levels 55. Kill the Vermin Lord on the way to the Plaza. Summon Cedrus in the Plaza to start Dear Veronica."},
+   {t:"Grand Arena",d:"Level 56, optional. Short dead end with Thrax at the end. Worth the points."},
+   {t:"Eternal Pantheon",d:"Level 56. Solve the Ring of Statues for a chest, then find the Temple of Innocence. Phanos is optional."},
+   {t:"Statue puzzle",d:"Using a statue flips its staff and the two next to it. Three lowered in a row: use the middle one. One statue lowered: use it, skip one, use two, skip one, use two."},
+   {t:"Hallowed Tombs to Fallen Estates",d:"Levels 56 to 58. The Hallowed Tombs lead to the Blighted Crypt. Gardens of Cecilia have no boss. The Fallen Estates lead to the Den of Pleasure."},
+   {t:"Estate of the High Templar",d:"Level 58. Collect the four Busts and place them on the plinths in the Dining Hall, then kill Siro."},
+   {t:"Undercroft to Square of the Saviour",d:"Levels 58 to 60. Undercroft, Cradle of the Nine (Paulius), Procession Hall (Nero), Noble Terraces (Magnus, then pull the lever for the Sea Gate), Square of the Saviour (Lumerius)."}
+  ]},
+  {tab:"Currency",items:[
+   {t:"Uncut gem",d:"The Blighted quest gives a level 14 uncut skill gem."},
+   {t:"Rogue's Markers",d:"Armando in the Den of Pleasure also gives 5 Rogue's Markers."},
+   {t:"Marked chests",d:"The Fair Marylene (Admiral's key), Rafe's Confession in the Cisterns, the Ring of Statues, Cemetery Block in the Hallowed Tombs, Wine Cellar in the Fallen Estates, Oriana's Office in the Cradle of the Nine and the Twilight Bureaus before the last fight."},
+   {t:"Rafe",d:"The Deranged Man in the Undercroft points to the Blighted Crypt, the Den of Pleasure and his stash. Skip him if you have done those."}
+  ]},
+  {tab:"Final boss",items:[
+   {t:"Lumerius, the Saviour",d:"Square of the Saviour, level 60. The hardest fight of the act. His flying second phase kills many characters."},
+   {t:"Resistances",d:"Cap fire and lightning before you go in. Cold resistance helps against Magnus on the way."},
+   {t:"Nero",d:"He has 90% lightning resistance, so a lightning build will find him slow."},
+   {t:"Spirit",d:"Spend the +40 Spirit on a second Spirit gem before the last fights."},
+   {t:"Siro and Paulius",d:"Both are required bosses. Siro is next hardest after Lumerius."}
+  ]}
+];
+ACT_SECTIONS["act-6"]=[
+  {tab:"Rewards",items:[
+   {t:"Oriana, the Fractured",d:"Oriana's Dream, Church of the Fractured. +2 weapon set passive points."},
+   {t:"Doryani after the Beast",d:"Kill the Beast, then travel to the Ziggurat Refuge and speak to Doryani for the last +2 weapon set passive points. They are easy to miss."},
+   {t:"Nothing else permanent",d:"No Spirit, resistance or choice in this act. The whole campaign gives 24 weapon set passive points and 100 Spirit."}
+  ]},
+  {tab:"Zones",items:[
+   {t:"Getting here",d:"Act 6 starts when Lumerius dies. You arrive in All That Remains. Talk to the Hooded One to begin The Edge of Oblivion."},
+   {t:"Corrupted Expanse",d:"Level 61. Explore until you meet the Hooded One. The three dreams open from here and can be done in any order."},
+   {t:"The three dreams",d:"Level 61. Asala's, Doryani's and Tavakai's Dreams. In each, kill the boss, open the Cocoon and speak to your ally. Do first the one whose element you resist best."},
+   {t:"Oriana's Dream",d:"Level 63. Needs all three dreams cleared. Find Oriana, then kill her in the Church of the Fractured."},
+   {t:"Domain of the Beast",d:"Level 64. Open the Essence crystals on the way to upgrade your gear before the last fight."},
+   {t:"Nexus of Nightmare",d:"Level 64. The Beast. Open the strongboxes after it dies."},
+   {t:"The Ziggurat Refuge",d:"The endgame town in Utzaal, reached from the World Map. The Atlas starts here."}
+  ]},
+  {tab:"Currency",items:[
+   {t:"Essence crystals",d:"In the Domain of the Beast. Use them before the Beast."},
+   {t:"Strongboxes",d:"Open the ones in the Nexus of Nightmare after the Beast dies."},
+   {t:"Kaladi",d:"Free Kaladi, the Water Priestess in Asala's Dream if you like."}
+  ]},
+  {tab:"Final boss",items:[
+   {t:"The Beast",d:"Nexus of Nightmare, level 64. Three phases. It uses fire, cold and lightning, so bring all three resistances capped and full flasks."},
+   {t:"Oriana first",d:"Oriana is the real test before it. Same advice: capped resistances, full flasks."},
+   {t:"Asala",d:"Switches between sword, spear and bow. Nearly all cold damage. She takes extra lightning damage."},
+   {t:"Doryani",d:"Lightning and fire. Lightning builds find him tougher. Cold and physical builds have an easier time."},
+   {t:"Tavakai",d:"Mostly physical. Dream version of the Act 4 boss with new attacks."}
+  ]}
+];
 const TABS=[
  {id:"campaign",label:"Campaign",icon:'<path d="M5 20V5l7 3 7-3v15l-7-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'},
  {id:"scanner",label:"Scanner",icon:'<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v10M9.5 9.5c0-1 1-1.6 2.5-1.6s2.5.6 2.5 1.6-1 1.4-2.5 1.8-2.5.8-2.5 1.8 1 1.6 2.5 1.6 2.5-.6 2.5-1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>'},
