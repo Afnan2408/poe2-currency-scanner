@@ -185,10 +185,52 @@ def digest_items(hours, last, tracked, skip, pd):
     return out
 
 
+def watch_items(hours, last, allr):
+    """Pairs whose hourly volume-weighted price swung by 8% or more over the last hours.
+
+    VWAP is backed by real trades and is not rounded, unlike the hourly lows and highs. The order
+    prices are the second-lowest and second-highest hourly VWAP, so they sit inside the range.
+    """
+    win = [str(last - i * 3600) for i in range(WINDOW - 1, -1, -1)]     # oldest first
+    out = []
+    for k, hrs in hours.items():
+        a, b = k.split("|")
+        if (a in BASE_META) == (b in BASE_META):
+            continue
+        bs, it, base_first = (a, b, True) if a in BASE_META else (b, a, False)
+        if it not in allr:
+            continue
+        ser, units = [], []
+        for t in win:
+            r = hrs.get(t)
+            if not r or not r.get("vw"):
+                continue
+            ser.append(r["vw"] if base_first else 1 / r["vw"])
+            units.append(r["vb"] if base_first else r["va"])
+        if len(ser) < 4 or statistics.median(units) < MIN_VALUE_VOL:
+            continue
+        rng = max(ser) / min(ser) - 1
+        if rng < 0.08 or abs(ser[-1] / ser[0] - 1) >= 0.7 * rng:
+            continue
+        o = sorted(ser)
+        out.append({"id": it, "name": allr[it]["name"], "b": bs, "lo": sig(o[1]), "hi": sig(o[-2]),
+                    "mid": sig(statistics.median(ser)), "rng": sig(rng), "vol": sig(statistics.median(units), 3), "seen": len(ser)})
+    out.sort(key=lambda w: -w["vol"])
+    return out[:80]
+
+
 def main():
     latest = json.load(open(os.path.join(DATA, "latest.json"), encoding="utf-8"))
     league = latest["league"]
-    tracked = list(latest["items"])
+    tracked, extra = list(latest["items"]), []
+    mp = os.path.join(DATA, "itemmap.json")
+    if os.path.exists(mp):
+        try:
+            im = json.load(open(mp, encoding="utf-8"))
+            if im.get("league") == league:
+                extra = im["items"]
+        except (ValueError, KeyError):
+            pass
     ip = os.path.join(DATA, "items.json")
     if os.path.exists(ip):
         try:
@@ -197,7 +239,7 @@ def main():
                 tracked += [r for rows in it["cats"].values() for r in rows]
         except (ValueError, KeyError):
             pass
-    m, by_img, ambiguous = idmap(tracked)
+    m, by_img, ambiguous = idmap(tracked + extra)
     if not by_img:
         print("skip: latest.json has no image names yet")
         return 0
@@ -239,7 +281,7 @@ def main():
     have_items = False
     if os.path.exists(sp):
         try:
-            have_items = json.load(open(sp, encoding="utf-8")).get("v") == 2
+            have_items = json.load(open(sp, encoding="utf-8")).get("v") == 3
         except ValueError:
             pass
     if fetched == 0 and have_items:
@@ -259,16 +301,30 @@ def main():
     pd = {"divine": 1.0, **{k: float(v) for k, v in latest["rates"].items()}}
     skip = {r["id"] for r in latest["items"]} | set(BASE_META)
     tr = {r["id"]: r for r in tracked if r["id"] not in skip}
+    allr = {r["id"]: r for r in tracked + extra if r["id"] not in BASE_META}
     ditems = digest_items(kept_hours, last, tr, skip, pd)
+    watch = watch_items(kept_hours, last, allr)
+    icons = {}
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import fetch
+        for w in watch:
+            fetch.ensure_icon(w["id"], (allr.get(w["id"]) or {}).get("image"))
+            for e in ("png", "webp"):
+                if os.path.exists(os.path.join(fetch.ICONS, w["id"] + "." + e)):
+                    icons[w["id"]] = e
+                    break
+    except Exception as e:  # noqa: BLE001
+        print("icons skipped:", e)
     result = {"generatedAt": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-              "league": league, "lastHour": last, "unmapped": unmapped, "ambiguous": ambiguous, "pairs": out_pairs, "items": ditems, "v": 2}
+              "league": league, "lastHour": last, "unmapped": unmapped, "ambiguous": ambiguous, "pairs": out_pairs, "items": ditems, "watch": watch, "icons": icons, "v": 3}
     with open(os.path.join(DATA, "spreads.json"), "w", encoding="utf-8") as f:
         json.dump(result, f, separators=(",", ":"))
     with open(path, "w", encoding="utf-8") as f:
         json.dump({"league": league, "lastHour": last,
                    "hours": {k: {t: {a: sig(b, 5) for a, b in r.items()} for t, r in v.items()} for k, v in kept_hours.items()}},
                   f, separators=(",", ":"))
-    print(f"ok league={league} fetched={fetched} lastHour={last} pairs={len(out_pairs)} items={len(ditems)} unmapped={unmapped}")
+    print(f"ok league={league} fetched={fetched} lastHour={last} pairs={len(out_pairs)} items={len(ditems)} watch={len(watch)} unmapped={unmapped}")
     return 0
 
 

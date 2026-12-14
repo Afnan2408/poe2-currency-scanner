@@ -52,7 +52,7 @@ def main():
         return 0
     latest = json.load(open(os.path.join(fetch.DATA, "latest.json"), encoding="utf-8"))
     league = latest["league"]
-    cats, icons, got = {}, {}, 0
+    cats, icons, got, imap = {}, {}, 0, {}
     for t, label in TYPES.items():
         try:
             ov = fetch.get(f"{fetch.BASE}/exchange/current/overview?league={urllib.parse.quote(league)}&type={t}")
@@ -62,6 +62,10 @@ def main():
         meta = {i["id"]: i for i in ov.get("items", [])}
         rows = []
         for l in ov.get("lines", []):
+            m0 = meta.get(l["id"])
+            if m0 and l.get("primaryValue") and l["id"] not in ("divine", "exalted", "chaos"):
+                imap[l["id"]] = {"id": l["id"], "name": m0["name"], "cat": label,                                  "img": os.path.splitext(os.path.basename(m0.get("image") or ""))[0].lower() or None,
+                                 "image": m0.get("image")}
             m, v, p = meta.get(l["id"]), l.get("volumePrimaryValue") or 0, l.get("primaryValue")
             if not m or not p or v < MIN_VOL or l["id"] in ("divine", "exalted", "chaos"):
                 continue
@@ -88,6 +92,14 @@ def main():
     if not cats:
         print("no categories returned data; keeping the old file")
         return 1
+    new_map = {"league": league, "items": sorted(imap.values(), key=lambda r: r["id"])}
+    mp = os.path.join(fetch.DATA, "itemmap.json")
+    try:
+        same = json.load(open(mp, encoding="utf-8")) == new_map
+    except (OSError, ValueError):
+        same = False
+    if not same:                    # no price in it, so it only changes when the item list changes
+        fetch.write("itemmap.json", new_map)
     fetch.write("items.json", {"generatedAt": fetch.now().isoformat().replace("+00:00", "Z"),
                                "league": league, "icons": icons, "cats": cats})
     print("ok", league, {k: len(v) for k, v in cats.items()}, "items", got)
