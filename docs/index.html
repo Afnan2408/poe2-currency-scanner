@@ -194,6 +194,7 @@ h2.act{font:italic 400 34px/1.1 var(--display);margin:0;text-wrap:balance}
 .sc-row{border-top:1px solid var(--line)}
 .sc-row>button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;width:100%;padding:10px 0;cursor:pointer;min-height:64px}
 .sc-row>button:focus-visible{outline:2px solid var(--lapis);outline-offset:2px}
+.sc-sub{font:700 17px var(--body);color:var(--muted);margin:14px 0 6px}
 .sc-row.it .sc-gp{color:var(--text)}
 .sc-row.it{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:10px 0;min-height:64px}
 .sc-row img.ic{width:44px;height:44px}
@@ -674,16 +675,18 @@ function scanner(){
     const dgOk=SP&&SP.items&&SP.league===D.league; XI=dgOk?SP.items.map(r=>Object.assign({dg:true},r)):[];   // poe.ninja item routes are hidden: their prices cannot be traded at
     const rs=routes(H.c,A,C).filter(o=>o.ret>1&&o.cap>0&&isFinite(o.ret));
     rs.sort((x,y)=>((x.ret>1.15)-(y.ret>1.15))||(Math.min(A,y.cap)*(y.ret-1)-Math.min(A,x.cap)*(x.ret-1)));
-    const top=rs.slice(0,3), N=MK[H.c];
-    const useDg=top.some(o=>o.r&&o.r.dg), dgAge=useDg?` Item routes use averages from GGG's trade digest for the hour ending ${new Date((SP.lastHour+3600)*1000).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})}.`:"";
+    const base=rs.filter(o=>!o.r).slice(0,2), thru=rs.filter(o=>o.r).slice(0,3), N=MK[H.c];
+    const dgAge=thru.length?` Item trades use averages from GGG's trade digest for the hour ending ${new Date((SP.lastHour+3600)*1000).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})}.`:"";
     const age=`<p class="sc-age${ageM>90?" old":""}">Based on prices from ${ago(D.generatedAt)}${ageM>90?", older than expected":""}.${dgAge}</p>`;
-    if(!top.length){el.innerHTML=`<p class="sc-age">No trade grows your ${Math.round(A).toLocaleString()} ${N} right now.</p>`+age;return}
-    el.innerHTML=top.map(o=>{
+    if(!base.length&&!thru.length){el.innerHTML=`<p class="sc-age">No trade grows your ${Math.round(A).toLocaleString()} ${N} right now.</p>`+age;return}
+    const card=o=>{
       const st=o.steps.filter(x=>!(x[0]===H.c&&x[2]===H.c)).map((x,i)=>stepHTML(i+1,...x,o.r)).join("");
       const fit=A>o.cap?`Fits about ${num(o.cap)} ${N} an hour, so your ${num(A)} takes about ${Math.ceil(A/o.cap)} hours.`:`Fits about ${num(o.cap)} ${N} an hour, enough for all of yours.`;
       const quirk=(o.ret>1.15?" Probably a pricing quirk.":"")+(o.r?" Test with a small amount first.":"");
       return `<div class="sc-rt"><div class="sc-rh"><b>${pct(o.ret-1,true)}</b><span>${Math.round(A).toLocaleString()} \u2192 ${Math.round(o.end).toLocaleString()} ${N}</span></div><ol>${st}</ol><div class="sc-rm${o.ret>1.15?" warn":""}">${fit}${quirk}</div></div>`;
-    }).join("")+age;
+    };
+    el.innerHTML=(base.length?`<h4 class="sc-sub">Between Divine, Exalted and Chaos</h4>`+base.map(card).join(""):"")
+      +(thru.length?`<h4 class="sc-sub">Buy an item, sell it in another currency</h4>`+thru.map(card).join(""):`<h4 class="sc-sub">Buy an item, sell it in another currency</h4><p class="sc-age">No item trade grows your ${Math.round(A).toLocaleString()} ${N} right now.</p>`)+age;
   }
   function draw(){
     if(!g("sc-list"))return;
