@@ -611,9 +611,9 @@ function scanner(){
       let best=null;
       for(const b of ms)for(const s of ms){
         if(b===s)continue;
-        if(r.dg&&(b!==r.dir[0]||s!==r.dir[1]))continue;   // digest items: only the direction most hours agreed on
+        if(r.dg&&!(r.ex&&r.ex[b]&&r.ex[s]))continue;
         const s1=hop(h,b,A); if(!s1)continue;
-        const rb=r.mk[b][0]*C.pd[b], rs=r.mk[s][0]*C.pd[s]; if(!(rb>0&&rs>0))continue;
+        const rb=r.dg?r.ex[b][0]:r.mk[b][0]*C.pd[b], rs=r.dg?r.ex[s][1]:r.mk[s][0]*C.pd[s];   // digest items: pay the worse buy price, receive the worse sell price if(!(rb>0&&rs>0))continue;
         let n=Math.floor(s1.got/rb); while(n>0&&Math.ceil(n*rb)>s1.got)n--; if(n<1)continue;
         const pay=Math.ceil(n*rb), bLeft=s1.got-pay, sg=n*rs, sw=Math.floor(sg); if(sw<1)continue;
         const s2=hop(s,h,sw); if(!s2)continue;

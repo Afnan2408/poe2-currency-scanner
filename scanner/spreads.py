@@ -131,10 +131,13 @@ def clean(hours):
 
 
 def digest_items(hours, last, tracked, skip, pd):
-    """Per-market prices for tracked non-base items, from the digest VWAPs of the last WINDOW hours.
+    """Per-market prices for tracked non-base items, from the digest of the last WINDOW hours.
 
-    Each item gets mk[base] = [price in Divine, Divine traded per hour], like poe.ninja's markets, plus
-    the direction (cheapest market, dearest market) and how many of the hours agreed on it.
+    mk[base]  = [average price in Divine, Divine traded per hour]  (for volume caps and the direction vote)
+    ex[base]  = [units of base to pay per item when buying, units of base received per item when selling],
+                taken from the band-filtered worst-side extremes, so a route is priced at what you can
+                actually trade at, not at the average. Stored in base units so they never drift with rates.
+    A market is used only if the item trades at least MIN_VALUE_VOL units an hour there.
     """
     win = [str(last - i * 3600) for i in range(WINDOW)]
     byit = {}
@@ -149,34 +152,36 @@ def digest_items(hours, last, tracked, skip, pd):
             r = hrs.get(t)
             if not r or not r.get("vw"):
                 continue
-            bpi = r["vw"] if base_first else 1 / r["vw"]           # base units per 1 item
+            vw = r["vw"]
+            bpi = vw if base_first else 1 / vw                        # base units per 1 item
+            units = r["vb"] if base_first else r["va"]
             pdiv = bpi / pd[bs]
-            vol = (r["vb"] if base_first else r["va"]) * pdiv        # Divine traded per hour
-            byit.setdefault(it, {}).setdefault(bs, {})[t] = (pdiv, vol)
+            lo_ok = "lo" in r and BAND[0] * vw <= r["lo"] <= vw
+            hi_ok = "hi" in r and vw <= r["hi"] <= BAND[1] * vw
+            if base_first:
+                buy, sell = (r["hi"] if hi_ok else None), (r["lo"] if lo_ok else None)
+            else:
+                buy, sell = (1 / r["lo"] if lo_ok else None), (1 / r["hi"] if hi_ok else None)
+            byit.setdefault(it, {}).setdefault(bs, {})[t] = (pdiv, units * pdiv, units, buy, sell)
     out = []
     for it, m in byit.items():
-        use = {bs: v for bs, v in m.items() if len(v) >= MIN_KEPT}
-        if len(use) < 2:
+        use = {bs: v for bs, v in m.items()
+               if len(v) >= MIN_KEPT and statistics.median(x[2] for x in v.values()) >= MIN_VALUE_VOL}
+        mk, ex = {}, {}
+        for bs, v in use.items():
+            buys = [x[3] for x in v.values() if x[3]]
+            sells = [x[4] for x in v.values() if x[4]]
+            if len(buys) < MIN_KEPT or len(sells) < MIN_KEPT:
+                continue
+            mk[bs] = [sig(statistics.median(x[0] for x in v.values())), sig(statistics.median(x[1] for x in v.values()))]
+            ex[bs] = [sig(statistics.median(buys)), sig(statistics.median(sells))]
+        if len(mk) < 2:
             continue
-        mk = {bs: [sig(statistics.median(p for p, _ in v.values())), sig(statistics.median(q for _, q in v.values()))]
-              for bs, v in use.items()}
         ref = tracked[it].get("price")
         med = statistics.median(x[0] for x in mk.values())
         if ref and abs(med / ref - 1) > 0.3:           # digest price disagrees with poe.ninja: likely a wrong match
             continue
-        votes = {}
-        for t in win:
-            ps = {bs: v[t][0] for bs, v in use.items() if t in v}
-            if len(ps) >= 2:
-                d = (min(ps, key=ps.get), max(ps, key=ps.get))
-                votes[d] = votes.get(d, 0) + 1
-        if not votes:
-            continue
-        d, c = max(votes.items(), key=lambda x: x[1])
-        if c < 4:
-            continue
-        out.append({"id": it, "name": tracked[it]["name"], "mk": mk, "dir": list(d), "cons": c,
-                    "seen": min(len(v) for v in use.values())})
+        out.append({"id": it, "name": tracked[it]["name"], "mk": mk, "ex": ex})
     return out
 
 
@@ -234,7 +239,7 @@ def main():
     have_items = False
     if os.path.exists(sp):
         try:
-            have_items = "items" in json.load(open(sp, encoding="utf-8"))
+            have_items = json.load(open(sp, encoding="utf-8")).get("v") == 2
         except ValueError:
             pass
     if fetched == 0 and have_items:
@@ -256,7 +261,7 @@ def main():
     tr = {r["id"]: r for r in tracked if r["id"] not in skip}
     ditems = digest_items(kept_hours, last, tr, skip, pd)
     result = {"generatedAt": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-              "league": league, "lastHour": last, "unmapped": unmapped, "ambiguous": ambiguous, "pairs": out_pairs, "items": ditems}
+              "league": league, "lastHour": last, "unmapped": unmapped, "ambiguous": ambiguous, "pairs": out_pairs, "items": ditems, "v": 2}
     with open(os.path.join(DATA, "spreads.json"), "w", encoding="utf-8") as f:
         json.dump(result, f, separators=(",", ":"))
     with open(path, "w", encoding="utf-8") as f:
