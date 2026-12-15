@@ -65,7 +65,7 @@ def main():
             m0 = meta.get(l["id"])
             if m0 and l.get("primaryValue") and l["id"] not in ("divine", "exalted", "chaos"):
                 imap[l["id"]] = {"id": l["id"], "name": m0["name"], "cat": label,                                  "img": os.path.splitext(os.path.basename(m0.get("image") or ""))[0].lower() or None,
-                                 "image": m0.get("image")}
+                                 "image": m0.get("image"), "type": t, "did": m0.get("detailsId")}
             m, v, p = meta.get(l["id"]), l.get("volumePrimaryValue") or 0, l.get("primaryValue")
             if not m or not p or v < MIN_VOL or l["id"] in ("divine", "exalted", "chaos"):
                 continue

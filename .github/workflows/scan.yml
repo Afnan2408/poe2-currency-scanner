@@ -15,7 +15,7 @@ permissions:
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -30,6 +30,10 @@ jobs:
         env:
           SKIP_IF_FRESH_MIN: ${{ github.event_name == 'schedule' && '50' || '' }}
         run: python3 scanner/items.py
+      - name: Fetch prices in each market for other items
+        continue-on-error: true
+        timeout-minutes: 12
+        run: python3 scanner/details.py
       - name: Read official exchange digests
         continue-on-error: true
         run: python3 scanner/spreads.py
