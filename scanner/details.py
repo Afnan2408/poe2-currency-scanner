@@ -18,7 +18,23 @@ DEADLINE = 8 * 60         # seconds; keep what we have and stop
 BASES = ("divine", "exalted", "chaos")
 
 
+def fresh_enough():
+    mins = float(os.environ.get("SKIP_IF_FRESH_MIN") or 0)
+    p = os.path.join(fetch.DATA, "details.json")
+    if not mins or not os.path.exists(p):
+        return False
+    try:
+        t = json.load(open(p, encoding="utf-8"))["generatedAt"]
+        age = (fetch.dt.datetime.now(fetch.dt.timezone.utc) - fetch.dt.datetime.fromisoformat(t.replace("Z", "+00:00"))).total_seconds() / 60
+        return age < mins
+    except Exception:  # noqa: BLE001
+        return False
+
+
 def main():
+    if fresh_enough():
+        print("skip: details are fresh")
+        return
     t0 = time.time()
     dp = os.path.join(fetch.DATA, "items.json")
     mp = os.path.join(fetch.DATA, "itemmap.json")
