@@ -645,7 +645,7 @@ function scanner(){
     const A=Math.floor(parseFloat(String(H.a).replace(/,/g,""))); const ageM=(Date.now()-new Date(D.generatedAt))/60000;
     if(!(A>0)){el.innerHTML=`<p class="sc-age">Enter how many you hold and the best trades appear here.</p>`;return}
     const C={pd:{divine:1,exalted:D.rates.exalted,chaos:D.rates.chaos},bi:{}}; D.items.forEach(r=>{if(r.id==="exalted"||r.id==="chaos")C.bi[r.id]=r});
-    const dgOk=SP&&SP.items&&SP.league===D.league; XI=dgOk?SP.items.map(r=>Object.assign({dg:true},r)):[];   // poe.ninja item routes are hidden: their prices cannot be traded at
+    const dgOk=SP&&SP.items&&SP.league===D.league; XI=D.items.concat(dgOk?SP.items.map(r=>Object.assign({dg:true},r)):[]);
     const rs=routes(H.c,A,C).filter(o=>o.ret>1&&o.cap>0&&isFinite(o.ret));
     rs.sort((x,y)=>((x.ret>1.15)-(y.ret>1.15))||(Math.min(A,y.cap)*(y.ret-1)-Math.min(A,x.cap)*(x.ret-1)));
     const base=rs.filter(o=>!o.r).slice(0,2), gaps=rs.filter(o=>o.r).slice(0,3), ords=orderRows(A).slice(0,5), N=MK[H.c], fw=x=>Math.round(x).toLocaleString();
@@ -654,7 +654,7 @@ function scanner(){
     const card=o=>{
       const st=o.steps.filter(x=>!(x[0]===H.c&&x[2]===H.c)).map((x,i)=>stepHTML(i+1,...x,o.r)).join("");
       const fit=A>o.cap?`Fits about ${num(o.cap)} ${N} an hour, so your ${num(A)} takes about ${Math.ceil(A/o.cap)} hours.`:`Fits about ${num(o.cap)} ${N} an hour, enough for all of yours.`;
-      const quirk=(o.ret>1.15?" Probably a pricing quirk.":"")+(o.r?" Test with a small amount first.":"");
+      const quirk=(o.ret>1.15?" Probably a pricing quirk.":"")+(o.r?(o.r.dg?"":" Uses poe.ninja average prices.")+" Test with a small amount first.":"");
       return `<div class="sc-rt"><div class="sc-rh"><b>${pct(o.ret-1,true)}</b><span>${Math.round(A).toLocaleString()} \u2192 ${Math.round(o.end).toLocaleString()} ${N}</span></div><ol>${st}</ol><div class="sc-rm${o.ret>1.15?" warn":""}">${fit}${quirk}</div></div>`;
     };
     const gap=o=>`<div class="sc-gr">${ico(o.r.id)}<div><span class="nm">${e2(o.r.name)}</span><p>Buy <b>${fw(o.n)}</b> for <b>${fw(o.pay)}</b> ${N}. Sell them for <b>${fw(o.got)}</b> ${MK[o.s]}, worth about <b>${fw(o.worth)}</b> ${N} at the average Divine price.</p><p class="sm">${o.cap<A?"Fits about "+fw(o.cap)+" "+N+" an hour. ":""}${num(o.v)} Div / hr. Test with a small amount first.</p></div><b class="gp">${pct(o.m,true)}</b></div>`;
