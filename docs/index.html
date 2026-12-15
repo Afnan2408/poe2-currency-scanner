@@ -194,6 +194,7 @@ h2.act{font:italic 400 34px/1.1 var(--display);margin:0;text-wrap:balance}
 .sc-row{border-top:1px solid var(--line)}
 .sc-row>button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;width:100%;padding:10px 0;cursor:pointer;min-height:64px}
 .sc-row>button:focus-visible{outline:2px solid var(--lapis);outline-offset:2px}
+.sc-row .gl{display:block;color:var(--verdigris)}.sc-row .gl b{font-weight:700}
 .sc-sub{font:700 17px var(--body);color:var(--muted);margin:14px 0 6px}
 .sc-gr{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:start;border-top:1px solid var(--line);padding:10px 0}
 .sc-gr img.ic{width:44px;height:44px}
@@ -709,9 +710,11 @@ function scanner(){
     const rows=IT.cats[F.c].filter(r=>r.vol>=F.v);
     const key={vol:r=>-r.vol,chg:r=>-(r.chg7==null?-9:r.chg7),price:r=>-r.price}[F.s]; rows.sort((a,b)=>key(a)-key(b));
     const price=p=>{const x=p*D.rates.exalted; if(p>=0.1)return num(p)+" Divine"; if(x>=0.5)return num(x)+" Exalted"; return num(p*D.rates.chaos)+" Chaos"};
+    const dm={}; (DT?DT.items:[]).forEach(r=>{dm[r.id]=r.mk});
+    const gap=r=>{const m=dm[r.id]; if(!m)return ""; const k=Object.keys(m).filter(x=>MK[x]&&m[x][0]>0); if(k.length<2)return ""; k.sort((x,y)=>m[x][0]-m[y][0]); const lo=k[0],hi=k[k.length-1], pc=m[hi][0]/m[lo][0]-1; if(pc<0.03||pc>0.15)return ""; return `<small class="gl">Buy with ${MK[lo]}, sell for ${MK[hi]} <b>${pct(pc,true)}</b></small>`};
     g("sc-tri").innerHTML="";
     g("sc-cnt").textContent=rows.length+(rows.length===1?" item matches":" items match")+" your filters";
-    g("sc-list").innerHTML=rows.length?rows.map(r=>`<div class="sc-row it">${ico(r.id)}<span><b>${e2(r.name)}</b><small>${num(r.vol)} Div / hr${r.chg7==null?"":" · 7 d "+pct(r.chg7,true)}</small></span><span class="sc-gp">${price(r.price)}</span></div>`).join(""):`<div class="sc-empty"><b>No items match</b>Lower the minimum volume to see more.</div>`;
+    g("sc-list").innerHTML=rows.length?rows.map(r=>`<div class="sc-row it">${ico(r.id)}<span><b>${e2(r.name)}</b><small>${num(r.vol)} Div / hr${r.chg7==null?"":" · 7 d "+pct(r.chg7,true)}</small>${gap(r)}</span><span class="sc-gp">${price(r.price)}</span></div>`).join(""):`<div class="sc-empty"><b>No items match</b>Lower the minimum volume to see more.</div>`;
   }
   function head(){
     if(!D||!g("sc-meta"))return;
