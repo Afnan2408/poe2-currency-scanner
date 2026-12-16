@@ -162,7 +162,7 @@ def digest_items(hours, last, tracked, skip, pd):
                 buy, sell = (r["hi"] if hi_ok else None), (r["lo"] if lo_ok else None)
             else:
                 buy, sell = (1 / r["lo"] if lo_ok else None), (1 / r["hi"] if hi_ok else None)
-            byit.setdefault(it, {}).setdefault(bs, {})[t] = (pdiv, units * pdiv, units, buy, sell)
+            byit.setdefault(it, {}).setdefault(bs, {})[t] = (pdiv, units * pdiv, units, buy, sell, bpi)
     out = []
     for it, m in byit.items():
         use = {bs: v for bs, v in m.items()
@@ -171,10 +171,24 @@ def digest_items(hours, last, tracked, skip, pd):
         for bs, v in use.items():
             buys = [x[3] for x in v.values() if x[3]]
             sells = [x[4] for x in v.values() if x[4]]
-            if len(buys) < MIN_KEPT or len(sells) < MIN_KEPT:
-                continue
+            if len(buys) >= MIN_KEPT and len(sells) >= MIN_KEPT:
+                buy_p, sell_p = statistics.median(buys), statistics.median(sells)
+            else:
+                # Hourly lows and highs are whole-number ratios and fail the band for cheap items. Their
+                # volume averages are exact, so price conservatively: pay the highest hourly average
+                # in the window and receive the lowest.
+                bp = [x[5] for x in v.values()]
+                if len(bp) < MIN_KEPT:
+                    continue
+                buy_p, sell_p = max(bp), min(bp)
             mk[bs] = [sig(statistics.median(x[0] for x in v.values())), sig(statistics.median(x[1] for x in v.values()))]
-            ex[bs] = [sig(statistics.median(buys)), sig(statistics.median(sells))]
+            ex[bs] = [sig(buy_p), sig(sell_p)]
+        if len(mk) >= 3:
+            # an item's price should agree across markets; one that is far from the rest is a thin or
+            # rounded market, not a real gap
+            mid = statistics.median(v[0] for v in mk.values())
+            mk = {b: v for b, v in mk.items() if abs(v[0] / mid - 1) <= 0.25}
+            ex = {b: v for b, v in ex.items() if b in mk}
         if len(mk) < 2:
             continue
         ref = tracked[it].get("price")
@@ -335,7 +349,7 @@ def main():
         if c:
             out_pairs[k] = c
     pd = {"divine": 1.0, **{k: float(v) for k, v in latest["rates"].items()}}
-    skip = {r["id"] for r in latest["items"]} | set(BASE_META)
+    skip = set(BASE_META)      # every other item, the main currencies included, is priced from the digest
     tr = {r["id"]: r for r in tracked if r["id"] not in skip}
     allr = {r["id"]: r for r in tracked + extra if r["id"] not in BASE_META}
     ditems = digest_items(kept_hours, last, tr, skip, pd)
