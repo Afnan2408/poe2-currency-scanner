@@ -602,6 +602,33 @@ const GUIDES={
    {t:"Amanamu rares",d:"An Amanamu rare can carry a smoke cloud. Kill it outside the cloud for the better omens, like Omen of Light and Omen of Abyssal Echoes."},
    {t:"Rogue Exiles",d:"A Rogue Exile that spawns next to an Abyss comes back as a Lichborn version and drops Heart of the Well."}
   ]},
+  {tab:"Farming",groups:[
+   {id:"farm-setup",label:"Setups",title:"Four setups",items:[
+    {t:"Pick one first",d:"Abyss farming has four setups: troves, Ulaman currency chests, Amanamu omens, and Depths with bosses. Pick one before you buy anything. On a new character, start with troves."},
+    {t:"Troves",d:"On the Atlas tree take From Below, Dark Depths and Sprawling Rupture. Any tablet that adds Abysses works, and the Waystone only needs to be one you clear reliably. This setup asks little of your build."},
+    {t:"Ulaman currency chests",d:"Take Balance of Power on Ulaman and Strange Aversions, so Ulaman pits roll currency chests. Use tablets that add Abysses or make pits more likely to hold rewards."},
+    {t:"Amanamu omens",d:"Take Balance of Power on Amanamu, Vile Treasures on Omens and Lord of the Pit on the per-pit effectiveness option. That option makes the rares tougher, so take it once your build handles them. Pull each Void rare out of its cloud before you kill it. Omens drop by chance and scale with item quantity, so check that your loot filter shows Omen of Light and Omen of Abyssal Echoes."},
+    {t:"Depths and bosses",d:"Take Close to the Surface. Run the Depths for high item level bases, Abyssal Eyes, Lineage Supports, or Kulemak's Invitation. The Waystone matters here, because its modifiers follow you down."}
+   ]},
+   {id:"farm-atlas",label:"Atlas",title:"Atlas points",items:[
+    {t:"Which points first",d:"Spend your first points on Balance of Power and Vile Treasures, since they decide what the farm drops. Then add the pit and monster nodes for your setup. Choose the reward first, then the nodes that give you more chances to find it."},
+    {t:"Locked notables",d:"Some notables sit behind the Abyssal Wounds on the Atlas. Finish those objectives to open them."}
+   ]},
+   {id:"farm-waystone",label:"Waystone",title:"Waystone",items:[
+    {t:"Which one to run",d:"Run a Waystone you can clear reliably. The Path to Tier 15 tab covers the climb. A harder Waystone only helps if your build finishes every Abyss on it."},
+    {t:"Modifiers to look for",d:"Item quantity, because Abyss omens scale with it, and item rarity. Extra rare monsters or monster effectiveness help once your build copes. With Close to the Surface these modifiers follow you into the Depths, so skip any you cannot clear down there."},
+    {t:"Abyss modifiers",d:"Area is overrun by the Abyssal puts every natural pack next to an Abyss, so each pack feeds a pit. Abysses lead to an Abyssal Boss sends the final pit into the Lightless Void or the Dark Domain, with Tasgul or Vandroth at the end. That is the way to Kulemak's Invitation."}
+   ]},
+   {id:"farm-tablet",label:"Tablet",title:"Tablet",items:[
+    {t:"Abyss tablet",d:"An Abyss tablet adds Abysses to your map and has 10 uses."},
+    {t:"Keep it cheap",d:"Two good modifiers are enough. An expensive tablet costs more than the map brings back."},
+    {t:"Modifiers to look for",d:"More Abysses. Pits more likely to hold rewards, for the chest setups. A higher chance for an Abyss to lead to a Depths, for the Depths setup. More rare monsters, for the omen setup."},
+    {t:"Unforeseen Consequences",d:"A unique tablet with one use. It adds 14 to 18 extra Abysses and makes the map overrun by the Abyssal."}
+   ]},
+   {id:"farm-map",label:"Map",title:"Which map",items:[
+    {t:"No single best map",d:"None of the guides name one best map. What changes the result is your setup, your Waystone and your tablet."}
+   ]}
+  ]},
   {tab:"Rewards",items:[
    {t:"Currency",d:"Abyss monsters drop general currency."},
    {t:"Bones",d:"A bone adds a hidden Desecrated modifier to an item. You reveal it at the Well of Souls."},
@@ -636,7 +663,9 @@ function guidePage(){
   const g=GUIDES[state.guide];
   if(state.gsec>=g.sections.length) state.gsec=0;
   const sec=g.sections[state.gsec];
-  return `<button type="button" class="back" data-back>Back to mechanics</button><div class="head"><h2 class="act">${esc(g.title)}</h2></div>`+secTabs(g.sections,state.gsec,"gsec")+`<ul class="tips">${sec.items.map(tipHTML).join("")}</ul>`+(sec.rewards?`<div style="margin-top:14px">${guideTable(sec.rewards)}</div>`:"");
+  const top=`<button type="button" class="back" data-back>Back to mechanics</button><div class="head"><h2 class="act">${esc(g.title)}</h2></div>`+secTabs(g.sections,state.gsec,"gsec");
+  if(sec.groups) return top+`<div class="bsticky"><div class="jump">${sec.groups.map(x=>`<button type="button" data-jump="${x.id}">${esc(x.label)}</button>`).join("")}</div></div>`+sec.groups.map(x=>`<h3 class="sec egh" id="sec-${x.id}">${esc(x.title)}</h3><ul class="tips">${x.items.map(tipHTML).join("")}</ul>`).join("");
+  return top+`<ul class="tips">${sec.items.map(tipHTML).join("")}</ul>`+(sec.rewards?`<div style="margin-top:14px">${guideTable(sec.rewards)}</div>`:"");
 }
 const TABS=[
  {id:"campaign",label:"Campaign",icon:'<path d="M5 20V5l7 3 7-3v15l-7-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'},

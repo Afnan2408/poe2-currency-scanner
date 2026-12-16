@@ -35,3 +35,28 @@ Sources read in full: MA = Mobalytics Abyss guide (Lolcohol, updated 12 Dec 2026
 
 ## Source check (2026-12-16)
 poe2db.tw/Abyss (game data) lists the same omens, bones, Abyssal Eyes, bosses (Vessel of Kulemak, Tasgul, Vandroth) and uniques as the guides. It also lists a boss, Igrulog the Incubator Queen, that no guide covered: left out. No Maxroll PoE2 Abyss guide exists (the Maxroll result was the PoE1 one). poe2wiki.net blocked the fetch with a bot check; not bypassed. How-to-run facts rest on MA and CR only; poe2db confirms names, not behaviour.
+
+## Farming tab facts (2026-12-16)
+Sources read: CC farming + encounters (12 Dec), IC = instant-carry 1.0 farming guide, MX = Maxroll 200% Delirium Abyss (11 Dec), MB = Mobalytics progression (10 Dec). timesaver.gg is the 0.5 league, not used. epoe.io would not load, not used.
+| Fact | Sources | Verdict |
+|---|---|---|
+| Four setups: troves, Amanamu omens, Ulaman currency chests, Depths and bosses; troves first on a fresh character | CC, IC | keep |
+| Troves: From Below, Dark Depths, Sprawling Rupture; tablets that add Abysses | CC, IC | keep |
+| Omens: Balance of Power on Amanamu, Vile Treasures on Omens, Lord of the Pit per-pit effectiveness | CC, IC (MX: first two) | keep |
+| Effectiveness option only once the build handles tougher rares | IC; CC "for rare and omen farms" | keep, worded as IC |
+| Ulaman chests: Balance of Power on Ulaman plus Strange Aversions | CC, IC | keep |
+| Depths: Close to the Surface carries Waystone modifiers into the Depths | CC, IC | keep |
+| Depths are for crafting bases, Abyssal Eyes, Lineage Supports, boss access | CC, IC | keep |
+| Waystone mod "Abysses lead to an Abyssal Boss" for Kulemak's Invitation | CC, IC (IC: "guarantee an Abyssal boss") | keep |
+| Item quantity helps omen drops | CC, IC | keep |
+| Cheap tablets with one or two good modifiers | CC, IC | keep |
+| Rare-monster and effectiveness tablet mods help the omen farm | MX, IC ("rare density"), CC ("monster effectiveness") | keep, loosely |
+| Atlas order: Balance of Power and Vile Treasures first, then pit notables | CC, IC ("pick the reward first") | keep |
+| Abyssal Wound objectives unlock locked notables | CC, IC | keep |
+| Loot filter must show Omen of Light and Abyssal Echoes | CC, IC | keep |
+| Waystone "Area is overrun by the Abyssal" | CC only | dropped (told Afnan) |
+| Large Abyss Ravine maps always hold an Abyss, cost no tablet | CC only | dropped |
+| Tier 15 six-mod Vaal-corrupted Waystone, Unforeseen Consequences tablet, Hilda Ancient Inscriptions, 100% rarity, city biomes | MX only (rated Extreme, extremely high investment) | dropped, offered to Afnan |
+| Skip Abyss tablets while doing the Abyss quest | MB only | dropped |
+| No guide names one best map | CC, IC, MX, MB | stated on page as "no single map" |
+Sweep result (2026-12-16, advisor-directed): guides-factory (updated 1.0, relays poe2db) is the second source for Overrun as a mod effect, Unforeseen Consequences (single use, 14 to 18 Abysses), Close to the Surface, tablet suffixes (pits twice as likely to hold rewards, higher Depths chance) and the 10-use Abyss tablet (also Mobalytics via search snippet, page not read). Overrun and Unforeseen Consequences now on the page worded as what they do. Large Ravine and the Maxroll high-end setup stay off. Farming tab uses grouped sections with a sticky jump row.
