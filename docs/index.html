@@ -112,6 +112,7 @@ li.tip[id]{scroll-margin-top:64px}
 .bsticky .subtabs{margin:0 -16px 6px}
 .jump{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 .jump::-webkit-scrollbar{display:none}
+.jump button[aria-selected=true]{border-color:var(--gold);color:var(--text);box-shadow:inset 0 0 0 1px var(--gold)}
 .jump button{flex:1 0 auto;padding:0 12px;min-height:40px;border-radius:2px;background:transparent;border:1px solid var(--line);color:var(--muted);font:700 16px var(--body);cursor:pointer}
 .attr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 4px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:2px;color:var(--muted);font-size:16px}
 .attr b{padding:1px 8px;border:1px solid var(--line);border-radius:2px;color:var(--text)}
@@ -1326,6 +1327,8 @@ const EG_PNG=new Set(["annul", "architects-orb", "chance", "chaos", "cryptic-key
 const egIc=id=>id?`<img class="egic" src="assets/icons/${esc(id)}.${EG_PNG.has(id)?"png":"webp"}" alt="" width="36" height="36" onerror="if(!this.dataset.w){this.dataset.w=1;this.src=this.src.replace(/\\.(webp|png)$/,m=>m===\'.webp\'?\'.png\':\'.webp\')}else{this.remove()}">`:"";
 const egPts=a=>`<ul class="pts">${a.map(x=>`<li>${egMd(x)}</li>`).join("")}</ul>`;
 const egTip=x=>`<li class="tip"${x.id?` id="sec-${x.id}"`:""}><div class="eh">${egIc(x.ic)}<h3>${esc(x.t)}</h3></div>${egPts(x.p)}</li>`;
+const egGroups=(groups,key,top)=>{const i=Math.min((state.gi&&state.gi[key])||0,groups.length-1), g=groups[i];
+  return `<div class="bsticky"><div class="jump" role="tablist" aria-label="Part">${groups.map((x,n)=>`<button type="button" role="tab" data-gi="${esc(key)}|${n}" aria-selected="${n===i}">${esc(x.label)}</button>`).join("")}</div></div>`+`<h3 class="sec egh">${esc(g.title)}</h3>${egBands(g.bands)}<ul class="tips">${g.items.map(egTip).join("")}</ul>`+(g.rewards?`<div style="margin-top:14px">${guideTable(g.rewards)}</div>`:"");};
 const egBands=b=>b?`<div class="bands">${b.map((x,i)=>`<button type="button" class="band" data-jump="${esc(x[2])}" style="border-top-color:color-mix(in srgb,var(--gold) ${30+i*23}%,var(--line))"><b>${esc(x[0])}</b><small>${esc(x[1])}</small></button>`).join("")}</div>`:"";
 let EG_CATS, EG_RATES;
 function rewardStats(cats,cat){
@@ -1364,7 +1367,7 @@ function endgame(){
   if(state.guide) return guidePage();
   let sec=ENDGAME_SECTIONS[state.sec], sub="";
   if(sec.pages){ if(state.ct>=sec.pages.length) state.ct=0; sub=secTabs(sec.pages,state.ct,"ct"); sec=sec.pages[state.ct]; }
-  if(sec.groups) return `<div class="head"><h2 class="act">Endgame</h2></div>`+secTabs(ENDGAME_SECTIONS)+sub+`<div class="bsticky"><div class="jump">${sec.groups.map(g=>`<button type="button" data-jump="${g.id}">${esc(g.label)}</button>`).join("")}</div></div>`+sec.groups.map(g=>`<h3 class="sec egh" id="sec-${g.id}">${esc(g.title)}</h3>${egBands(g.bands)}<ul class="tips">${g.items.map(egTip).join("")}</ul>`+(g.rewards?`<div style="margin-top:14px">${guideTable(g.rewards)}</div>`:"")).join("");
+  if(sec.groups) return `<div class="head"><h2 class="act">Endgame</h2></div>`+secTabs(ENDGAME_SECTIONS)+sub+egGroups(sec.groups,"e"+state.sec+"-"+state.ct);
   const list=sec.items?sec.items.map(egTip).join(""):orderMechanics(MECHANICS.map(m=>Object.assign({},m,{stats:rewardStats(EG_CATS,m.cat)}))).map(mechanicCard).join("");
   return `<div class="head"><h2 class="act">Endgame</h2></div>`+secTabs(ENDGAME_SECTIONS)+`<ul class="tips">${list}</ul>`;
 }
@@ -1770,7 +1773,7 @@ function guidePage(){
   if(state.gsec>=g.sections.length) state.gsec=0;
   const sec=g.sections[state.gsec];
   const top=`<button type="button" class="back" data-back>Back to mechanics</button><div class="head"><h2 class="act">${esc(g.title)}</h2></div>`+secTabs(g.sections,state.gsec,"gsec");
-  if(sec.groups) return top+`<div class="bsticky"><div class="jump">${sec.groups.map(x=>`<button type="button" data-jump="${x.id}">${esc(x.label)}</button>`).join("")}</div></div>`+sec.groups.map(x=>`<h3 class="sec egh" id="sec-${x.id}">${esc(x.title)}</h3><ul class="tips">${x.items.map(egTip).join("")}</ul>`+(x.rewards?`<div style="margin-top:14px">${guideTable(x.rewards)}</div>`:"")).join("");
+  if(sec.groups) return top+egGroups(sec.groups,"g"+state.guide+"-"+state.gsec);
   return top+`<ul class="tips">${sec.items.map(egTip).join("")}</ul>`+(sec.rewards?`<div style="margin-top:14px">${guideTable(sec.rewards)}</div>`:"");
 }
 const TABS=[
@@ -1778,7 +1781,7 @@ const TABS=[
  {id:"scanner",label:"Scanner",icon:'<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v10M9.5 9.5c0-1 1-1.6 2.5-1.6s2.5.6 2.5 1.6-1 1.4-2.5 1.8-2.5.8-2.5 1.8 1 1.6 2.5 1.6 2.5-.6 2.5-1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>'},
  {id:"endgame",label:"Endgame",icon:'<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/>'}
 ];
-const state={tab:"campaign",act:"general",sec:0,ct:0,guide:null,gsec:0,on:{confirmed:true,common:true,unverified:true}};
+const state={tab:"campaign",act:"general",sec:0,ct:0,gi:{},guide:null,gsec:0,on:{confirmed:true,common:true,unverified:true}};
 try{const s=localStorage.getItem("ec-act"); if(s && ACTS.some(a=>a.id===s)) state.act=s;}catch(e){}
 const h=location.hash.slice(1); if(ACTS.some(a=>a.id===h)) state.act=h; else if(TABS.some(t=>t.id===h)) state.tab=h;
 
@@ -2012,13 +2015,14 @@ function render(){
   const cur=document.querySelector('.node[aria-current="true"]'); if(cur) cur.scrollIntoView({inline:"center",block:"nearest"});
 }
 document.addEventListener("click",e=>{
-  const n=e.target.closest("[data-act]"), t=e.target.closest("[data-tab]"), k=e.target.closest("[data-k]"), sc=e.target.closest("[data-sec]"), gb=e.target.closest("[data-guide]"), gs=e.target.closest("[data-gsec]"), ct=e.target.closest("[data-ct]"), bk=e.target.closest("[data-back]"), jp=e.target.closest("[data-jump]");
+  const n=e.target.closest("[data-act]"), t=e.target.closest("[data-tab]"), k=e.target.closest("[data-k]"), sc=e.target.closest("[data-sec]"), gb=e.target.closest("[data-guide]"), gs=e.target.closest("[data-gsec]"), ct=e.target.closest("[data-ct]"), gi=e.target.closest("[data-gi]"), bk=e.target.closest("[data-back]"), jp=e.target.closest("[data-jump]");
   if(n){state.act=n.dataset.act; state.sec=0; try{localStorage.setItem("ec-act",state.act)}catch(_){} history.replaceState(null,"","#"+state.act); render(); window.scrollTo(0,0);}
   else if(t){state.tab=t.dataset.tab; history.replaceState(null,"","#"+(state.tab==="campaign"?state.act:state.tab)); render(); window.scrollTo(0,0);}
   else if(jp){const el=document.getElementById("sec-"+jp.dataset.jump); if(el) el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});}
   else if(gb){state.guide=gb.dataset.guide; state.gsec=0; render(); window.scrollTo(0,0);}
   else if(bk){state.guide=null; state.sec=1; render(); window.scrollTo(0,0);}
   else if(gs){state.gsec=+gs.dataset.gsec; render(); }
+  else if(gi){const [k,n]=gi.dataset.gi.split("|"); state.gi[k]=+n; render(); window.scrollTo(0,0);}
   else if(ct){state.ct=+ct.dataset.ct; render(); window.scrollTo(0,0);}
   else if(sc){state.sec=+sc.dataset.sec; render(); }
   else if(k){const x=k.dataset.k; state.on[x]=!state.on[x]; if(!Object.values(state.on).some(Boolean)) state.on[x]=true; render();}
