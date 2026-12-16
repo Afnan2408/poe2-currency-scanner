@@ -111,6 +111,7 @@ li.tip[id]{scroll-margin-top:64px}
 .bsticky{position:sticky;top:0;z-index:5;background:var(--bg);margin:0 -16px 10px;padding:6px 16px 8px;border-bottom:1px solid var(--line)}
 .bsticky .subtabs{margin:0 -16px 6px}
 .jump{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.subtabs.wrap{flex-wrap:wrap;overflow:visible}
 .jump::-webkit-scrollbar{display:none}
 .jump button[aria-selected=true]{border-color:var(--gold);color:var(--text);box-shadow:inset 0 0 0 1px var(--gold)}
 .jump button{flex:1 0 auto;padding:0 12px;min-height:40px;border-radius:2px;background:transparent;border:1px solid var(--line);color:var(--muted);font:700 16px var(--body);cursor:pointer}
@@ -2582,18 +2583,17 @@ const ENDGAME_SECTIONS=[
          {
           "t": "What this shows",
           "p": [
-           "Current **poe.ninja** prices for what weapon crafts use"
+           "Current **poe.ninja** prices for the essence, bone and omen"
           ]
          }
         ],
         "rewards": {
-         "title": "Weapon craft prices",
+         "title": "Spell weapon craft prices",
          "cats": [],
          "names": [
-          "Greater Essence of Abrasion",
-          "Omen of Sinistral Necromancy",
-          "Omen of Dextral Necromancy",
-          "Preserved Jawbone"
+          "Greater Essence of Sorcery",
+          "Preserved Jawbone",
+          "Omen of Sinistral Necromancy"
          ]
         }
        }
@@ -2669,18 +2669,17 @@ const ENDGAME_SECTIONS=[
          {
           "t": "What this shows",
           "p": [
-           "Current **poe.ninja** prices for what weapon crafts use"
+           "Current **poe.ninja** prices for the essence, bone and omen"
           ]
          }
         ],
         "rewards": {
-         "title": "Weapon craft prices",
+         "title": "Spell weapon craft prices",
          "cats": [],
          "names": [
-          "Greater Essence of Abrasion",
-          "Omen of Sinistral Necromancy",
-          "Omen of Dextral Necromancy",
-          "Preserved Jawbone"
+          "Greater Essence of Sorcery",
+          "Preserved Jawbone",
+          "Omen of Sinistral Necromancy"
          ]
         }
        }
@@ -2760,13 +2759,29 @@ const ENDGAME_SECTIONS=[
          }
         ],
         "rewards": {
-         "title": "Weapon craft prices",
+         "title": "Crafting prices",
          "cats": [],
          "names": [
-          "Greater Essence of Abrasion",
-          "Omen of Sinistral Necromancy",
-          "Omen of Dextral Necromancy",
-          "Preserved Jawbone"
+          "Fracturing Orb",
+          "Orb of Annulment",
+          "Perfect Exalted Orb",
+          "Perfect Chaos Orb",
+          "Perfect Orb of Transmutation",
+          "Perfect Orb of Augmentation",
+          "Orb of Chance",
+          "Omen of Whittling",
+          "Omen of Sinistral Exaltation",
+          "Omen of Dextral Exaltation",
+          "Omen of Sinistral Annulment",
+          "Omen of Dextral Annulment",
+          "Omen of Abyssal Echoes",
+          "Omen of Light",
+          "Ancient Rib",
+          "Preserved Rib",
+          "Ancient Jawbone",
+          "Preserved Jawbone",
+          "Ancient Collarbone",
+          "Preserved Collarbone"
          ]
         }
        }
@@ -2899,9 +2914,9 @@ function endgame(){
   if(state.guide&&!GUIDES[state.guide]) state.guide=null;
   if(EG_CATS===undefined&&!endgame.busy){endgame.busy=true; loadEndgamePrices().then(c=>{EG_CATS=c; endgame.busy=false; if(state.tab==="endgame")render()})}
   if(state.guide) return guidePage();
-  let sec=ENDGAME_SECTIONS[state.sec], sub="";
-  if(sec.pages){ if(state.ct>=sec.pages.length) state.ct=0; sub=secTabs(sec.pages,state.ct,"ct"); sec=sec.pages[state.ct]; if(sec.pages){ if(state.wt>=sec.pages.length) state.wt=0; sub+=secTabs(sec.pages,state.wt,"wt"); sec=sec.pages[state.wt]; } }
-  if(sec.groups) return `<div class="head"><h2 class="act">Endgame</h2></div>`+secTabs(ENDGAME_SECTIONS)+sub+egGroups(sec.groups,"e"+state.sec+"-"+state.ct+"-"+state.wt);
+  let sec=ENDGAME_SECTIONS[state.sec], sub="", kw="";
+  if(sec.pages){ if(state.ct>=sec.pages.length) state.ct=0; sub=secTabs(sec.pages,state.ct,"ct"); sec=sec.pages[state.ct]; if(sec.pages){ if(state.wt>=sec.pages.length) state.wt=0; sub+=secTabs(sec.pages,state.wt,"wt"); kw=state.wt; sec=sec.pages[state.wt]; } }
+  if(sec.groups) return `<div class="head"><h2 class="act">Endgame</h2></div>`+secTabs(ENDGAME_SECTIONS)+sub+egGroups(sec.groups,"e"+state.sec+"-"+state.ct+"-"+kw);
   const list=sec.items?sec.items.map(egTip).join(""):orderMechanics(MECHANICS.map(m=>Object.assign({},m,{stats:rewardStats(EG_CATS,m.cat)}))).map(mechanicCard).join("");
   return `<div class="head"><h2 class="act">Endgame</h2></div>`+secTabs(ENDGAME_SECTIONS)+`<ul class="tips">${list}</ul>`;
 }
@@ -3332,7 +3347,7 @@ function pathHTML(){
       aria-label="${a.id==="general"?"General tips":"Act "+a.roman}"><span>${a.id==="general"?"General":a.roman}</span></button>`}).join("")+`</div>`;
 }
 function secTabs(secs,cur=state.sec,attr="sec"){
-  return `<div class="subtabs" role="tablist" aria-label="Section">`+secs.map((x,i)=>
+  return `<div class="subtabs${attr==="ct"?" wrap":""}" role="tablist" aria-label="Section">`+secs.map((x,i)=>
    `<button type="button" role="tab" data-${attr}="${i}" aria-selected="${i===cur}" aria-current="${i===cur}">${esc(x.tab)}</button>`).join("")+`</div>`;
 }
 function campaign(){
