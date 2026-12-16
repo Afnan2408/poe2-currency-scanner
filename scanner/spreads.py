@@ -26,6 +26,10 @@ WINDOW = 6           # hours used for the clean range
 MAX_FETCH = 26       # digests fetched per run
 MIN_KEPT = 3         # hours that must pass the noise filter
 MIN_RATIO = 20       # API ratios are whole numbers: below ~20 per 1 the rounding alone is over 5%
+MIN_MARKET_VOL = 30      # Divine traded per hour a market needs before it can be one leg of an item route
+MIN_HELD = 4             # hours (of the last WINDOW) an item must be dearer in the sell market than in the buy market
+MIN_MARKET_VOL = 30  # Divine traded per hour a market needs to be one leg of an item route
+MIN_HELD = 4         # hours of the last WINDOW the sell market must be dearer than the buy market
 MIN_VALUE_VOL = 10   # hourly units traded of the more valuable side, median over the window
 BAND = (0.8, 1.25)   # a low/high is kept only within this band around that hour's average
 DELAY = 1.5
@@ -130,6 +134,14 @@ def clean(hours):
             "volB": sig(statistics.median([r["vb"] for _, r in win]), 3)}
 
 
+def hour_rates(hours, t):
+    """Divine / Exalted / Chaos in Divine for one hour, from that hour's own averages, or None."""
+    a, b = hours.get("divine|exalted", {}).get(t), hours.get("chaos|divine", {}).get(t)
+    if not a or not b or not a.get("vw") or not b.get("vw"):
+        return None
+    return {"divine": 1.0, "exalted": 1 / a["vw"], "chaos": b["vw"]}
+
+
 def digest_items(hours, last, tracked, skip, pd):
     """Per-market prices for tracked non-base items, from the digest of the last WINDOW hours.
 
@@ -162,11 +174,15 @@ def digest_items(hours, last, tracked, skip, pd):
                 buy, sell = (r["hi"] if hi_ok else None), (r["lo"] if lo_ok else None)
             else:
                 buy, sell = (1 / r["lo"] if lo_ok else None), (1 / r["hi"] if hi_ok else None)
-            byit.setdefault(it, {}).setdefault(bs, {})[t] = (pdiv, units * pdiv, units, buy, sell, bpi)
+            ph = hour_rates(hours, t)
+            if not ph:
+                continue
+            byit.setdefault(it, {}).setdefault(bs, {})[t] = (pdiv, units * pdiv, units, buy, sell, bpi, bpi / ph[bs])
     out = []
     for it, m in byit.items():
         use = {bs: v for bs, v in m.items()
-               if len(v) >= MIN_KEPT and statistics.median(x[2] for x in v.values()) >= MIN_VALUE_VOL}
+               if len(v) >= MIN_KEPT and statistics.median(x[2] for x in v.values()) >= MIN_VALUE_VOL
+               and statistics.median(x[1] for x in v.values()) >= MIN_MARKET_VOL}
         mk, ex = {}, {}
         for bs, v in use.items():
             buys = [x[3] for x in v.values() if x[3]]
@@ -191,7 +207,16 @@ def digest_items(hours, last, tracked, skip, pd):
             ex = {b: v for b, v in ex.items() if b in mk}
         if len(mk) < 2:
             continue
-        out.append({"id": it, "name": tracked[it]["name"], "mk": mk, "ex": ex})
+        ps = []        # buy>sell pairs where the sell market was dearer in at least MIN_HELD of the hours both traded
+        for b in mk:
+            for s_ in mk:
+                if b == s_:
+                    continue
+                both = [t for t in win if t in use[b] and t in use[s_]]
+                held = sum(1 for t in both if use[s_][t][6] > use[b][t][6])
+                if len(both) >= MIN_HELD and held >= MIN_HELD and held >= 2 * len(both) / 3:
+                    ps.append(f"{b}>{s_}")
+        out.append({"id": it, "name": tracked[it]["name"], "mk": mk, "ex": ex, "ps": ps})
     return out
 
 
@@ -269,10 +294,7 @@ def item_prices(hours, last, ids):
     win = {str(last - i * 3600) for i in range(WINDOW)}
 
     def per(t):
-        a, b = hours.get("divine|exalted", {}).get(t), hours.get("chaos|divine", {}).get(t)
-        if not a or not b or not a.get("vw") or not b.get("vw"):
-            return None
-        return {"divine": 1.0, "exalted": 1 / a["vw"], "chaos": b["vw"]}
+        return hour_rates(hours, t)
 
     mk = {}
     for k, hrs in hours.items():
@@ -302,7 +324,7 @@ def item_prices(hours, last, ids):
     for it, ms in mk.items():
         best = max(ms, key=lambda m: m["v"])
         ch = None
-        if len(best["s"]) >= 12:
+        if len(best["s"]) >= 12 and best["s"][-1][0] - best["s"][0][0] >= 20 * 3600:     # labelled 24 h, so it needs about a day of hours
             ch = statistics.median(x[1] for x in best["s"][-3:]) / statistics.median(x[1] for x in best["s"][:3]) - 1
         out[it] = {"p": sig(best["p"]), "v": sig(sum(m["v"] for m in ms), 3), "c": None if ch is None else sig(ch, 3)}
     return out
@@ -374,6 +396,7 @@ def main():
         try:
             mj = json.load(open(mm, encoding="utf-8"))
             m.update(mj["meta"])
+            m.update({meta: cid for cid, meta in BASE_META.items()})      # the three base currencies are never remapped
             mapver = f'{mj.get("built", "")}:{len(mj["meta"])}'
         except (ValueError, KeyError):
             pass

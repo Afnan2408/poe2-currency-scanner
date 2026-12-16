@@ -883,7 +883,7 @@ const ENDGAME_SECTIONS=[
        {
         "t": "What this shows",
         "p": [
-         "Current **poe.ninja** prices for the orbs, omens and bones these crafts use",
+         "Current prices for the orbs, omens and bones these crafts use",
          "**Add them up** before you start"
         ]
        }
@@ -1029,7 +1029,7 @@ const ENDGAME_SECTIONS=[
          {
           "t": "What this shows",
           "p": [
-           "Current **poe.ninja** prices for what this craft uses"
+           "Current prices for what this craft uses"
           ]
          }
         ],
@@ -1151,7 +1151,7 @@ const ENDGAME_SECTIONS=[
          {
           "t": "What this shows",
           "p": [
-           "Current **poe.ninja** prices for what this craft uses"
+           "Current prices for what this craft uses"
           ]
          }
         ],
@@ -1266,7 +1266,7 @@ const ENDGAME_SECTIONS=[
          {
           "t": "What this shows",
           "p": [
-           "Current **poe.ninja** prices for what this craft uses"
+           "Current prices for what this craft uses"
           ]
          }
         ],
@@ -1374,7 +1374,7 @@ const ENDGAME_SECTIONS=[
          {
           "t": "What this shows",
           "p": [
-           "Current **poe.ninja** prices for what this craft uses"
+           "Current prices for what this craft uses"
           ]
          }
         ],
@@ -1505,7 +1505,7 @@ const ENDGAME_SECTIONS=[
            {
             "t": "What this shows",
             "p": [
-             "Current **poe.ninja** prices for what weapon crafts use"
+             "Current prices for what weapon crafts use"
             ]
            }
           ],
@@ -1634,7 +1634,7 @@ const ENDGAME_SECTIONS=[
            {
             "t": "What this shows",
             "p": [
-             "Current **poe.ninja** prices for what weapon crafts use"
+             "Current prices for what weapon crafts use"
             ]
            }
           ],
@@ -1764,7 +1764,7 @@ const ENDGAME_SECTIONS=[
            {
             "t": "What this shows",
             "p": [
-             "Current **poe.ninja** prices for what weapon crafts use"
+             "Current prices for what weapon crafts use"
             ]
            }
           ],
@@ -1893,7 +1893,7 @@ const ENDGAME_SECTIONS=[
            {
             "t": "What this shows",
             "p": [
-             "Current **poe.ninja** prices for what weapon crafts use"
+             "Current prices for what weapon crafts use"
             ]
            }
           ],
@@ -2021,7 +2021,7 @@ const ENDGAME_SECTIONS=[
            {
             "t": "What this shows",
             "p": [
-             "Current **poe.ninja** prices for what weapon crafts use"
+             "Current prices for what weapon crafts use"
             ]
            }
           ],
@@ -2150,7 +2150,7 @@ const ENDGAME_SECTIONS=[
            {
             "t": "What this shows",
             "p": [
-             "Current **poe.ninja** prices for what weapon crafts use"
+             "Current prices for what weapon crafts use"
             ]
            }
           ],
@@ -2277,7 +2277,7 @@ const ENDGAME_SECTIONS=[
            {
             "t": "What this shows",
             "p": [
-             "Current **poe.ninja** prices for what weapon crafts use"
+             "Current prices for what weapon crafts use"
             ]
            }
           ],
@@ -2403,7 +2403,7 @@ const ENDGAME_SECTIONS=[
            {
             "t": "What this shows",
             "p": [
-             "Current **poe.ninja** prices for what weapon crafts use"
+             "Current prices for what weapon crafts use"
             ]
            }
           ],
@@ -2532,7 +2532,7 @@ const ENDGAME_SECTIONS=[
            {
             "t": "What this shows",
             "p": [
-             "Current **poe.ninja** prices for what weapon crafts use"
+             "Current prices for what weapon crafts use"
             ]
            }
           ],
@@ -2660,7 +2660,7 @@ const ENDGAME_SECTIONS=[
            {
             "t": "What this shows",
             "p": [
-             "Current **poe.ninja** prices for what weapon crafts use"
+             "Current prices for what weapon crafts use"
             ]
            }
           ],
@@ -2787,7 +2787,7 @@ const ENDGAME_SECTIONS=[
            {
             "t": "What this shows",
             "p": [
-             "Current **poe.ninja** prices for what weapon crafts use"
+             "Current prices for what weapon crafts use"
             ]
            }
           ],
@@ -2902,7 +2902,7 @@ const ENDGAME_SECTIONS=[
            {
             "t": "What this shows",
             "p": [
-             "Current **poe.ninja** prices for the essence, bone and omen"
+             "Current prices for the essence, bone and omen"
             ]
            }
           ],
@@ -3014,7 +3014,7 @@ const ENDGAME_SECTIONS=[
            {
             "t": "What this shows",
             "p": [
-             "Current **poe.ninja** prices for the essence, bone and omen"
+             "Current prices for the essence, bone and omen"
             ]
            }
           ],
@@ -3118,7 +3118,7 @@ const ENDGAME_SECTIONS=[
            {
             "t": "What this shows",
             "p": [
-             "Current **poe.ninja** prices for what weapon crafts use"
+             "Current prices for what weapon crafts use"
             ]
            }
           ],
@@ -3265,7 +3265,8 @@ async function loadEndgamePrices(){
     const q="?t="+Math.floor(Date.now()/600000);
     const [a,b]=await Promise.all([fetch("data/spreads.json"+q).then(r=>r.ok?r.json():null),fetch("data/items.json"+q).then(r=>r.ok?r.json():null)]);
     const bs=a&&a.base;   // prices and rates come from GGG's digest; items.json supplies only names, icons and categories
-    if(a&&b&&a.league===b.league&&b.cats&&a.prices&&bs&&bs["divine|exalted"]&&bs["chaos|divine"]){
+    const fresh=a&&a.lastHour&&Date.now()/1000-(a.lastHour+3600)<3*3600;   // same 3 hour limit as the Scanner
+    if(a&&b&&fresh&&a.league===b.league&&b.cats&&a.prices&&bs&&bs["divine|exalted"]&&bs["chaos|divine"]){
       EG_RATES={exalted:1/bs["divine|exalted"].r,chaos:bs["chaos|divine"].r};
       const cats={}; for(const c of Object.keys(b.cats)) cats[c]=b.cats[c].filter(x=>a.prices[x.id]).map(x=>Object.assign({},x,{price:a.prices[x.id].p,vol:a.prices[x.id].v}));
       return cats;
@@ -3798,7 +3799,7 @@ function scanner(){
     for(const r of SP.items){
       const ks=Object.keys(r.ex||{}).filter(c=>r.mk[c]); let best=null;
       for(const b of ks)for(const s2 of ks){
-        if(b===s2)continue; const rb=r.ex[b][0]/pdv(b,true), rs=r.ex[s2][1]/pdv(s2,false); if(!(rb>0&&rs>0))continue;
+        if(b===s2||!(r.ps&&r.ps.includes(b+">"+s2)))continue; const rb=r.ex[b][0]/pdv(b,true), rs=r.ex[s2][1]/pdv(s2,false); if(!(rb>0&&rs>0))continue;
         const gap=rs/rb-1; if(!best||gap>best.gap)best={buy:b,sell:s2,gap,effVol:Math.min(r.mk[b][1],r.mk[s2][1])};
       }
       if(best)out.push(Object.assign({},r,best,{pp:Object.fromEntries(ks.map(c=>[c,pdv(c,true)])),pr:Object.fromEntries(ks.map(c=>[c,pdv(c,false)]))}));
@@ -3850,9 +3851,10 @@ function scanner(){
       for(const b of ms)for(const s of ms){
         if(b===s)continue;
         if(b!==h&&s!==h)continue;   // at most 3 trades: a 4th step costs extra gold, so one side stays in the home currency
-        if(r.dg&&!(r.ex&&r.ex[b]&&r.ex[s]))continue;
+        if(!(r.ex&&r.ex[b]&&r.ex[s]&&r.ps&&r.ps.includes(b+">"+s)))continue;   // only gaps that held in most of the last 6 hours
         const s1=hop(h,b,A); if(!s1)continue;
-        const rb=r.ex[b][0], rs=r.ex[s][1];   // pay the worse buy price, receive the worse sell price if(!(rb>0&&rs>0))continue;
+        const rb=r.ex[b][0], rs=r.ex[s][1];   // pay the worse buy price, receive the worse sell price
+        if(!(rb>0&&rs>0))continue;
         let n=Math.floor(s1.got/rb); while(n>0&&Math.ceil(n*rb)>s1.got)n--; if(n<1)continue;
         const pay=Math.ceil(n*rb), bLeft=s1.got-pay, sg=n*rs, sw=Math.floor(sg); if(sw<1)continue;
         const s2=hop(s,h,sw); if(!s2)continue;
