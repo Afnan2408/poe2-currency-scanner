@@ -917,403 +917,426 @@ const ENDGAME_SECTIONS=[
    },
    {
     "tab": "Boots",
-    "groups": [
+    "modes": [
      {
-      "id": "bo-target",
-      "label": "Target",
-      "title": "What to aim for",
-      "items": [
+      "tab": "Budget crafting",
+      "groups": [
        {
-        "t": "Movement speed",
-        "p": [
-         "Movement speed is a **prefix**",
-         "**35%** is the top tier, **30%** is the usual target",
-         "Top tiers need **item level 82**",
-         "30% needs only **item level 65**"
+        "id": "bo-target",
+        "label": "Target",
+        "title": "What to aim for",
+        "items": [
+         {
+          "t": "Movement speed",
+          "p": [
+           "Movement speed is a **prefix**",
+           "**35%** is the top tier, **30%** is the usual target",
+           "Top tiers need **item level 82**",
+           "30% needs only **item level 65**"
+          ]
+         },
+         {
+          "t": "Resistances",
+          "p": [
+           "Aim for a **resistance suffix** as well"
+          ]
+         }
         ]
        },
        {
-        "t": "Resistances",
-        "p": [
-         "Aim for a **resistance suffix** as well"
-        ]
-       }
-      ]
-     },
-     {
-      "id": "bo-steps",
-      "label": "Steps",
-      "title": "Steps",
-      "items": [
-       {
-        "t": "1. Base",
-        "p": [
-         "Buy **Magic boots** of high item level",
-         "**30% or more** movement speed",
-         "One **elemental resistance**"
+        "id": "bo-steps",
+        "label": "Steps",
+        "title": "Steps",
+        "items": [
+         {
+          "t": "1. Base",
+          "p": [
+           "Buy **Magic boots** of high item level",
+           "**30% or more** movement speed",
+           "One **elemental resistance**"
+          ]
+         },
+         {
+          "t": "2. Essence",
+          "p": [
+           "Use the **Greater Essence** for the missing resistance",
+           "The boots become **Rare** with that resistance **guaranteed**"
+          ]
+         },
+         {
+          "t": "3. Prefix",
+          "p": [
+           "Activate an **Omen of Sinistral Exaltation**",
+           "Use an **Exalted Orb** for a **life, mana or defence** prefix"
+          ],
+          "ic": "omen-of-sinistral-exaltation"
+         },
+         {
+          "t": "4. Fill",
+          "p": [
+           "Use more **Exalted Orbs** for the open slots",
+           "**Omen of Dextral Exaltation** forces the next one onto a suffix, which guarantees the third resistance slot",
+           "One slot still open? A **Preserved Rib** can add a desecrated modifier instead of the last Exalted Orb"
+          ],
+          "ic": "omen-of-dextral-exaltation"
+         },
+         {
+          "t": "5. Check",
+          "p": [
+           "Add up the orbs and omens on the **price table** below",
+           "Compare the total with what **finished boots** cost"
+          ]
+         }
         ]
        },
        {
-        "t": "2. Essence",
-        "p": [
-         "Use the **Greater Essence** for the missing resistance",
-         "The boots become **Rare** with that resistance **guaranteed**"
+        "id": "bo-cost",
+        "label": "Cost",
+        "title": "What it costs",
+        "items": [
+         {
+          "t": "The base",
+          "p": [
+           "A base costs about **1 to 5 Exalted Orbs**"
+          ],
+          "ic": "exalted"
+         }
         ]
        },
        {
-        "t": "3. Prefix",
-        "p": [
-         "Activate an **Omen of Sinistral Exaltation**",
-         "Use an **Exalted Orb** for a **life, mana or defence** prefix"
+        "id": "bo-bases",
+        "label": "Bases",
+        "title": "Bases",
+        "items": [
+         {
+          "t": "Level 80 bases",
+          "p": [
+           "**Tasalian Greaves**: armour",
+           "**Drakeskin Boots**: evasion",
+           "**Sekhema Sandals**: energy shield",
+           "Hybrid: **Blacksteel Sabatons, Daggerfoot Shoes, Cryptic Leggings**"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "bo-prices",
+        "label": "Prices",
+        "title": "Prices now",
+        "items": [
+         {
+          "t": "What this shows",
+          "p": [
+           "Current **poe.ninja** prices for what this craft uses"
+          ]
+         }
         ],
-        "ic": "omen-of-sinistral-exaltation"
-       },
-       {
-        "t": "4. Fill",
-        "p": [
-         "Use more **Exalted Orbs** for the open slots",
-         "**Omen of Dextral Exaltation** forces the next one onto a suffix, which guarantees the third resistance slot",
-         "One slot still open? A **Preserved Rib** can add a desecrated modifier instead of the last Exalted Orb"
-        ],
-        "ic": "omen-of-dextral-exaltation"
-       },
-       {
-        "t": "5. Check",
-        "p": [
-         "Add up the orbs and omens on the **price table** below",
-         "Compare the total with what **finished boots** cost"
-        ]
+        "rewards": {
+         "title": "Boots craft prices",
+         "cats": [],
+         "names": [
+          "Greater Essence of Grounding",
+          "Greater Essence of Insulation",
+          "Greater Essence of Thawing",
+          "Greater Essence of Ruin",
+          "Omen of Sinistral Exaltation",
+          "Omen of Dextral Exaltation",
+          "Preserved Rib"
+         ]
+        }
        }
       ]
-     },
-     {
-      "id": "bo-cost",
-      "label": "Cost",
-      "title": "What it costs",
-      "items": [
-       {
-        "t": "The base",
-        "p": [
-         "A base costs about **1 to 5 Exalted Orbs**"
-        ],
-        "ic": "exalted"
-       }
-      ]
-     },
-     {
-      "id": "bo-bases",
-      "label": "Bases",
-      "title": "Bases",
-      "items": [
-       {
-        "t": "Level 80 bases",
-        "p": [
-         "**Tasalian Greaves**: armour",
-         "**Drakeskin Boots**: evasion",
-         "**Sekhema Sandals**: energy shield",
-         "Hybrid: **Blacksteel Sabatons, Daggerfoot Shoes, Cryptic Leggings**"
-        ]
-       }
-      ]
-     },
-     {
-      "id": "bo-prices",
-      "label": "Prices",
-      "title": "Prices now",
-      "items": [
-       {
-        "t": "What this shows",
-        "p": [
-         "Current **poe.ninja** prices for what this craft uses"
-        ]
-       }
-      ],
-      "rewards": {
-       "title": "Boots craft prices",
-       "cats": [],
-       "names": [
-        "Greater Essence of Grounding",
-        "Greater Essence of Insulation",
-        "Greater Essence of Thawing",
-        "Greater Essence of Ruin",
-        "Omen of Sinistral Exaltation",
-        "Omen of Dextral Exaltation",
-        "Preserved Rib"
-       ]
-      }
      }
     ]
    },
    {
     "tab": "Gloves",
-    "groups": [
+    "modes": [
      {
-      "id": "gl-target",
-      "label": "Target",
-      "title": "What to aim for",
-      "items": [
+      "tab": "Budget crafting",
+      "groups": [
        {
-        "t": "What to aim for",
-        "p": [
-         "High **flat energy shield or life**",
-         "Resistances on the suffixes",
-         "Start from a **high item level** base"
+        "id": "gl-target",
+        "label": "Target",
+        "title": "What to aim for",
+        "items": [
+         {
+          "t": "Modifiers",
+          "p": [
+           "**Attack speed**",
+           "**Added damage to attacks**",
+           "High defence for your base type",
+           "**Resistances** on the suffixes",
+           "Start from a **high item level** base"
+          ]
+         }
         ]
-       }
-      ]
-     },
-     {
-      "id": "gl-steps",
-      "label": "Steps",
-      "title": "Steps",
-      "items": [
+       },
        {
-        "t": "Energy shield or life armour",
-        "p": [
-         "Buy a **Magic** base with high **flat energy shield or life** and a resistance",
-         "Use a **Greater Essence**",
-         "Use a **Preserved Rib** (armour only) with **Omen of Sinistral Necromancy** for a desecrated prefix",
-         "Fill the open suffixes with **Exalted Orbs**"
+        "id": "gl-steps",
+        "label": "Steps",
+        "title": "Steps",
+        "items": [
+         {
+          "t": "Energy shield or life armour",
+          "p": [
+           "Buy a **Magic** base with high **flat energy shield or life** and a resistance",
+           "Use a **Greater Essence**",
+           "Use a **Preserved Rib** (armour only) with **Omen of Sinistral Necromancy** for a desecrated prefix",
+           "Fill the open suffixes with **Exalted Orbs**"
+          ],
+          "ic": "preserved-rib"
+         }
+        ]
+       },
+       {
+        "id": "gl-cost",
+        "label": "Cost",
+        "title": "What it costs",
+        "items": [
+         {
+          "t": "Before you start",
+          "p": [
+           "Price the **finished item** first",
+           "Then add up the **Prices** tab before you craft"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "gl-bases",
+        "label": "Bases",
+        "title": "Bases",
+        "items": [
+         {
+          "t": "Level 80 bases",
+          "p": [
+           "**Massive Mitts**: armour",
+           "**Polished Bracers**: evasion",
+           "**Sirenscale Gloves**: energy shield",
+           "Hybrid: **Blacksteel Gauntlets, Adherent Cuffs, Secured Wraps**"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "gl-prices",
+        "label": "Prices",
+        "title": "Prices now",
+        "items": [
+         {
+          "t": "What this shows",
+          "p": [
+           "Current **poe.ninja** prices for what this craft uses"
+          ]
+         }
         ],
-        "ic": "preserved-rib"
+        "rewards": {
+         "title": "Armour craft prices",
+         "cats": [],
+         "names": [
+          "Greater Essence of Enhancement",
+          "Preserved Rib",
+          "Omen of Sinistral Necromancy"
+         ]
+        }
        }
       ]
-     },
-     {
-      "id": "gl-cost",
-      "label": "Cost",
-      "title": "What it costs",
-      "items": [
-       {
-        "t": "Before you start",
-        "p": [
-         "Price the **finished item** first",
-         "Then add up the **Prices** tab before you craft"
-        ]
-       }
-      ]
-     },
-     {
-      "id": "gl-bases",
-      "label": "Bases",
-      "title": "Bases",
-      "items": [
-       {
-        "t": "Level 80 bases",
-        "p": [
-         "**Massive Mitts**: armour",
-         "**Polished Bracers**: evasion",
-         "**Sirenscale Gloves**: energy shield",
-         "Hybrid: **Blacksteel Gauntlets, Adherent Cuffs, Secured Wraps**"
-        ]
-       }
-      ]
-     },
-     {
-      "id": "gl-prices",
-      "label": "Prices",
-      "title": "Prices now",
-      "items": [
-       {
-        "t": "What this shows",
-        "p": [
-         "Current **poe.ninja** prices for what this craft uses"
-        ]
-       }
-      ],
-      "rewards": {
-       "title": "Armour craft prices",
-       "cats": [],
-       "names": [
-        "Greater Essence of Enhancement",
-        "Preserved Rib",
-        "Omen of Sinistral Necromancy"
-       ]
-      }
      }
     ]
    },
    {
     "tab": "Body armour",
-    "groups": [
+    "modes": [
      {
-      "id": "bd-target",
-      "label": "Target",
-      "title": "What to aim for",
-      "items": [
+      "tab": "Budget crafting",
+      "groups": [
        {
-        "t": "What to aim for",
-        "p": [
-         "High **flat energy shield or life**",
-         "Resistances on the suffixes",
-         "Start from a **high item level** base"
-        ]
-       }
-      ]
-     },
-     {
-      "id": "bd-steps",
-      "label": "Steps",
-      "title": "Steps",
-      "items": [
-       {
-        "t": "Energy shield or life armour",
-        "p": [
-         "Buy a **Magic** base with high **flat energy shield or life** and a resistance",
-         "Use a **Greater Essence**",
-         "Use a **Preserved Rib** (armour only) with **Omen of Sinistral Necromancy** for a desecrated prefix",
-         "Fill the open suffixes with **Exalted Orbs**"
-        ],
-        "ic": "preserved-rib"
-       }
-      ]
-     },
-     {
-      "id": "bd-cost",
-      "label": "Cost",
-      "title": "What it costs",
-      "items": [
-       {
-        "t": "Before you start",
-        "p": [
-         "Price the **finished item** first",
-         "Then add up the **Prices** tab before you craft"
-        ]
-       }
-      ]
-     },
-     {
-      "id": "bd-bases",
-      "label": "Bases",
-      "title": "Bases",
-      "items": [
-       {
-        "t": "Level 80 bases",
-        "p": [
-         "**Warlord Cuirass**: armour, and its implicit adds some Armour to elemental damage",
-         "**Corsair Coat**: evasion, with **5% movement speed**",
-         "**Feathered Raiment**: energy shield, and **Vile Robe** (level 65) is the top energy shield base",
-         "**Seastorm Mantle**: armour and energy shield, recoups damage as life"
+        "id": "bd-target",
+        "label": "Target",
+        "title": "What to aim for",
+        "items": [
+         {
+          "t": "Modifiers",
+          "p": [
+           "Energy shield bodies: **flat, % increased or hybrid** energy shield prefixes",
+           "**Spirit**",
+           "Three **elemental resistances** on the suffixes",
+           "**Item level 82** for the top resistance tier"
+          ]
+         }
         ]
        },
        {
-        "t": "Implicits count",
-        "p": [
-         "An implicit such as **movement speed** or **recoup** can beat a few points of defence"
+        "id": "bd-steps",
+        "label": "Steps",
+        "title": "Steps",
+        "items": [
+         {
+          "t": "Energy shield or life armour",
+          "p": [
+           "Buy a **Magic** base with high **flat energy shield or life** and a resistance",
+           "Use a **Greater Essence**",
+           "Use a **Preserved Rib** (armour only) with **Omen of Sinistral Necromancy** for a desecrated prefix",
+           "Fill the open suffixes with **Exalted Orbs**"
+          ],
+          "ic": "preserved-rib"
+         }
         ]
+       },
+       {
+        "id": "bd-cost",
+        "label": "Cost",
+        "title": "What it costs",
+        "items": [
+         {
+          "t": "Before you start",
+          "p": [
+           "Price the **finished item** first",
+           "Then add up the **Prices** tab before you craft"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "bd-bases",
+        "label": "Bases",
+        "title": "Bases",
+        "items": [
+         {
+          "t": "Level 80 bases",
+          "p": [
+           "**Warlord Cuirass**: armour, and its implicit adds some Armour to elemental damage",
+           "**Corsair Coat**: evasion, with **5% movement speed**",
+           "**Feathered Raiment**: energy shield, and **Vile Robe** (level 65) is the top energy shield base",
+           "**Seastorm Mantle**: armour and energy shield, recoups damage as life"
+          ]
+         },
+         {
+          "t": "Implicits count",
+          "p": [
+           "An implicit such as **movement speed** or **recoup** can beat a few points of defence"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "bd-prices",
+        "label": "Prices",
+        "title": "Prices now",
+        "items": [
+         {
+          "t": "What this shows",
+          "p": [
+           "Current **poe.ninja** prices for what this craft uses"
+          ]
+         }
+        ],
+        "rewards": {
+         "title": "Armour craft prices",
+         "cats": [],
+         "names": [
+          "Greater Essence of Enhancement",
+          "Preserved Rib",
+          "Omen of Sinistral Necromancy"
+         ]
+        }
        }
       ]
-     },
-     {
-      "id": "bd-prices",
-      "label": "Prices",
-      "title": "Prices now",
-      "items": [
-       {
-        "t": "What this shows",
-        "p": [
-         "Current **poe.ninja** prices for what this craft uses"
-        ]
-       }
-      ],
-      "rewards": {
-       "title": "Armour craft prices",
-       "cats": [],
-       "names": [
-        "Greater Essence of Enhancement",
-        "Preserved Rib",
-        "Omen of Sinistral Necromancy"
-       ]
-      }
      }
     ]
    },
    {
     "tab": "Helmet",
-    "groups": [
+    "modes": [
      {
-      "id": "he-target",
-      "label": "Target",
-      "title": "What to aim for",
-      "items": [
+      "tab": "Budget crafting",
+      "groups": [
        {
-        "t": "What to aim for",
-        "p": [
-         "High **flat energy shield or life**",
-         "Resistances on the suffixes",
-         "Start from a **high item level** base"
+        "id": "he-target",
+        "label": "Target",
+        "title": "What to aim for",
+        "items": [
+         {
+          "t": "Modifiers",
+          "p": [
+           "High **flat energy shield or life**",
+           "**Resistances** on the suffixes",
+           "Start from a **high item level** base"
+          ]
+         }
         ]
-       }
-      ]
-     },
-     {
-      "id": "he-steps",
-      "label": "Steps",
-      "title": "Steps",
-      "items": [
+       },
        {
-        "t": "Energy shield or life armour",
-        "p": [
-         "Buy a **Magic** base with high **flat energy shield or life** and a resistance",
-         "Use a **Greater Essence**",
-         "Use a **Preserved Rib** (armour only) with **Omen of Sinistral Necromancy** for a desecrated prefix",
-         "Fill the open suffixes with **Exalted Orbs**"
+        "id": "he-steps",
+        "label": "Steps",
+        "title": "Steps",
+        "items": [
+         {
+          "t": "Energy shield or life armour",
+          "p": [
+           "Buy a **Magic** base with high **flat energy shield or life** and a resistance",
+           "Use a **Greater Essence**",
+           "Use a **Preserved Rib** (armour only) with **Omen of Sinistral Necromancy** for a desecrated prefix",
+           "Fill the open suffixes with **Exalted Orbs**"
+          ],
+          "ic": "preserved-rib"
+         }
+        ]
+       },
+       {
+        "id": "he-cost",
+        "label": "Cost",
+        "title": "What it costs",
+        "items": [
+         {
+          "t": "Before you start",
+          "p": [
+           "Price the **finished item** first",
+           "Then add up the **Prices** tab before you craft"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "he-bases",
+        "label": "Bases",
+        "title": "Bases",
+        "items": [
+         {
+          "t": "Level 80 bases",
+          "p": [
+           "**Imperial Greathelm**: armour",
+           "**Freebooter Cap**: evasion",
+           "**Ancestral Tiara**: energy shield",
+           "Hybrid: **Gladiatorial Helm, Cryptic Crown, Grinning Mask**"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "he-prices",
+        "label": "Prices",
+        "title": "Prices now",
+        "items": [
+         {
+          "t": "What this shows",
+          "p": [
+           "Current **poe.ninja** prices for what this craft uses"
+          ]
+         }
         ],
-        "ic": "preserved-rib"
+        "rewards": {
+         "title": "Armour craft prices",
+         "cats": [],
+         "names": [
+          "Greater Essence of Enhancement",
+          "Preserved Rib",
+          "Omen of Sinistral Necromancy"
+         ]
+        }
        }
       ]
-     },
-     {
-      "id": "he-cost",
-      "label": "Cost",
-      "title": "What it costs",
-      "items": [
-       {
-        "t": "Before you start",
-        "p": [
-         "Price the **finished item** first",
-         "Then add up the **Prices** tab before you craft"
-        ]
-       }
-      ]
-     },
-     {
-      "id": "he-bases",
-      "label": "Bases",
-      "title": "Bases",
-      "items": [
-       {
-        "t": "Level 80 bases",
-        "p": [
-         "**Imperial Greathelm**: armour",
-         "**Freebooter Cap**: evasion",
-         "**Ancestral Tiara**: energy shield",
-         "Hybrid: **Gladiatorial Helm, Cryptic Crown, Grinning Mask**"
-        ]
-       }
-      ]
-     },
-     {
-      "id": "he-prices",
-      "label": "Prices",
-      "title": "Prices now",
-      "items": [
-       {
-        "t": "What this shows",
-        "p": [
-         "Current **poe.ninja** prices for what this craft uses"
-        ]
-       }
-      ],
-      "rewards": {
-       "title": "Armour craft prices",
-       "cats": [],
-       "names": [
-        "Greater Essence of Enhancement",
-        "Preserved Rib",
-        "Omen of Sinistral Necromancy"
-       ]
-      }
      }
     ]
    },
@@ -1322,1468 +1345,1576 @@ const ENDGAME_SECTIONS=[
     "pages": [
      {
       "tab": "Bows",
-      "groups": [
+      "modes": [
        {
-        "id": "bows-target",
-        "label": "Target",
-        "title": "What to aim for",
-        "items": [
+        "tab": "Budget crafting",
+        "groups": [
          {
-          "t": "Martial weapons",
-          "p": [
-           "**Item level 82** for the top tiers"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "bows-steps",
-        "label": "Steps",
-        "title": "Martial weapon steps",
-        "items": [
-         {
-          "t": "1. Base",
-          "p": [
-           "Spears and bows: **item level 82**"
+          "id": "bows-target",
+          "label": "Target",
+          "title": "What to aim for",
+          "items": [
+           {
+            "t": "Modifiers",
+            "p": [
+             "**Increased physical damage** is the top prefix, up to **170 to 179%** at **item level 82**",
+             "**Flat physical damage**",
+             "**Attack speed**"
+            ]
+           }
           ]
          },
          {
-          "t": "2. Essence",
-          "p": [
-           "Make it Rare with an **Essence**, such as **Greater Essence of Abrasion** for flat physical damage",
-           "An item holds only **one crafted modifier**",
-           "A Perfect Essence cannot go on after a normal one"
-          ],
-          "ic": "greater-essence-of-abrasion"
+          "id": "bows-steps",
+          "label": "Steps",
+          "title": "Martial weapon steps",
+          "items": [
+           {
+            "t": "1. Base",
+            "p": [
+             "Spears and bows: **item level 82**"
+            ]
+           },
+           {
+            "t": "2. Essence",
+            "p": [
+             "Make it Rare with an **Essence**, such as **Greater Essence of Abrasion** for flat physical damage",
+             "An item holds only **one crafted modifier**",
+             "A Perfect Essence cannot go on after a normal one"
+            ],
+            "ic": "greater-essence-of-abrasion"
+           },
+           {
+            "t": "3. Desecrate",
+            "p": [
+             "Use a **Preserved Jawbone** (weapons and quivers) and reveal it at the **Well of Souls**",
+             "**Omen of Sinistral Necromancy** limits it to a prefix",
+             "**Omen of Dextral Necromancy** limits it to a suffix"
+            ],
+            "ic": "omen-of-sinistral-necromancy"
+           },
+           {
+            "t": "4. Fill",
+            "p": [
+             "Fill the last slots with **Exalted Orbs**"
+            ],
+            "ic": "exalted"
+           }
+          ]
          },
          {
-          "t": "3. Desecrate",
-          "p": [
-           "Use a **Preserved Jawbone** (weapons and quivers) and reveal it at the **Well of Souls**",
-           "**Omen of Sinistral Necromancy** limits it to a prefix",
-           "**Omen of Dextral Necromancy** limits it to a suffix"
-          ],
-          "ic": "omen-of-sinistral-necromancy"
+          "id": "bows-cost",
+          "label": "Cost",
+          "title": "What it costs",
+          "items": [
+           {
+            "t": "Before you start",
+            "p": [
+             "Price the **finished item** first",
+             "Then add up the **Prices** tab before you craft"
+            ]
+           }
+          ]
          },
          {
-          "t": "4. Fill",
-          "p": [
-           "Fill the last slots with **Exalted Orbs**"
+          "id": "bows-bases",
+          "label": "Bases",
+          "title": "Bases",
+          "items": [
+           {
+            "t": "Bows",
+            "p": [
+             "**Fanatic Bow** (79) has the highest base damage",
+             "**Obliterator Bow** (78): 50% increased Rain projectiles",
+             "**Gemini Bow** (78): +50% chance of an extra projectile",
+             "**Guardian Bow** (77): 25 to 35% chance to Chain"
+            ]
+           }
+          ]
+         },
+         {
+          "id": "bows-prices",
+          "label": "Prices",
+          "title": "Prices now",
+          "items": [
+           {
+            "t": "What this shows",
+            "p": [
+             "Current **poe.ninja** prices for what weapon crafts use"
+            ]
+           }
           ],
-          "ic": "exalted"
+          "rewards": {
+           "title": "Weapon craft prices",
+           "cats": [],
+           "names": [
+            "Greater Essence of Abrasion",
+            "Omen of Sinistral Necromancy",
+            "Omen of Dextral Necromancy",
+            "Preserved Jawbone"
+           ]
+          }
          }
         ]
-       },
-       {
-        "id": "bows-cost",
-        "label": "Cost",
-        "title": "What it costs",
-        "items": [
-         {
-          "t": "Before you start",
-          "p": [
-           "Price the **finished item** first",
-           "Then add up the **Prices** tab before you craft"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "bows-bases",
-        "label": "Bases",
-        "title": "Bases",
-        "items": [
-         {
-          "t": "Bows",
-          "p": [
-           "**Fanatic Bow** (79) has the highest base damage",
-           "**Obliterator Bow** (78): 50% increased Rain projectiles",
-           "**Gemini Bow** (78): +50% chance of an extra projectile",
-           "**Guardian Bow** (77): 25 to 35% chance to Chain"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "bows-prices",
-        "label": "Prices",
-        "title": "Prices now",
-        "items": [
-         {
-          "t": "What this shows",
-          "p": [
-           "Current **poe.ninja** prices for what weapon crafts use"
-          ]
-         }
-        ],
-        "rewards": {
-         "title": "Weapon craft prices",
-         "cats": [],
-         "names": [
-          "Greater Essence of Abrasion",
-          "Omen of Sinistral Necromancy",
-          "Omen of Dextral Necromancy",
-          "Preserved Jawbone"
-         ]
-        }
        }
       ]
      },
      {
       "tab": "Crossbows",
-      "groups": [
+      "modes": [
        {
-        "id": "crossbows-target",
-        "label": "Target",
-        "title": "What to aim for",
-        "items": [
+        "tab": "Budget crafting",
+        "groups": [
          {
-          "t": "Martial weapons",
-          "p": [
-           "**Item level 82** for the top tiers"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "crossbows-steps",
-        "label": "Steps",
-        "title": "Martial weapon steps",
-        "items": [
-         {
-          "t": "1. Base",
-          "p": [
-           "Spears and bows: **item level 82**"
+          "id": "crossbows-target",
+          "label": "Target",
+          "title": "What to aim for",
+          "items": [
+           {
+            "t": "Modifiers",
+            "p": [
+             "**Increased physical damage** is the top prefix, up to **170 to 179%** at **item level 82**",
+             "**Flat physical damage**",
+             "**Attack speed**"
+            ]
+           }
           ]
          },
          {
-          "t": "2. Essence",
-          "p": [
-           "Make it Rare with an **Essence**, such as **Greater Essence of Abrasion** for flat physical damage",
-           "An item holds only **one crafted modifier**",
-           "A Perfect Essence cannot go on after a normal one"
-          ],
-          "ic": "greater-essence-of-abrasion"
+          "id": "crossbows-steps",
+          "label": "Steps",
+          "title": "Martial weapon steps",
+          "items": [
+           {
+            "t": "1. Base",
+            "p": [
+             "Spears and bows: **item level 82**"
+            ]
+           },
+           {
+            "t": "2. Essence",
+            "p": [
+             "Make it Rare with an **Essence**, such as **Greater Essence of Abrasion** for flat physical damage",
+             "An item holds only **one crafted modifier**",
+             "A Perfect Essence cannot go on after a normal one"
+            ],
+            "ic": "greater-essence-of-abrasion"
+           },
+           {
+            "t": "3. Desecrate",
+            "p": [
+             "Use a **Preserved Jawbone** (weapons and quivers) and reveal it at the **Well of Souls**",
+             "**Omen of Sinistral Necromancy** limits it to a prefix",
+             "**Omen of Dextral Necromancy** limits it to a suffix"
+            ],
+            "ic": "omen-of-sinistral-necromancy"
+           },
+           {
+            "t": "4. Fill",
+            "p": [
+             "Fill the last slots with **Exalted Orbs**"
+            ],
+            "ic": "exalted"
+           }
+          ]
          },
          {
-          "t": "3. Desecrate",
-          "p": [
-           "Use a **Preserved Jawbone** (weapons and quivers) and reveal it at the **Well of Souls**",
-           "**Omen of Sinistral Necromancy** limits it to a prefix",
-           "**Omen of Dextral Necromancy** limits it to a suffix"
-          ],
-          "ic": "omen-of-sinistral-necromancy"
+          "id": "crossbows-cost",
+          "label": "Cost",
+          "title": "What it costs",
+          "items": [
+           {
+            "t": "Before you start",
+            "p": [
+             "Price the **finished item** first",
+             "Then add up the **Prices** tab before you craft"
+            ]
+           }
+          ]
          },
          {
-          "t": "4. Fill",
-          "p": [
-           "Fill the last slots with **Exalted Orbs**"
+          "id": "crossbows-bases",
+          "label": "Bases",
+          "title": "Bases",
+          "items": [
+           {
+            "t": "Crossbows",
+            "p": [
+             "**Siege Crossbow** (79) and **Bombard Crossbow** (33): an extra grenade",
+             "**Gemini Crossbow** (78): Rain skills fire an extra projectile",
+             "**Elegant Crossbow** (78): bolts pierce 1 more target",
+             "**Engraved Crossbow** (70): loads an extra bolt"
+            ]
+           }
+          ]
+         },
+         {
+          "id": "crossbows-prices",
+          "label": "Prices",
+          "title": "Prices now",
+          "items": [
+           {
+            "t": "What this shows",
+            "p": [
+             "Current **poe.ninja** prices for what weapon crafts use"
+            ]
+           }
           ],
-          "ic": "exalted"
+          "rewards": {
+           "title": "Weapon craft prices",
+           "cats": [],
+           "names": [
+            "Greater Essence of Abrasion",
+            "Omen of Sinistral Necromancy",
+            "Omen of Dextral Necromancy",
+            "Preserved Jawbone"
+           ]
+          }
          }
         ]
-       },
-       {
-        "id": "crossbows-cost",
-        "label": "Cost",
-        "title": "What it costs",
-        "items": [
-         {
-          "t": "Before you start",
-          "p": [
-           "Price the **finished item** first",
-           "Then add up the **Prices** tab before you craft"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "crossbows-bases",
-        "label": "Bases",
-        "title": "Bases",
-        "items": [
-         {
-          "t": "Crossbows",
-          "p": [
-           "**Siege Crossbow** (79) and **Bombard Crossbow** (33): an extra grenade",
-           "**Gemini Crossbow** (78): Rain skills fire an extra projectile",
-           "**Elegant Crossbow** (78): bolts pierce 1 more target",
-           "**Engraved Crossbow** (70): loads an extra bolt"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "crossbows-prices",
-        "label": "Prices",
-        "title": "Prices now",
-        "items": [
-         {
-          "t": "What this shows",
-          "p": [
-           "Current **poe.ninja** prices for what weapon crafts use"
-          ]
-         }
-        ],
-        "rewards": {
-         "title": "Weapon craft prices",
-         "cats": [],
-         "names": [
-          "Greater Essence of Abrasion",
-          "Omen of Sinistral Necromancy",
-          "Omen of Dextral Necromancy",
-          "Preserved Jawbone"
-         ]
-        }
        }
       ]
      },
      {
       "tab": "Spears",
-      "groups": [
+      "modes": [
        {
-        "id": "spears-target",
-        "label": "Target",
-        "title": "What to aim for",
-        "items": [
+        "tab": "Budget crafting",
+        "groups": [
          {
-          "t": "Martial weapons",
-          "p": [
-           "**Item level 82** for the top tiers"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "spears-steps",
-        "label": "Steps",
-        "title": "Martial weapon steps",
-        "items": [
-         {
-          "t": "1. Base",
-          "p": [
-           "Spears and bows: **item level 82**"
+          "id": "spears-target",
+          "label": "Target",
+          "title": "What to aim for",
+          "items": [
+           {
+            "t": "Modifiers",
+            "p": [
+             "**Increased physical damage** is the top prefix, up to **170 to 179%** at **item level 82**",
+             "**Flat physical damage**",
+             "**Attack speed**"
+            ]
+           }
           ]
          },
          {
-          "t": "2. Essence",
-          "p": [
-           "Make it Rare with an **Essence**, such as **Greater Essence of Abrasion** for flat physical damage",
-           "An item holds only **one crafted modifier**",
-           "A Perfect Essence cannot go on after a normal one"
-          ],
-          "ic": "greater-essence-of-abrasion"
+          "id": "spears-steps",
+          "label": "Steps",
+          "title": "Martial weapon steps",
+          "items": [
+           {
+            "t": "1. Base",
+            "p": [
+             "Spears and bows: **item level 82**"
+            ]
+           },
+           {
+            "t": "2. Essence",
+            "p": [
+             "Make it Rare with an **Essence**, such as **Greater Essence of Abrasion** for flat physical damage",
+             "An item holds only **one crafted modifier**",
+             "A Perfect Essence cannot go on after a normal one"
+            ],
+            "ic": "greater-essence-of-abrasion"
+           },
+           {
+            "t": "3. Desecrate",
+            "p": [
+             "Use a **Preserved Jawbone** (weapons and quivers) and reveal it at the **Well of Souls**",
+             "**Omen of Sinistral Necromancy** limits it to a prefix",
+             "**Omen of Dextral Necromancy** limits it to a suffix"
+            ],
+            "ic": "omen-of-sinistral-necromancy"
+           },
+           {
+            "t": "4. Fill",
+            "p": [
+             "Fill the last slots with **Exalted Orbs**"
+            ],
+            "ic": "exalted"
+           }
+          ]
          },
          {
-          "t": "3. Desecrate",
-          "p": [
-           "Use a **Preserved Jawbone** (weapons and quivers) and reveal it at the **Well of Souls**",
-           "**Omen of Sinistral Necromancy** limits it to a prefix",
-           "**Omen of Dextral Necromancy** limits it to a suffix"
-          ],
-          "ic": "omen-of-sinistral-necromancy"
+          "id": "spears-cost",
+          "label": "Cost",
+          "title": "What it costs",
+          "items": [
+           {
+            "t": "Before you start",
+            "p": [
+             "Price the **finished item** first",
+             "Then add up the **Prices** tab before you craft"
+            ]
+           }
+          ]
          },
          {
-          "t": "4. Fill",
-          "p": [
-           "Fill the last slots with **Exalted Orbs**"
+          "id": "spears-bases",
+          "label": "Bases",
+          "title": "Bases",
+          "items": [
+           {
+            "t": "Spears",
+            "p": [
+             "Every spear gives **Spear Throw**",
+             "**Grand Spear** (79): 25% increased melee strike range",
+             "**Flying Spear** (78): projectile speed",
+             "**Akoyan Spear** (78): Ancestrally Boosted strikes",
+             "**Temple Spear** (76): +20 Spirit"
+            ]
+           }
+          ]
+         },
+         {
+          "id": "spears-prices",
+          "label": "Prices",
+          "title": "Prices now",
+          "items": [
+           {
+            "t": "What this shows",
+            "p": [
+             "Current **poe.ninja** prices for what weapon crafts use"
+            ]
+           }
           ],
-          "ic": "exalted"
+          "rewards": {
+           "title": "Weapon craft prices",
+           "cats": [],
+           "names": [
+            "Greater Essence of Abrasion",
+            "Omen of Sinistral Necromancy",
+            "Omen of Dextral Necromancy",
+            "Preserved Jawbone"
+           ]
+          }
          }
         ]
-       },
-       {
-        "id": "spears-cost",
-        "label": "Cost",
-        "title": "What it costs",
-        "items": [
-         {
-          "t": "Before you start",
-          "p": [
-           "Price the **finished item** first",
-           "Then add up the **Prices** tab before you craft"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "spears-bases",
-        "label": "Bases",
-        "title": "Bases",
-        "items": [
-         {
-          "t": "Spears",
-          "p": [
-           "Every spear gives **Spear Throw**",
-           "**Grand Spear** (79): 25% increased melee strike range",
-           "**Flying Spear** (78): projectile speed",
-           "**Akoyan Spear** (78): Ancestrally Boosted strikes",
-           "**Temple Spear** (76): +20 Spirit"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "spears-prices",
-        "label": "Prices",
-        "title": "Prices now",
-        "items": [
-         {
-          "t": "What this shows",
-          "p": [
-           "Current **poe.ninja** prices for what weapon crafts use"
-          ]
-         }
-        ],
-        "rewards": {
-         "title": "Weapon craft prices",
-         "cats": [],
-         "names": [
-          "Greater Essence of Abrasion",
-          "Omen of Sinistral Necromancy",
-          "Omen of Dextral Necromancy",
-          "Preserved Jawbone"
-         ]
-        }
        }
       ]
      },
      {
       "tab": "1H maces",
-      "groups": [
+      "modes": [
        {
-        "id": "1hmaces-target",
-        "label": "Target",
-        "title": "What to aim for",
-        "items": [
+        "tab": "Budget crafting",
+        "groups": [
          {
-          "t": "Martial weapons",
-          "p": [
-           "**Item level 82** for the top tiers"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "1hmaces-steps",
-        "label": "Steps",
-        "title": "Martial weapon steps",
-        "items": [
-         {
-          "t": "1. Base",
-          "p": [
-           "Spears and bows: **item level 82**"
+          "id": "1hmaces-target",
+          "label": "Target",
+          "title": "What to aim for",
+          "items": [
+           {
+            "t": "Modifiers",
+            "p": [
+             "**Increased physical damage** is the top prefix, up to **170 to 179%** at **item level 82**",
+             "**Flat physical damage**",
+             "**Attack speed**"
+            ]
+           }
           ]
          },
          {
-          "t": "2. Essence",
-          "p": [
-           "Make it Rare with an **Essence**, such as **Greater Essence of Abrasion** for flat physical damage",
-           "An item holds only **one crafted modifier**",
-           "A Perfect Essence cannot go on after a normal one"
-          ],
-          "ic": "greater-essence-of-abrasion"
+          "id": "1hmaces-steps",
+          "label": "Steps",
+          "title": "Martial weapon steps",
+          "items": [
+           {
+            "t": "1. Base",
+            "p": [
+             "Spears and bows: **item level 82**"
+            ]
+           },
+           {
+            "t": "2. Essence",
+            "p": [
+             "Make it Rare with an **Essence**, such as **Greater Essence of Abrasion** for flat physical damage",
+             "An item holds only **one crafted modifier**",
+             "A Perfect Essence cannot go on after a normal one"
+            ],
+            "ic": "greater-essence-of-abrasion"
+           },
+           {
+            "t": "3. Desecrate",
+            "p": [
+             "Use a **Preserved Jawbone** (weapons and quivers) and reveal it at the **Well of Souls**",
+             "**Omen of Sinistral Necromancy** limits it to a prefix",
+             "**Omen of Dextral Necromancy** limits it to a suffix"
+            ],
+            "ic": "omen-of-sinistral-necromancy"
+           },
+           {
+            "t": "4. Fill",
+            "p": [
+             "Fill the last slots with **Exalted Orbs**"
+            ],
+            "ic": "exalted"
+           }
+          ]
          },
          {
-          "t": "3. Desecrate",
-          "p": [
-           "Use a **Preserved Jawbone** (weapons and quivers) and reveal it at the **Well of Souls**",
-           "**Omen of Sinistral Necromancy** limits it to a prefix",
-           "**Omen of Dextral Necromancy** limits it to a suffix"
-          ],
-          "ic": "omen-of-sinistral-necromancy"
+          "id": "1hmaces-cost",
+          "label": "Cost",
+          "title": "What it costs",
+          "items": [
+           {
+            "t": "Before you start",
+            "p": [
+             "Price the **finished item** first",
+             "Then add up the **Prices** tab before you craft"
+            ]
+           }
+          ]
          },
          {
-          "t": "4. Fill",
-          "p": [
-           "Fill the last slots with **Exalted Orbs**"
+          "id": "1hmaces-bases",
+          "label": "Bases",
+          "title": "Bases",
+          "items": [
+           {
+            "t": "One-hand maces",
+            "p": [
+             "**Molten Hammer** (77) has the highest base damage, with fire on top of physical",
+             "**Fortified Hammer** (79) and **Akoyan Club** (78)",
+             "**Strife Pick** (78): +5 to 10% critical damage bonus",
+             "**Marauding Mace** (77): breaks armour on hit"
+            ]
+           }
+          ]
+         },
+         {
+          "id": "1hmaces-prices",
+          "label": "Prices",
+          "title": "Prices now",
+          "items": [
+           {
+            "t": "What this shows",
+            "p": [
+             "Current **poe.ninja** prices for what weapon crafts use"
+            ]
+           }
           ],
-          "ic": "exalted"
+          "rewards": {
+           "title": "Weapon craft prices",
+           "cats": [],
+           "names": [
+            "Greater Essence of Abrasion",
+            "Omen of Sinistral Necromancy",
+            "Omen of Dextral Necromancy",
+            "Preserved Jawbone"
+           ]
+          }
          }
         ]
-       },
-       {
-        "id": "1hmaces-cost",
-        "label": "Cost",
-        "title": "What it costs",
-        "items": [
-         {
-          "t": "Before you start",
-          "p": [
-           "Price the **finished item** first",
-           "Then add up the **Prices** tab before you craft"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "1hmaces-bases",
-        "label": "Bases",
-        "title": "Bases",
-        "items": [
-         {
-          "t": "One-hand maces",
-          "p": [
-           "**Molten Hammer** (77) has the highest base damage, with fire on top of physical",
-           "**Fortified Hammer** (79) and **Akoyan Club** (78)",
-           "**Strife Pick** (78): +5 to 10% critical damage bonus",
-           "**Marauding Mace** (77): breaks armour on hit"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "1hmaces-prices",
-        "label": "Prices",
-        "title": "Prices now",
-        "items": [
-         {
-          "t": "What this shows",
-          "p": [
-           "Current **poe.ninja** prices for what weapon crafts use"
-          ]
-         }
-        ],
-        "rewards": {
-         "title": "Weapon craft prices",
-         "cats": [],
-         "names": [
-          "Greater Essence of Abrasion",
-          "Omen of Sinistral Necromancy",
-          "Omen of Dextral Necromancy",
-          "Preserved Jawbone"
-         ]
-        }
        }
       ]
      },
      {
       "tab": "2H maces",
-      "groups": [
+      "modes": [
        {
-        "id": "2hmaces-target",
-        "label": "Target",
-        "title": "What to aim for",
-        "items": [
+        "tab": "Budget crafting",
+        "groups": [
          {
-          "t": "Martial weapons",
-          "p": [
-           "**Item level 82** for the top tiers"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "2hmaces-steps",
-        "label": "Steps",
-        "title": "Martial weapon steps",
-        "items": [
-         {
-          "t": "1. Base",
-          "p": [
-           "Spears and bows: **item level 82**"
+          "id": "2hmaces-target",
+          "label": "Target",
+          "title": "What to aim for",
+          "items": [
+           {
+            "t": "Modifiers",
+            "p": [
+             "**Increased physical damage** is the top prefix, up to **170 to 179%** at **item level 82**",
+             "**Flat physical damage**",
+             "**Attack speed**"
+            ]
+           }
           ]
          },
          {
-          "t": "2. Essence",
-          "p": [
-           "Make it Rare with an **Essence**, such as **Greater Essence of Abrasion** for flat physical damage",
-           "An item holds only **one crafted modifier**",
-           "A Perfect Essence cannot go on after a normal one"
-          ],
-          "ic": "greater-essence-of-abrasion"
+          "id": "2hmaces-steps",
+          "label": "Steps",
+          "title": "Martial weapon steps",
+          "items": [
+           {
+            "t": "1. Base",
+            "p": [
+             "Spears and bows: **item level 82**"
+            ]
+           },
+           {
+            "t": "2. Essence",
+            "p": [
+             "Make it Rare with an **Essence**, such as **Greater Essence of Abrasion** for flat physical damage",
+             "An item holds only **one crafted modifier**",
+             "A Perfect Essence cannot go on after a normal one"
+            ],
+            "ic": "greater-essence-of-abrasion"
+           },
+           {
+            "t": "3. Desecrate",
+            "p": [
+             "Use a **Preserved Jawbone** (weapons and quivers) and reveal it at the **Well of Souls**",
+             "**Omen of Sinistral Necromancy** limits it to a prefix",
+             "**Omen of Dextral Necromancy** limits it to a suffix"
+            ],
+            "ic": "omen-of-sinistral-necromancy"
+           },
+           {
+            "t": "4. Fill",
+            "p": [
+             "Fill the last slots with **Exalted Orbs**"
+            ],
+            "ic": "exalted"
+           }
+          ]
          },
          {
-          "t": "3. Desecrate",
-          "p": [
-           "Use a **Preserved Jawbone** (weapons and quivers) and reveal it at the **Well of Souls**",
-           "**Omen of Sinistral Necromancy** limits it to a prefix",
-           "**Omen of Dextral Necromancy** limits it to a suffix"
-          ],
-          "ic": "omen-of-sinistral-necromancy"
+          "id": "2hmaces-cost",
+          "label": "Cost",
+          "title": "What it costs",
+          "items": [
+           {
+            "t": "Before you start",
+            "p": [
+             "Price the **finished item** first",
+             "Then add up the **Prices** tab before you craft"
+            ]
+           }
+          ]
          },
          {
-          "t": "4. Fill",
-          "p": [
-           "Fill the last slots with **Exalted Orbs**"
+          "id": "2hmaces-bases",
+          "label": "Bases",
+          "title": "Bases",
+          "items": [
+           {
+            "t": "Two-hand maces",
+            "p": [
+             "**Ruination Maul** (79): enemies explode on critical kill",
+             "**Tawhoan Greatclub** (78): Warcries empower an extra attack",
+             "**Fanatic Greathammer** (78), **Massive Greathammer** (77), **Ironwood Greathammer** (77)"
+            ]
+           }
+          ]
+         },
+         {
+          "id": "2hmaces-prices",
+          "label": "Prices",
+          "title": "Prices now",
+          "items": [
+           {
+            "t": "What this shows",
+            "p": [
+             "Current **poe.ninja** prices for what weapon crafts use"
+            ]
+           }
           ],
-          "ic": "exalted"
+          "rewards": {
+           "title": "Weapon craft prices",
+           "cats": [],
+           "names": [
+            "Greater Essence of Abrasion",
+            "Omen of Sinistral Necromancy",
+            "Omen of Dextral Necromancy",
+            "Preserved Jawbone"
+           ]
+          }
          }
         ]
-       },
-       {
-        "id": "2hmaces-cost",
-        "label": "Cost",
-        "title": "What it costs",
-        "items": [
-         {
-          "t": "Before you start",
-          "p": [
-           "Price the **finished item** first",
-           "Then add up the **Prices** tab before you craft"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "2hmaces-bases",
-        "label": "Bases",
-        "title": "Bases",
-        "items": [
-         {
-          "t": "Two-hand maces",
-          "p": [
-           "**Ruination Maul** (79): enemies explode on critical kill",
-           "**Tawhoan Greatclub** (78): Warcries empower an extra attack",
-           "**Fanatic Greathammer** (78), **Massive Greathammer** (77), **Ironwood Greathammer** (77)"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "2hmaces-prices",
-        "label": "Prices",
-        "title": "Prices now",
-        "items": [
-         {
-          "t": "What this shows",
-          "p": [
-           "Current **poe.ninja** prices for what weapon crafts use"
-          ]
-         }
-        ],
-        "rewards": {
-         "title": "Weapon craft prices",
-         "cats": [],
-         "names": [
-          "Greater Essence of Abrasion",
-          "Omen of Sinistral Necromancy",
-          "Omen of Dextral Necromancy",
-          "Preserved Jawbone"
-         ]
-        }
        }
       ]
      },
      {
       "tab": "Quarterstaves",
-      "groups": [
+      "modes": [
        {
-        "id": "quarterstaves-target",
-        "label": "Target",
-        "title": "What to aim for",
-        "items": [
+        "tab": "Budget crafting",
+        "groups": [
          {
-          "t": "Martial weapons",
-          "p": [
-           "**Item level 82** for the top tiers"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "quarterstaves-steps",
-        "label": "Steps",
-        "title": "Martial weapon steps",
-        "items": [
-         {
-          "t": "1. Base",
-          "p": [
-           "Spears and bows: **item level 82**"
+          "id": "quarterstaves-target",
+          "label": "Target",
+          "title": "What to aim for",
+          "items": [
+           {
+            "t": "Modifiers",
+            "p": [
+             "**Increased physical damage** is the top prefix, up to **170 to 179%** at **item level 82**",
+             "**Flat physical damage**",
+             "**Attack speed**"
+            ]
+           }
           ]
          },
          {
-          "t": "2. Essence",
-          "p": [
-           "Make it Rare with an **Essence**, such as **Greater Essence of Abrasion** for flat physical damage",
-           "An item holds only **one crafted modifier**",
-           "A Perfect Essence cannot go on after a normal one"
-          ],
-          "ic": "greater-essence-of-abrasion"
+          "id": "quarterstaves-steps",
+          "label": "Steps",
+          "title": "Martial weapon steps",
+          "items": [
+           {
+            "t": "1. Base",
+            "p": [
+             "Spears and bows: **item level 82**"
+            ]
+           },
+           {
+            "t": "2. Essence",
+            "p": [
+             "Make it Rare with an **Essence**, such as **Greater Essence of Abrasion** for flat physical damage",
+             "An item holds only **one crafted modifier**",
+             "A Perfect Essence cannot go on after a normal one"
+            ],
+            "ic": "greater-essence-of-abrasion"
+           },
+           {
+            "t": "3. Desecrate",
+            "p": [
+             "Use a **Preserved Jawbone** (weapons and quivers) and reveal it at the **Well of Souls**",
+             "**Omen of Sinistral Necromancy** limits it to a prefix",
+             "**Omen of Dextral Necromancy** limits it to a suffix"
+            ],
+            "ic": "omen-of-sinistral-necromancy"
+           },
+           {
+            "t": "4. Fill",
+            "p": [
+             "Fill the last slots with **Exalted Orbs**"
+            ],
+            "ic": "exalted"
+           }
+          ]
          },
          {
-          "t": "3. Desecrate",
-          "p": [
-           "Use a **Preserved Jawbone** (weapons and quivers) and reveal it at the **Well of Souls**",
-           "**Omen of Sinistral Necromancy** limits it to a prefix",
-           "**Omen of Dextral Necromancy** limits it to a suffix"
-          ],
-          "ic": "omen-of-sinistral-necromancy"
+          "id": "quarterstaves-cost",
+          "label": "Cost",
+          "title": "What it costs",
+          "items": [
+           {
+            "t": "Before you start",
+            "p": [
+             "Price the **finished item** first",
+             "Then add up the **Prices** tab before you craft"
+            ]
+           }
+          ]
          },
          {
-          "t": "4. Fill",
-          "p": [
-           "Fill the last slots with **Exalted Orbs**"
+          "id": "quarterstaves-bases",
+          "label": "Bases",
+          "title": "Bases",
+          "items": [
+           {
+            "t": "Quarterstaves",
+            "p": [
+             "**Aegis Quarterstaff** (79): +12 to 18% block chance",
+             "**Dreaming Quarterstaff** (78): Broken Stance magnitude",
+             "**Razor Quarterstaff** (77): Fissures branch an extra time",
+             "**Pious Quarterstaff** (76): 10 to 12% increased Spirit"
+            ]
+           }
+          ]
+         },
+         {
+          "id": "quarterstaves-prices",
+          "label": "Prices",
+          "title": "Prices now",
+          "items": [
+           {
+            "t": "What this shows",
+            "p": [
+             "Current **poe.ninja** prices for what weapon crafts use"
+            ]
+           }
           ],
-          "ic": "exalted"
+          "rewards": {
+           "title": "Weapon craft prices",
+           "cats": [],
+           "names": [
+            "Greater Essence of Abrasion",
+            "Omen of Sinistral Necromancy",
+            "Omen of Dextral Necromancy",
+            "Preserved Jawbone"
+           ]
+          }
          }
         ]
-       },
-       {
-        "id": "quarterstaves-cost",
-        "label": "Cost",
-        "title": "What it costs",
-        "items": [
-         {
-          "t": "Before you start",
-          "p": [
-           "Price the **finished item** first",
-           "Then add up the **Prices** tab before you craft"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "quarterstaves-bases",
-        "label": "Bases",
-        "title": "Bases",
-        "items": [
-         {
-          "t": "Quarterstaves",
-          "p": [
-           "**Aegis Quarterstaff** (79): +12 to 18% block chance",
-           "**Dreaming Quarterstaff** (78): Broken Stance magnitude",
-           "**Razor Quarterstaff** (77): Fissures branch an extra time",
-           "**Pious Quarterstaff** (76): 10 to 12% increased Spirit"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "quarterstaves-prices",
-        "label": "Prices",
-        "title": "Prices now",
-        "items": [
-         {
-          "t": "What this shows",
-          "p": [
-           "Current **poe.ninja** prices for what weapon crafts use"
-          ]
-         }
-        ],
-        "rewards": {
-         "title": "Weapon craft prices",
-         "cats": [],
-         "names": [
-          "Greater Essence of Abrasion",
-          "Omen of Sinistral Necromancy",
-          "Omen of Dextral Necromancy",
-          "Preserved Jawbone"
-         ]
-        }
        }
       ]
      },
      {
       "tab": "Swords",
-      "groups": [
+      "modes": [
        {
-        "id": "swords-target",
-        "label": "Target",
-        "title": "What to aim for",
-        "items": [
+        "tab": "Budget crafting",
+        "groups": [
          {
-          "t": "Martial weapons",
-          "p": [
-           "**Item level 82** for the top tiers"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "swords-steps",
-        "label": "Steps",
-        "title": "Martial weapon steps",
-        "items": [
-         {
-          "t": "1. Base",
-          "p": [
-           "Spears and bows: **item level 82**"
+          "id": "swords-target",
+          "label": "Target",
+          "title": "What to aim for",
+          "items": [
+           {
+            "t": "Modifiers",
+            "p": [
+             "**Increased physical damage** is the top prefix, up to **170 to 179%** at **item level 82**",
+             "**Flat physical damage**",
+             "**Attack speed**"
+            ]
+           }
           ]
          },
          {
-          "t": "2. Essence",
-          "p": [
-           "Make it Rare with an **Essence**, such as **Greater Essence of Abrasion** for flat physical damage",
-           "An item holds only **one crafted modifier**",
-           "A Perfect Essence cannot go on after a normal one"
-          ],
-          "ic": "greater-essence-of-abrasion"
+          "id": "swords-steps",
+          "label": "Steps",
+          "title": "Martial weapon steps",
+          "items": [
+           {
+            "t": "1. Base",
+            "p": [
+             "Spears and bows: **item level 82**"
+            ]
+           },
+           {
+            "t": "2. Essence",
+            "p": [
+             "Make it Rare with an **Essence**, such as **Greater Essence of Abrasion** for flat physical damage",
+             "An item holds only **one crafted modifier**",
+             "A Perfect Essence cannot go on after a normal one"
+            ],
+            "ic": "greater-essence-of-abrasion"
+           },
+           {
+            "t": "3. Desecrate",
+            "p": [
+             "Use a **Preserved Jawbone** (weapons and quivers) and reveal it at the **Well of Souls**",
+             "**Omen of Sinistral Necromancy** limits it to a prefix",
+             "**Omen of Dextral Necromancy** limits it to a suffix"
+            ],
+            "ic": "omen-of-sinistral-necromancy"
+           },
+           {
+            "t": "4. Fill",
+            "p": [
+             "Fill the last slots with **Exalted Orbs**"
+            ],
+            "ic": "exalted"
+           }
+          ]
          },
          {
-          "t": "3. Desecrate",
-          "p": [
-           "Use a **Preserved Jawbone** (weapons and quivers) and reveal it at the **Well of Souls**",
-           "**Omen of Sinistral Necromancy** limits it to a prefix",
-           "**Omen of Dextral Necromancy** limits it to a suffix"
-          ],
-          "ic": "omen-of-sinistral-necromancy"
+          "id": "swords-cost",
+          "label": "Cost",
+          "title": "What it costs",
+          "items": [
+           {
+            "t": "Before you start",
+            "p": [
+             "Price the **finished item** first",
+             "Then add up the **Prices** tab before you craft"
+            ]
+           }
+          ]
          },
          {
-          "t": "4. Fill",
-          "p": [
-           "Fill the last slots with **Exalted Orbs**"
+          "id": "swords-bases",
+          "label": "Bases",
+          "title": "Bases",
+          "items": [
+           {
+            "t": "Swords",
+            "p": [
+             "**Molten Shortsword** (79), **Imperial Sword** (78), **Messer** (77), **Vampiric Sword** (76)",
+             "**Balanced Longsword** (79), **Tyrant Blade** (78), **Khanda** (77), **Holy Longsword** (75), **Greatsword** (73)"
+            ]
+           }
+          ]
+         },
+         {
+          "id": "swords-prices",
+          "label": "Prices",
+          "title": "Prices now",
+          "items": [
+           {
+            "t": "What this shows",
+            "p": [
+             "Current **poe.ninja** prices for what weapon crafts use"
+            ]
+           }
           ],
-          "ic": "exalted"
+          "rewards": {
+           "title": "Weapon craft prices",
+           "cats": [],
+           "names": [
+            "Greater Essence of Abrasion",
+            "Omen of Sinistral Necromancy",
+            "Omen of Dextral Necromancy",
+            "Preserved Jawbone"
+           ]
+          }
          }
         ]
-       },
-       {
-        "id": "swords-cost",
-        "label": "Cost",
-        "title": "What it costs",
-        "items": [
-         {
-          "t": "Before you start",
-          "p": [
-           "Price the **finished item** first",
-           "Then add up the **Prices** tab before you craft"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "swords-bases",
-        "label": "Bases",
-        "title": "Bases",
-        "items": [
-         {
-          "t": "Swords",
-          "p": [
-           "**Molten Shortsword** (79), **Imperial Sword** (78), **Messer** (77), **Vampiric Sword** (76)",
-           "**Balanced Longsword** (79), **Tyrant Blade** (78), **Khanda** (77), **Holy Longsword** (75), **Greatsword** (73)"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "swords-prices",
-        "label": "Prices",
-        "title": "Prices now",
-        "items": [
-         {
-          "t": "What this shows",
-          "p": [
-           "Current **poe.ninja** prices for what weapon crafts use"
-          ]
-         }
-        ],
-        "rewards": {
-         "title": "Weapon craft prices",
-         "cats": [],
-         "names": [
-          "Greater Essence of Abrasion",
-          "Omen of Sinistral Necromancy",
-          "Omen of Dextral Necromancy",
-          "Preserved Jawbone"
-         ]
-        }
        }
       ]
      },
      {
       "tab": "Daggers",
-      "groups": [
+      "modes": [
        {
-        "id": "daggers-target",
-        "label": "Target",
-        "title": "What to aim for",
-        "items": [
+        "tab": "Budget crafting",
+        "groups": [
          {
-          "t": "Martial weapons",
-          "p": [
-           "**Item level 82** for the top tiers"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "daggers-steps",
-        "label": "Steps",
-        "title": "Martial weapon steps",
-        "items": [
-         {
-          "t": "1. Base",
-          "p": [
-           "Spears and bows: **item level 82**"
+          "id": "daggers-target",
+          "label": "Target",
+          "title": "What to aim for",
+          "items": [
+           {
+            "t": "Modifiers",
+            "p": [
+             "**Increased physical damage** is the top prefix, up to **170 to 179%** at **item level 82**",
+             "**Flat physical damage**",
+             "**Attack speed**"
+            ]
+           }
           ]
          },
          {
-          "t": "2. Essence",
-          "p": [
-           "Make it Rare with an **Essence**, such as **Greater Essence of Abrasion** for flat physical damage",
-           "An item holds only **one crafted modifier**",
-           "A Perfect Essence cannot go on after a normal one"
-          ],
-          "ic": "greater-essence-of-abrasion"
+          "id": "daggers-steps",
+          "label": "Steps",
+          "title": "Martial weapon steps",
+          "items": [
+           {
+            "t": "1. Base",
+            "p": [
+             "Spears and bows: **item level 82**"
+            ]
+           },
+           {
+            "t": "2. Essence",
+            "p": [
+             "Make it Rare with an **Essence**, such as **Greater Essence of Abrasion** for flat physical damage",
+             "An item holds only **one crafted modifier**",
+             "A Perfect Essence cannot go on after a normal one"
+            ],
+            "ic": "greater-essence-of-abrasion"
+           },
+           {
+            "t": "3. Desecrate",
+            "p": [
+             "Use a **Preserved Jawbone** (weapons and quivers) and reveal it at the **Well of Souls**",
+             "**Omen of Sinistral Necromancy** limits it to a prefix",
+             "**Omen of Dextral Necromancy** limits it to a suffix"
+            ],
+            "ic": "omen-of-sinistral-necromancy"
+           },
+           {
+            "t": "4. Fill",
+            "p": [
+             "Fill the last slots with **Exalted Orbs**"
+            ],
+            "ic": "exalted"
+           }
+          ]
          },
          {
-          "t": "3. Desecrate",
-          "p": [
-           "Use a **Preserved Jawbone** (weapons and quivers) and reveal it at the **Well of Souls**",
-           "**Omen of Sinistral Necromancy** limits it to a prefix",
-           "**Omen of Dextral Necromancy** limits it to a suffix"
-          ],
-          "ic": "omen-of-sinistral-necromancy"
+          "id": "daggers-cost",
+          "label": "Cost",
+          "title": "What it costs",
+          "items": [
+           {
+            "t": "Before you start",
+            "p": [
+             "Price the **finished item** first",
+             "Then add up the **Prices** tab before you craft"
+            ]
+           }
+          ]
          },
          {
-          "t": "4. Fill",
-          "p": [
-           "Fill the last slots with **Exalted Orbs**"
+          "id": "daggers-bases",
+          "label": "Bases",
+          "title": "Bases",
+          "items": [
+           {
+            "t": "Daggers",
+            "p": [
+             "**Crescent Dagger** (79), **Ritual Dagger** (78), **Storm Dagger** (77), **Ornate Knife** (77), **Spectral Kris** (76)"
+            ]
+           }
+          ]
+         },
+         {
+          "id": "daggers-prices",
+          "label": "Prices",
+          "title": "Prices now",
+          "items": [
+           {
+            "t": "What this shows",
+            "p": [
+             "Current **poe.ninja** prices for what weapon crafts use"
+            ]
+           }
           ],
-          "ic": "exalted"
+          "rewards": {
+           "title": "Weapon craft prices",
+           "cats": [],
+           "names": [
+            "Greater Essence of Abrasion",
+            "Omen of Sinistral Necromancy",
+            "Omen of Dextral Necromancy",
+            "Preserved Jawbone"
+           ]
+          }
          }
         ]
-       },
-       {
-        "id": "daggers-cost",
-        "label": "Cost",
-        "title": "What it costs",
-        "items": [
-         {
-          "t": "Before you start",
-          "p": [
-           "Price the **finished item** first",
-           "Then add up the **Prices** tab before you craft"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "daggers-bases",
-        "label": "Bases",
-        "title": "Bases",
-        "items": [
-         {
-          "t": "Daggers",
-          "p": [
-           "**Crescent Dagger** (79), **Ritual Dagger** (78), **Storm Dagger** (77), **Ornate Knife** (77), **Spectral Kris** (76)"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "daggers-prices",
-        "label": "Prices",
-        "title": "Prices now",
-        "items": [
-         {
-          "t": "What this shows",
-          "p": [
-           "Current **poe.ninja** prices for what weapon crafts use"
-          ]
-         }
-        ],
-        "rewards": {
-         "title": "Weapon craft prices",
-         "cats": [],
-         "names": [
-          "Greater Essence of Abrasion",
-          "Omen of Sinistral Necromancy",
-          "Omen of Dextral Necromancy",
-          "Preserved Jawbone"
-         ]
-        }
        }
       ]
      },
      {
       "tab": "Traps",
-      "groups": [
+      "modes": [
        {
-        "id": "traps-target",
-        "label": "Target",
-        "title": "What to aim for",
-        "items": [
+        "tab": "Budget crafting",
+        "groups": [
          {
-          "t": "Martial weapons",
-          "p": [
-           "**Item level 82** for the top tiers"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "traps-steps",
-        "label": "Steps",
-        "title": "Martial weapon steps",
-        "items": [
-         {
-          "t": "1. Base",
-          "p": [
-           "Spears and bows: **item level 82**"
+          "id": "traps-target",
+          "label": "Target",
+          "title": "What to aim for",
+          "items": [
+           {
+            "t": "Modifiers",
+            "p": [
+             "**Increased physical damage** is the top prefix, up to **170 to 179%** at **item level 82**",
+             "**Flat physical damage**",
+             "**Attack speed**"
+            ]
+           }
           ]
          },
          {
-          "t": "2. Essence",
-          "p": [
-           "Make it Rare with an **Essence**, such as **Greater Essence of Abrasion** for flat physical damage",
-           "An item holds only **one crafted modifier**",
-           "A Perfect Essence cannot go on after a normal one"
-          ],
-          "ic": "greater-essence-of-abrasion"
+          "id": "traps-steps",
+          "label": "Steps",
+          "title": "Martial weapon steps",
+          "items": [
+           {
+            "t": "1. Base",
+            "p": [
+             "Spears and bows: **item level 82**"
+            ]
+           },
+           {
+            "t": "2. Essence",
+            "p": [
+             "Make it Rare with an **Essence**, such as **Greater Essence of Abrasion** for flat physical damage",
+             "An item holds only **one crafted modifier**",
+             "A Perfect Essence cannot go on after a normal one"
+            ],
+            "ic": "greater-essence-of-abrasion"
+           },
+           {
+            "t": "3. Desecrate",
+            "p": [
+             "Use a **Preserved Jawbone** (weapons and quivers) and reveal it at the **Well of Souls**",
+             "**Omen of Sinistral Necromancy** limits it to a prefix",
+             "**Omen of Dextral Necromancy** limits it to a suffix"
+            ],
+            "ic": "omen-of-sinistral-necromancy"
+           },
+           {
+            "t": "4. Fill",
+            "p": [
+             "Fill the last slots with **Exalted Orbs**"
+            ],
+            "ic": "exalted"
+           }
+          ]
          },
          {
-          "t": "3. Desecrate",
-          "p": [
-           "Use a **Preserved Jawbone** (weapons and quivers) and reveal it at the **Well of Souls**",
-           "**Omen of Sinistral Necromancy** limits it to a prefix",
-           "**Omen of Dextral Necromancy** limits it to a suffix"
-          ],
-          "ic": "omen-of-sinistral-necromancy"
+          "id": "traps-cost",
+          "label": "Cost",
+          "title": "What it costs",
+          "items": [
+           {
+            "t": "Before you start",
+            "p": [
+             "Price the **finished item** first",
+             "Then add up the **Prices** tab before you craft"
+            ]
+           }
+          ]
          },
          {
-          "t": "4. Fill",
-          "p": [
-           "Fill the last slots with **Exalted Orbs**"
+          "id": "traps-bases",
+          "label": "Bases",
+          "title": "Bases",
+          "items": [
+           {
+            "t": "Traps",
+            "p": [
+             "**Mechanised Trap** (79): +1 cooldown use",
+             "**Masterwork Trap** (78): +1 trap limit",
+             "**Voltaic Trap** (78): grants the Conduit skill",
+             "**Heavy Trap** (77)"
+            ]
+           }
+          ]
+         },
+         {
+          "id": "traps-prices",
+          "label": "Prices",
+          "title": "Prices now",
+          "items": [
+           {
+            "t": "What this shows",
+            "p": [
+             "Current **poe.ninja** prices for what weapon crafts use"
+            ]
+           }
           ],
-          "ic": "exalted"
+          "rewards": {
+           "title": "Weapon craft prices",
+           "cats": [],
+           "names": [
+            "Greater Essence of Abrasion",
+            "Omen of Sinistral Necromancy",
+            "Omen of Dextral Necromancy",
+            "Preserved Jawbone"
+           ]
+          }
          }
         ]
-       },
-       {
-        "id": "traps-cost",
-        "label": "Cost",
-        "title": "What it costs",
-        "items": [
-         {
-          "t": "Before you start",
-          "p": [
-           "Price the **finished item** first",
-           "Then add up the **Prices** tab before you craft"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "traps-bases",
-        "label": "Bases",
-        "title": "Bases",
-        "items": [
-         {
-          "t": "Traps",
-          "p": [
-           "**Mechanised Trap** (79): +1 cooldown use",
-           "**Masterwork Trap** (78): +1 trap limit",
-           "**Voltaic Trap** (78): grants the Conduit skill",
-           "**Heavy Trap** (77)"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "traps-prices",
-        "label": "Prices",
-        "title": "Prices now",
-        "items": [
-         {
-          "t": "What this shows",
-          "p": [
-           "Current **poe.ninja** prices for what weapon crafts use"
-          ]
-         }
-        ],
-        "rewards": {
-         "title": "Weapon craft prices",
-         "cats": [],
-         "names": [
-          "Greater Essence of Abrasion",
-          "Omen of Sinistral Necromancy",
-          "Omen of Dextral Necromancy",
-          "Preserved Jawbone"
-         ]
-        }
        }
       ]
      },
      {
       "tab": "Talismans",
-      "groups": [
+      "modes": [
        {
-        "id": "talismans-target",
-        "label": "Target",
-        "title": "What to aim for",
-        "items": [
+        "tab": "Budget crafting",
+        "groups": [
          {
-          "t": "Martial weapons",
-          "p": [
-           "**Item level 82** for the top tiers"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "talismans-steps",
-        "label": "Steps",
-        "title": "Martial weapon steps",
-        "items": [
-         {
-          "t": "1. Base",
-          "p": [
-           "Spears and bows: **item level 82**"
+          "id": "talismans-target",
+          "label": "Target",
+          "title": "What to aim for",
+          "items": [
+           {
+            "t": "Modifiers",
+            "p": [
+             "**Increased physical damage** is the top prefix, up to **170 to 179%** at **item level 82**",
+             "**Flat physical damage**",
+             "**Attack speed**"
+            ]
+           }
           ]
          },
          {
-          "t": "2. Essence",
-          "p": [
-           "Make it Rare with an **Essence**, such as **Greater Essence of Abrasion** for flat physical damage",
-           "An item holds only **one crafted modifier**",
-           "A Perfect Essence cannot go on after a normal one"
-          ],
-          "ic": "greater-essence-of-abrasion"
+          "id": "talismans-steps",
+          "label": "Steps",
+          "title": "Martial weapon steps",
+          "items": [
+           {
+            "t": "1. Base",
+            "p": [
+             "Spears and bows: **item level 82**"
+            ]
+           },
+           {
+            "t": "2. Essence",
+            "p": [
+             "Make it Rare with an **Essence**, such as **Greater Essence of Abrasion** for flat physical damage",
+             "An item holds only **one crafted modifier**",
+             "A Perfect Essence cannot go on after a normal one"
+            ],
+            "ic": "greater-essence-of-abrasion"
+           },
+           {
+            "t": "3. Desecrate",
+            "p": [
+             "Use a **Preserved Jawbone** (weapons and quivers) and reveal it at the **Well of Souls**",
+             "**Omen of Sinistral Necromancy** limits it to a prefix",
+             "**Omen of Dextral Necromancy** limits it to a suffix"
+            ],
+            "ic": "omen-of-sinistral-necromancy"
+           },
+           {
+            "t": "4. Fill",
+            "p": [
+             "Fill the last slots with **Exalted Orbs**"
+            ],
+            "ic": "exalted"
+           }
+          ]
          },
          {
-          "t": "3. Desecrate",
-          "p": [
-           "Use a **Preserved Jawbone** (weapons and quivers) and reveal it at the **Well of Souls**",
-           "**Omen of Sinistral Necromancy** limits it to a prefix",
-           "**Omen of Dextral Necromancy** limits it to a suffix"
-          ],
-          "ic": "omen-of-sinistral-necromancy"
+          "id": "talismans-cost",
+          "label": "Cost",
+          "title": "What it costs",
+          "items": [
+           {
+            "t": "Before you start",
+            "p": [
+             "Price the **finished item** first",
+             "Then add up the **Prices** tab before you craft"
+            ]
+           }
+          ]
          },
          {
-          "t": "4. Fill",
-          "p": [
-           "Fill the last slots with **Exalted Orbs**"
+          "id": "talismans-bases",
+          "label": "Bases",
+          "title": "Bases",
+          "items": [
+           {
+            "t": "Talismans",
+            "p": [
+             "**Maji Talisman** (79): +7 to 10 maximum Rage",
+             "**Jade Talisman** (78) and **Thunder Talisman** (77)",
+             "**Fang Talisman** (77): minions deal 30 to 50% increased damage"
+            ]
+           }
+          ]
+         },
+         {
+          "id": "talismans-prices",
+          "label": "Prices",
+          "title": "Prices now",
+          "items": [
+           {
+            "t": "What this shows",
+            "p": [
+             "Current **poe.ninja** prices for what weapon crafts use"
+            ]
+           }
           ],
-          "ic": "exalted"
+          "rewards": {
+           "title": "Weapon craft prices",
+           "cats": [],
+           "names": [
+            "Greater Essence of Abrasion",
+            "Omen of Sinistral Necromancy",
+            "Omen of Dextral Necromancy",
+            "Preserved Jawbone"
+           ]
+          }
          }
         ]
-       },
-       {
-        "id": "talismans-cost",
-        "label": "Cost",
-        "title": "What it costs",
-        "items": [
-         {
-          "t": "Before you start",
-          "p": [
-           "Price the **finished item** first",
-           "Then add up the **Prices** tab before you craft"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "talismans-bases",
-        "label": "Bases",
-        "title": "Bases",
-        "items": [
-         {
-          "t": "Talismans",
-          "p": [
-           "**Maji Talisman** (79): +7 to 10 maximum Rage",
-           "**Jade Talisman** (78) and **Thunder Talisman** (77)",
-           "**Fang Talisman** (77): minions deal 30 to 50% increased damage"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "talismans-prices",
-        "label": "Prices",
-        "title": "Prices now",
-        "items": [
-         {
-          "t": "What this shows",
-          "p": [
-           "Current **poe.ninja** prices for what weapon crafts use"
-          ]
-         }
-        ],
-        "rewards": {
-         "title": "Weapon craft prices",
-         "cats": [],
-         "names": [
-          "Greater Essence of Abrasion",
-          "Omen of Sinistral Necromancy",
-          "Omen of Dextral Necromancy",
-          "Preserved Jawbone"
-         ]
-        }
        }
       ]
      },
      {
       "tab": "Axes and more",
-      "groups": [
+      "modes": [
        {
-        "id": "axesandmore-target",
-        "label": "Target",
-        "title": "What to aim for",
-        "items": [
+        "tab": "Budget crafting",
+        "groups": [
          {
-          "t": "Martial weapons",
-          "p": [
-           "**Item level 82** for the top tiers"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "axesandmore-steps",
-        "label": "Steps",
-        "title": "Martial weapon steps",
-        "items": [
-         {
-          "t": "1. Base",
-          "p": [
-           "Spears and bows: **item level 82**"
+          "id": "axesandmore-target",
+          "label": "Target",
+          "title": "What to aim for",
+          "items": [
+           {
+            "t": "Modifiers",
+            "p": [
+             "**Increased physical damage** is the top prefix, up to **170 to 179%** at **item level 82**",
+             "**Flat physical damage**",
+             "**Attack speed**"
+            ]
+           }
           ]
          },
          {
-          "t": "2. Essence",
-          "p": [
-           "Make it Rare with an **Essence**, such as **Greater Essence of Abrasion** for flat physical damage",
-           "An item holds only **one crafted modifier**",
-           "A Perfect Essence cannot go on after a normal one"
-          ],
-          "ic": "greater-essence-of-abrasion"
+          "id": "axesandmore-steps",
+          "label": "Steps",
+          "title": "Martial weapon steps",
+          "items": [
+           {
+            "t": "1. Base",
+            "p": [
+             "Spears and bows: **item level 82**"
+            ]
+           },
+           {
+            "t": "2. Essence",
+            "p": [
+             "Make it Rare with an **Essence**, such as **Greater Essence of Abrasion** for flat physical damage",
+             "An item holds only **one crafted modifier**",
+             "A Perfect Essence cannot go on after a normal one"
+            ],
+            "ic": "greater-essence-of-abrasion"
+           },
+           {
+            "t": "3. Desecrate",
+            "p": [
+             "Use a **Preserved Jawbone** (weapons and quivers) and reveal it at the **Well of Souls**",
+             "**Omen of Sinistral Necromancy** limits it to a prefix",
+             "**Omen of Dextral Necromancy** limits it to a suffix"
+            ],
+            "ic": "omen-of-sinistral-necromancy"
+           },
+           {
+            "t": "4. Fill",
+            "p": [
+             "Fill the last slots with **Exalted Orbs**"
+            ],
+            "ic": "exalted"
+           }
+          ]
          },
          {
-          "t": "3. Desecrate",
-          "p": [
-           "Use a **Preserved Jawbone** (weapons and quivers) and reveal it at the **Well of Souls**",
-           "**Omen of Sinistral Necromancy** limits it to a prefix",
-           "**Omen of Dextral Necromancy** limits it to a suffix"
-          ],
-          "ic": "omen-of-sinistral-necromancy"
+          "id": "axesandmore-cost",
+          "label": "Cost",
+          "title": "What it costs",
+          "items": [
+           {
+            "t": "Before you start",
+            "p": [
+             "Price the **finished item** first",
+             "Then add up the **Prices** tab before you craft"
+            ]
+           }
+          ]
          },
          {
-          "t": "4. Fill",
-          "p": [
-           "Fill the last slots with **Exalted Orbs**"
+          "id": "axesandmore-bases",
+          "label": "Bases",
+          "title": "Bases",
+          "items": [
+           {
+            "t": "Axes, claws and flails",
+            "p": [
+             "**Dread Hatchet** (61), **Vile Greataxe** (61), **Ember Greataxe** (50)",
+             "**Talon Claw** (65), **Abyssal Flail** (61)"
+            ]
+           }
+          ]
+         },
+         {
+          "id": "axesandmore-prices",
+          "label": "Prices",
+          "title": "Prices now",
+          "items": [
+           {
+            "t": "What this shows",
+            "p": [
+             "Current **poe.ninja** prices for what weapon crafts use"
+            ]
+           }
           ],
-          "ic": "exalted"
+          "rewards": {
+           "title": "Weapon craft prices",
+           "cats": [],
+           "names": [
+            "Greater Essence of Abrasion",
+            "Omen of Sinistral Necromancy",
+            "Omen of Dextral Necromancy",
+            "Preserved Jawbone"
+           ]
+          }
          }
         ]
-       },
-       {
-        "id": "axesandmore-cost",
-        "label": "Cost",
-        "title": "What it costs",
-        "items": [
-         {
-          "t": "Before you start",
-          "p": [
-           "Price the **finished item** first",
-           "Then add up the **Prices** tab before you craft"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "axesandmore-bases",
-        "label": "Bases",
-        "title": "Bases",
-        "items": [
-         {
-          "t": "Axes, claws and flails",
-          "p": [
-           "**Dread Hatchet** (61), **Vile Greataxe** (61), **Ember Greataxe** (50)",
-           "**Talon Claw** (65), **Abyssal Flail** (61)"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "axesandmore-prices",
-        "label": "Prices",
-        "title": "Prices now",
-        "items": [
-         {
-          "t": "What this shows",
-          "p": [
-           "Current **poe.ninja** prices for what weapon crafts use"
-          ]
-         }
-        ],
-        "rewards": {
-         "title": "Weapon craft prices",
-         "cats": [],
-         "names": [
-          "Greater Essence of Abrasion",
-          "Omen of Sinistral Necromancy",
-          "Omen of Dextral Necromancy",
-          "Preserved Jawbone"
-         ]
-        }
        }
       ]
      },
      {
       "tab": "Staves",
-      "groups": [
+      "modes": [
        {
-        "id": "staves-target",
-        "label": "Target",
-        "title": "What to aim for",
-        "items": [
+        "tab": "Budget crafting",
+        "groups": [
          {
-          "t": "Spell levels",
-          "p": [
-           "**Spell level** modifiers are prefixes",
-           "Up to **+4** to all spells and **+5** to one type"
+          "id": "staves-target",
+          "label": "Target",
+          "title": "What to aim for",
+          "items": [
+           {
+            "t": "Spell levels",
+            "p": [
+             "**Spell level** modifiers are prefixes",
+             "Up to **+4** to all spells and **+5** to one type"
+            ]
+           },
+           {
+            "t": "Damage and speed",
+            "p": [
+             "**More or increased spell damage** prefix",
+             "**Cast speed**",
+             "**Critical hit chance**"
+            ]
+           }
           ]
-         }
-        ]
-       },
-       {
-        "id": "staves-steps",
-        "label": "Steps",
-        "title": "Spell weapon steps",
-        "items": [
+         },
          {
-          "t": "Spell weapons (wands and staves)",
-          "p": [
-           "Buy a **Magic** wand or staff",
-           "Use **Greater Essence of Sorcery**",
-           "Use a **Preserved Jawbone** with **Omen of Sinistral Necromancy** for a desecrated prefix"
+          "id": "staves-steps",
+          "label": "Steps",
+          "title": "Spell weapon steps",
+          "items": [
+           {
+            "t": "Spell weapons (wands and staves)",
+            "p": [
+             "Buy a **Magic** wand or staff",
+             "Use **Greater Essence of Sorcery**",
+             "Use a **Preserved Jawbone** with **Omen of Sinistral Necromancy** for a desecrated prefix"
+            ],
+            "ic": "preserved-jawbone"
+           }
+          ]
+         },
+         {
+          "id": "staves-cost",
+          "label": "Cost",
+          "title": "What it costs",
+          "items": [
+           {
+            "t": "Before you start",
+            "p": [
+             "Price the **finished item** first",
+             "Then add up the **Prices** tab before you craft"
+            ]
+           }
+          ]
+         },
+         {
+          "id": "staves-bases",
+          "label": "Bases",
+          "title": "Bases",
+          "items": [
+           {
+            "t": "Staves",
+            "p": [
+             "**Ravenous Staff** (65): Feast of Flesh",
+             "**Dark Staff** (61): Dark Pact",
+             "**Sanctified Staff** (58): Consecrate",
+             "**Roaring Staff** (49): Unleash",
+             "**Rending Staff** (33): Soulrend"
+            ]
+           }
+          ]
+         },
+         {
+          "id": "staves-prices",
+          "label": "Prices",
+          "title": "Prices now",
+          "items": [
+           {
+            "t": "What this shows",
+            "p": [
+             "Current **poe.ninja** prices for the essence, bone and omen"
+            ]
+           }
           ],
-          "ic": "preserved-jawbone"
+          "rewards": {
+           "title": "Spell weapon craft prices",
+           "cats": [],
+           "names": [
+            "Greater Essence of Sorcery",
+            "Preserved Jawbone",
+            "Omen of Sinistral Necromancy"
+           ]
+          }
          }
         ]
-       },
-       {
-        "id": "staves-cost",
-        "label": "Cost",
-        "title": "What it costs",
-        "items": [
-         {
-          "t": "Before you start",
-          "p": [
-           "Price the **finished item** first",
-           "Then add up the **Prices** tab before you craft"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "staves-bases",
-        "label": "Bases",
-        "title": "Bases",
-        "items": [
-         {
-          "t": "Staves",
-          "p": [
-           "**Ravenous Staff** (65): Feast of Flesh",
-           "**Dark Staff** (61): Dark Pact",
-           "**Sanctified Staff** (58): Consecrate",
-           "**Roaring Staff** (49): Unleash",
-           "**Rending Staff** (33): Soulrend"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "staves-prices",
-        "label": "Prices",
-        "title": "Prices now",
-        "items": [
-         {
-          "t": "What this shows",
-          "p": [
-           "Current **poe.ninja** prices for the essence, bone and omen"
-          ]
-         }
-        ],
-        "rewards": {
-         "title": "Spell weapon craft prices",
-         "cats": [],
-         "names": [
-          "Greater Essence of Sorcery",
-          "Preserved Jawbone",
-          "Omen of Sinistral Necromancy"
-         ]
-        }
        }
       ]
      },
      {
       "tab": "Wands",
-      "groups": [
+      "modes": [
        {
-        "id": "wands-target",
-        "label": "Target",
-        "title": "What to aim for",
-        "items": [
+        "tab": "Budget crafting",
+        "groups": [
          {
-          "t": "Spell levels",
-          "p": [
-           "**Spell level** modifiers are prefixes",
-           "Up to **+3** to all spells and **+4** to one type"
+          "id": "wands-target",
+          "label": "Target",
+          "title": "What to aim for",
+          "items": [
+           {
+            "t": "Spell levels",
+            "p": [
+             "**Spell level** modifiers are prefixes",
+             "Up to **+3** to all spells and **+4** to one type"
+            ]
+           },
+           {
+            "t": "Damage and speed",
+            "p": [
+             "**More or increased spell damage** prefix",
+             "**Cast speed**",
+             "**Critical hit chance**"
+            ]
+           }
           ]
-         }
-        ]
-       },
-       {
-        "id": "wands-steps",
-        "label": "Steps",
-        "title": "Spell weapon steps",
-        "items": [
+         },
          {
-          "t": "Spell weapons (wands and staves)",
-          "p": [
-           "Buy a **Magic** wand or staff",
-           "Use **Greater Essence of Sorcery**",
-           "Use a **Preserved Jawbone** with **Omen of Sinistral Necromancy** for a desecrated prefix"
+          "id": "wands-steps",
+          "label": "Steps",
+          "title": "Spell weapon steps",
+          "items": [
+           {
+            "t": "Spell weapons (wands and staves)",
+            "p": [
+             "Buy a **Magic** wand or staff",
+             "Use **Greater Essence of Sorcery**",
+             "Use a **Preserved Jawbone** with **Omen of Sinistral Necromancy** for a desecrated prefix"
+            ],
+            "ic": "preserved-jawbone"
+           }
+          ]
+         },
+         {
+          "id": "wands-cost",
+          "label": "Cost",
+          "title": "What it costs",
+          "items": [
+           {
+            "t": "Before you start",
+            "p": [
+             "Price the **finished item** first",
+             "Then add up the **Prices** tab before you craft"
+            ]
+           }
+          ]
+         },
+         {
+          "id": "wands-bases",
+          "label": "Bases",
+          "title": "Bases",
+          "items": [
+           {
+            "t": "Wands",
+            "p": [
+             "**Dueling Wand** (61): Spellslinger",
+             "**Primordial Wand** (57): Wither",
+             "**Critical Wand** (54): Chaos Bolt"
+            ]
+           }
+          ]
+         },
+         {
+          "id": "wands-prices",
+          "label": "Prices",
+          "title": "Prices now",
+          "items": [
+           {
+            "t": "What this shows",
+            "p": [
+             "Current **poe.ninja** prices for the essence, bone and omen"
+            ]
+           }
           ],
-          "ic": "preserved-jawbone"
+          "rewards": {
+           "title": "Spell weapon craft prices",
+           "cats": [],
+           "names": [
+            "Greater Essence of Sorcery",
+            "Preserved Jawbone",
+            "Omen of Sinistral Necromancy"
+           ]
+          }
          }
         ]
-       },
-       {
-        "id": "wands-cost",
-        "label": "Cost",
-        "title": "What it costs",
-        "items": [
-         {
-          "t": "Before you start",
-          "p": [
-           "Price the **finished item** first",
-           "Then add up the **Prices** tab before you craft"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "wands-bases",
-        "label": "Bases",
-        "title": "Bases",
-        "items": [
-         {
-          "t": "Wands",
-          "p": [
-           "**Dueling Wand** (61): Spellslinger",
-           "**Primordial Wand** (57): Wither",
-           "**Critical Wand** (54): Chaos Bolt"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "wands-prices",
-        "label": "Prices",
-        "title": "Prices now",
-        "items": [
-         {
-          "t": "What this shows",
-          "p": [
-           "Current **poe.ninja** prices for the essence, bone and omen"
-          ]
-         }
-        ],
-        "rewards": {
-         "title": "Spell weapon craft prices",
-         "cats": [],
-         "names": [
-          "Greater Essence of Sorcery",
-          "Preserved Jawbone",
-          "Omen of Sinistral Necromancy"
-         ]
-        }
        }
       ]
      },
      {
       "tab": "Sceptres",
-      "groups": [
+      "modes": [
        {
-        "id": "sceptres-target",
-        "label": "Target",
-        "title": "What to aim for",
-        "items": [
+        "tab": "Budget crafting",
+        "groups": [
          {
-          "t": "Spirit",
-          "p": [
-           "Sceptres give **Spirit**"
+          "id": "sceptres-target",
+          "label": "Target",
+          "title": "What to aim for",
+          "items": [
+           {
+            "t": "Spirit",
+            "p": [
+             "Sceptres give **Spirit**"
+            ]
+           }
           ]
+         },
+         {
+          "id": "sceptres-steps",
+          "label": "Steps",
+          "title": "Steps",
+          "items": [
+           {
+            "t": "Before you start",
+            "p": [
+             "Price the **finished item** first",
+             "Then add up the **Prices** tab before you craft"
+            ]
+           }
+          ]
+         },
+         {
+          "id": "sceptres-cost",
+          "label": "Cost",
+          "title": "What it costs",
+          "items": [
+           {
+            "t": "Before you start",
+            "p": [
+             "Price the **finished item** first",
+             "Then add up the **Prices** tab before you craft"
+            ]
+           }
+          ]
+         },
+         {
+          "id": "sceptres-bases",
+          "label": "Bases",
+          "title": "Bases",
+          "items": [
+           {
+            "t": "Sceptres",
+            "p": [
+             "**Hallowed Sceptre** (61): Skeletal Warrior Minion",
+             "**Chronal Sceptre** (58): Transience",
+             "**Wrath Sceptre** (49): Fulmination",
+             "**Clasped Sceptre** (36): Heart of Ice",
+             "**Shrine Sceptre** (26): Purity of Fire, **Omen Sceptre** (16): Malice, **Stoic Sceptre** (6): Discipline"
+            ]
+           }
+          ]
+         },
+         {
+          "id": "sceptres-prices",
+          "label": "Prices",
+          "title": "Prices now",
+          "items": [
+           {
+            "t": "What this shows",
+            "p": [
+             "Current **poe.ninja** prices for what weapon crafts use"
+            ]
+           }
+          ],
+          "rewards": {
+           "title": "Crafting prices",
+           "cats": [],
+           "names": [
+            "Fracturing Orb",
+            "Orb of Annulment",
+            "Perfect Exalted Orb",
+            "Perfect Chaos Orb",
+            "Perfect Orb of Transmutation",
+            "Perfect Orb of Augmentation",
+            "Orb of Chance",
+            "Omen of Whittling",
+            "Omen of Sinistral Exaltation",
+            "Omen of Dextral Exaltation",
+            "Omen of Sinistral Annulment",
+            "Omen of Dextral Annulment",
+            "Omen of Abyssal Echoes",
+            "Omen of Light",
+            "Ancient Rib",
+            "Preserved Rib",
+            "Ancient Jawbone",
+            "Preserved Jawbone",
+            "Ancient Collarbone",
+            "Preserved Collarbone"
+           ]
+          }
          }
         ]
-       },
-       {
-        "id": "sceptres-steps",
-        "label": "Steps",
-        "title": "Steps",
-        "items": [
-         {
-          "t": "Before you start",
-          "p": [
-           "Price the **finished item** first",
-           "Then add up the **Prices** tab before you craft"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "sceptres-cost",
-        "label": "Cost",
-        "title": "What it costs",
-        "items": [
-         {
-          "t": "Before you start",
-          "p": [
-           "Price the **finished item** first",
-           "Then add up the **Prices** tab before you craft"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "sceptres-bases",
-        "label": "Bases",
-        "title": "Bases",
-        "items": [
-         {
-          "t": "Sceptres",
-          "p": [
-           "**Hallowed Sceptre** (61): Skeletal Warrior Minion",
-           "**Chronal Sceptre** (58): Transience",
-           "**Wrath Sceptre** (49): Fulmination",
-           "**Clasped Sceptre** (36): Heart of Ice",
-           "**Shrine Sceptre** (26): Purity of Fire, **Omen Sceptre** (16): Malice, **Stoic Sceptre** (6): Discipline"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "sceptres-prices",
-        "label": "Prices",
-        "title": "Prices now",
-        "items": [
-         {
-          "t": "What this shows",
-          "p": [
-           "Current **poe.ninja** prices for what weapon crafts use"
-          ]
-         }
-        ],
-        "rewards": {
-         "title": "Crafting prices",
-         "cats": [],
-         "names": [
-          "Fracturing Orb",
-          "Orb of Annulment",
-          "Perfect Exalted Orb",
-          "Perfect Chaos Orb",
-          "Perfect Orb of Transmutation",
-          "Perfect Orb of Augmentation",
-          "Orb of Chance",
-          "Omen of Whittling",
-          "Omen of Sinistral Exaltation",
-          "Omen of Dextral Exaltation",
-          "Omen of Sinistral Annulment",
-          "Omen of Dextral Annulment",
-          "Omen of Abyssal Echoes",
-          "Omen of Light",
-          "Ancient Rib",
-          "Preserved Rib",
-          "Ancient Jawbone",
-          "Preserved Jawbone",
-          "Ancient Collarbone",
-          "Preserved Collarbone"
-         ]
-        }
        }
       ]
      }
@@ -2876,6 +3007,7 @@ const EG_PNG=new Set(["annul", "architects-orb", "chance", "chaos", "cryptic-key
 const egIc=id=>id?`<img class="egic" src="assets/icons/${esc(id)}.${EG_PNG.has(id)?"png":"webp"}" alt="" width="36" height="36" onerror="if(!this.dataset.w){this.dataset.w=1;this.src=this.src.replace(/\\.(webp|png)$/,m=>m===\'.webp\'?\'.png\':\'.webp\')}else{this.remove()}">`:"";
 const egPts=a=>`<ul class="pts">${a.map(x=>`<li>${egMd(x)}</li>`).join("")}</ul>`;
 const egTip=x=>`<li class="tip"${x.id?` id="sec-${x.id}"`:""}><div class="eh">${egIc(x.ic)}<h3>${esc(x.t)}</h3></div>${egPts(x.p)}</li>`;
+const egGroup=g=>`<h3 class="sec egh">${esc(g.title)}</h3>${egBands(g.bands)}<ul class="tips">${g.items.map(egTip).join("")}</ul>`+(g.rewards?`<div style="margin-top:14px">${guideTable(g.rewards)}</div>`:"");
 const egGroups=(groups,key,top)=>{const i=Math.min((state.gi&&state.gi[key])||0,groups.length-1), g=groups[i];
   return `<div class="bsticky"><div class="jump" role="tablist" aria-label="Part">${groups.map((x,n)=>`<button type="button" role="tab" data-gi="${esc(key)}|${n}" aria-selected="${n===i}">${esc(x.label)}</button>`).join("")}</div></div>`+`<h3 class="sec egh">${esc(g.title)}</h3>${egBands(g.bands)}<ul class="tips">${g.items.map(egTip).join("")}</ul>`+(g.rewards?`<div style="margin-top:14px">${guideTable(g.rewards)}</div>`:"");};
 const egBands=b=>b?`<div class="bands">${b.map((x,i)=>`<button type="button" class="band" data-jump="${esc(x[2])}" style="border-top-color:color-mix(in srgb,var(--gold) ${30+i*23}%,var(--line))"><b>${esc(x[0])}</b><small>${esc(x[1])}</small></button>`).join("")}</div>`:"";
@@ -2916,6 +3048,7 @@ function endgame(){
   if(state.guide) return guidePage();
   let sec=ENDGAME_SECTIONS[state.sec], sub="", kw="";
   if(sec.pages){ if(state.ct>=sec.pages.length) state.ct=0; sub=secTabs(sec.pages,state.ct,"ct"); sec=sec.pages[state.ct]; if(sec.pages){ if(state.wt>=sec.pages.length) state.wt=0; sub+=secTabs(sec.pages,state.wt,"wt"); kw=state.wt; sec=sec.pages[state.wt]; } }
+  if(sec.modes){ sub+=secTabs(sec.modes,0,"bm"); return `<div class="head"><h2 class="act">Endgame</h2></div>`+secTabs(ENDGAME_SECTIONS)+sub+sec.modes[0].groups.map(egGroup).join(""); }
   if(sec.groups) return `<div class="head"><h2 class="act">Endgame</h2></div>`+secTabs(ENDGAME_SECTIONS)+sub+egGroups(sec.groups,"e"+state.sec+"-"+state.ct+"-"+kw);
   const list=sec.items?sec.items.map(egTip).join(""):orderMechanics(MECHANICS.map(m=>Object.assign({},m,{stats:rewardStats(EG_CATS,m.cat)}))).map(mechanicCard).join("");
   return `<div class="head"><h2 class="act">Endgame</h2></div>`+secTabs(ENDGAME_SECTIONS)+`<ul class="tips">${list}</ul>`;
