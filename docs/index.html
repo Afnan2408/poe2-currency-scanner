@@ -526,10 +526,10 @@ const MECHANICS=[
  {id:"abyss",name:"Abyss",cat:"Abyss",rank:0,diff:"easy",diffNote:"Easy to start with.",from:"Guides say to prioritize it early.",drops:""},
  {id:"expedition",name:"Expedition",cat:"Expedition",diff:"easy",diffNote:"Easy to start with.",from:"",drops:""},
  {id:"ritual",name:"Ritual",cat:"Ritual",diff:"easy",diffNote:"Easy to start with on a fresh character.",from:"",drops:""},
- {id:"breach",name:"Breach",cat:"Breach",diff:"disputed",diffNote:"One guide says it hits harder and suits a build with real damage. Another calls it good early, for belts, rings and amulets.",from:"Try it after Abyss if your build can take it.",drops:""},
+ {id:"breach",name:"Breach",cat:"Breach",diff:"disputed",diffNote:"Hits harder than the easy ones, but pays off early with belts, rings and amulets.",from:"Try it after Abyss if your build can take it.",drops:""},
  {id:"delirium",name:"Delirium",cat:"Delirium",rank:99,diff:"hard",diffNote:"Raises map difficulty and hits harder.",from:"Better once your build has real damage.",drops:""}
 ];
-const DIFF_LABEL={easy:"Easy",medium:"Medium",disputed:"Sources disagree",hard:"Hard"};
+const DIFF_LABEL={easy:"Easy",medium:"Medium",disputed:"",hard:"Hard"};
 let EG_CATS;
 function rewardStats(cats,cat){
   const r=cats&&cats[cat]; if(!r||!r.length)return null;
@@ -555,7 +555,7 @@ const egN=n=>Math.round(n).toLocaleString("en"), egP=p=>p>=10?p.toFixed(1):p>=1?
 function mechanicCard(m){
   let r="";
   if(EG_CATS!==undefined) r=m.stats?` Traded: ${egN(m.stats.total)} Divine an hour. Most traded in its category: ${esc(m.stats.top.name)} at ${egP(m.stats.top.price)} Divine.`:" No price.";
-  return `<li class="tip"><h3>${esc(m.name)}</h3><p><b>${DIFF_LABEL[m.diff]}.</b> ${[m.diffNote,m.from,m.drops].filter(Boolean).map(esc).join(" ")}${r}</p></li>`;
+  return `<li class="tip"><h3>${esc(m.name)}</h3><p>${DIFF_LABEL[m.diff]?`<b>${DIFF_LABEL[m.diff]}.</b> `:""}${[m.diffNote,m.from,m.drops].filter(Boolean).map(esc).join(" ")}${r}</p></li>`;
 }
 function endgame(){
   if(state.sec>=ENDGAME_SECTIONS.length) state.sec=0;
