@@ -3862,7 +3862,7 @@ function scanner(){
         let n=Math.floor(s1.got/rb); while(n>0&&Math.ceil(n*rb)>s1.got)n--; if(n<1)continue;
         const pay=Math.ceil(n*rb), bLeft=s1.got-pay, sg=n*rs, sw=Math.floor(sg); if(sw<1)continue;
         const s2=hop(s,h,sw); if(!s2)continue;
-        const end=(A-s1.used)+s2.got;
+        const end=(A-(b===h?pay:s1.used))+s2.got;   // buying with the home currency: only what the item cost is spent, the rest stays yours
         const vol=Math.min(s1.v,r.mk[b][1],r.mk[s][1],s2.v);
         const o={id:r.id,r,ret:end/A,cap:SHARE_ALL*vol/vh,end,steps:[[h,s1.used,b,s1.got],[b,pay,r.id,n],[r.id,n,s,sw],[s,s2.used,h,s2.got]].filter(x=>x[0]!==x[2])};
         if(!best||Math.min(A,o.cap)*(o.ret-1)>Math.min(A,best.cap)*(best.ret-1))best=o;
