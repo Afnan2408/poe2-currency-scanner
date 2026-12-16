@@ -43,3 +43,15 @@ Ladder has keep facts for four bands (1-5, 6-10, 11-14, 15) plus climbing, craft
 
 ## Order and ratings (advisor review 2026-12-16)
 Order: Abyss first (OL lists it first; MB: prioritize early) and Delirium last (both say harder) are the only sourced positions; the middle three have no agreed order and sort by band then traded volume. Difficulty labels (Easy, Hard, disputed) rest on Output Lag; Mobalytics gives a start order, not ratings.
+
+## Atlas Masters (2026-12-16)
+| Fact | Sources | Verdict |
+|---|---|---|
+| Three Masters: Jado, Hilda, Doryani; one active at a time, switching is free | CC, GG (MP names the three) | keep |
+| Find Doryani: Corrupted Nexus (clear it for a point) | GG, OL, MP | keep |
+| Find Hilda: Hilda's Campsite, hunt Great Beasts | GG, OL, MP | keep |
+| Find Jado: Sealed Vault (can be failed for good) | GG, OL, MP | keep |
+| Doryani perks add a revival | CC, MP | keep |
+| Hilda perks make more map bosses powerful | CC, MP | keep |
+| Jado perks improve map drops (CC: uniques from map bosses; MP: lineage supports) | CC, MP | keep, worded generally |
+| Which first: both guides leave full Master questlines late (CC: last; MP: after Delirium). Doryani and Hilda first is derived from their two-source perks (revival; faster tier climbing), Jado last from CC and MP. Hilda's early single point is MP only, not on page | derived | ruling: ledgered, told to Afnan |
