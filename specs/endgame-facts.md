@@ -55,3 +55,12 @@ Order: Abyss first (OL lists it first; MB: prioritize early) and Delirium last (
 | Hilda perks make more map bosses powerful | CC, MP | keep |
 | Jado perks improve map drops (CC: uniques from map bosses; MP: lineage supports) | CC, MP | keep, worded generally |
 | Which first: both guides leave full Master questlines late (CC: last; MP: after Delirium). Doryani and Hilda first is derived from their two-source perks (revival; faster tier climbing), Jado last from CC and MP. Hilda's early single point is MP only, not on page | derived | ruling: ledgered, told to Afnan |
+
+## Vaal Temple and Conquerors of Wraeclast (2026-12-16)
+| Fact | Sources | Verdict |
+|---|---|---|
+| Vaal Temple has its own Atlas tree; hub Vaal Ruins | OL, MP | keep |
+| Vaal Temple is easier than Delirium; do after Ritual | MP only | dropped from page |
+| Conquerors: Varric builds the Stronghold (called Bastion in one guide) in the endgame; three factions Ezomyte, Maraketh, Karui; up to three commanders take troops and Waystones; 100+ castles fought over | OL, pathofexile.gg (commanders also Epic Games Store) | keep |
+| Neither has a poe.ninja category, so no traded figure | n/a | cards show none |
+Order on the page: Conquerors last (rank 100), Vaal Temple unrated in the middle band.

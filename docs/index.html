@@ -233,6 +233,7 @@ h2.act{font:italic 400 34px/1.1 var(--display);margin:0;text-wrap:balance}
 .hold h3{margin:0 0 4px;font:700 20px var(--display)}
 .hold p{margin:0;color:var(--muted)}
 .sec{margin:22px 0 10px;font:italic 400 24px/1.2 var(--display)}
+.egh{scroll-margin-top:64px}
 
 nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:3px double var(--gold);
   display:flex;padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:5}
@@ -515,19 +516,27 @@ ACT_SECTIONS["act-6"]=[
   ]}
 ];
 const ENDGAME_SECTIONS=[
- {tab:"Path to Tier 15",items:[
-  {t:"Before your first map",d:"After the Beast in Act 6, travel to the Ziggurat Refuge and talk to Doryani for your free Waystone. Maps apply a -60% resistance penalty, so cap Fire, Cold and Lightning at 75% before you push tiers."},
-  {t:"Tier 1 to 5 (area level 65 to 69)",d:"Use plain or lightly modified Waystones. Move up when you clear maps without dying. Run only as high as your build survives, because every death costs a portal."},
-  {t:"Tier 6 to 10 (area level 70 to 74)",d:"Roll Waystones with an Orb of Alchemy. Stop at five modifiers while your character is weak: six leave you a single portal."},
-  {t:"Tier 11 to 14 (area level 75 to 78)",d:"Keep your Exalted Orbs for Tier 14 and 15 Waystones. Until then an Orb of Alchemy is enough."},
-  {t:"Tier 15 (area level 79)",d:"Run the highest tier you can clear without dying, and keep a few spares of the tier below. Tier 16 comes only from corrupting a Tier 15 with a Vaal Orb. The result is random, so do not use your last one."},
-  {t:"How to climb",d:"Powerful map bosses drop a Waystone one tier higher, so save your best Waystone for maps that have one. An Overseer tablet makes the boss of any map powerful."},
-  {t:"Maps you cannot retry",d:"Six special maps can be failed for good: Jade Isles, Sacred Reservoir, Derelict Mansion, Sealed Vault, Patriarch Halls and Matriarch Halls. Enter them with capped resistances and full flasks."},
-  {t:"How to keep Waystones in stock",d:"Three Waystones of one tier make one of the next tier at the Forgemaster's Bench. Doryani sells Waystones one tier below your highest cleared map for gold, and restocks when you level up."},
-  {t:"Atlas Masters",d:"Jado, Hilda and Doryani each give your maps perks through their own Atlas tree. Only one Master is active at a time, and switching is free. Start with Doryani or Hilda, and leave Jado until the Fortress and your first mechanic are done."},
-  {t:"Doryani",d:"Travel to the Corrupted Nexus and clear it for your first point. His perks include an extra revival, so you can run harder maps."},
-  {t:"Hilda",d:"Visit Hilda's Campsite and hunt the Great Beasts she marks. Her perks make more of your map bosses powerful, and powerful bosses drop the next Waystone tier."},
-  {t:"Jado",d:"Investigate the Sealed Vault. His perks improve what drops in your maps. The Sealed Vault can be failed for good, so go in ready."}
+ {tab:"Path to Tier 15",groups:[
+ {id:"start",label:"Start",title:"Getting started",items:[
+   {t:"Before your first map",d:"After the Beast in Act 6, travel to the Ziggurat Refuge and talk to Doryani for your free Waystone. Maps apply a -60% resistance penalty, so cap Fire, Cold and Lightning at 75% before you push tiers."}
+  ]},
+ {id:"tiers",label:"By tier",title:"Tier by tier",items:[
+   {t:"Tier 1 to 5 (area level 65 to 69)",d:"Use plain or lightly modified Waystones. Move up when you clear maps without dying. Run only as high as your build survives, because every death costs a portal."},
+   {t:"Tier 6 to 10 (area level 70 to 74)",d:"Roll Waystones with an Orb of Alchemy. Stop at five modifiers while your character is weak: six leave you a single portal."},
+   {t:"Tier 11 to 14 (area level 75 to 78)",d:"Keep your Exalted Orbs for Tier 14 and 15 Waystones. Until then an Orb of Alchemy is enough."},
+   {t:"Tier 15 (area level 79)",d:"Run the highest tier you can clear without dying, and keep a few spares of the tier below. Tier 16 comes only from corrupting a Tier 15 with a Vaal Orb. The result is random, so do not use your last one."}
+  ]},
+ {id:"climb",label:"Climbing",title:"Climbing and staying stocked",items:[
+   {t:"How to climb",d:"Powerful map bosses drop a Waystone one tier higher, so save your best Waystone for maps that have one. An Overseer tablet makes the boss of any map powerful."},
+   {t:"How to keep Waystones in stock",d:"Three Waystones of one tier make one of the next tier at the Forgemaster's Bench. Doryani sells Waystones one tier below your highest cleared map for gold, and restocks when you level up."},
+   {t:"Maps you cannot retry",d:"Six special maps can be failed for good: Jade Isles, Sacred Reservoir, Derelict Mansion, Sealed Vault, Patriarch Halls and Matriarch Halls. Enter them with capped resistances and full flasks."}
+  ]},
+ {id:"masters",label:"Masters",title:"Atlas Masters",items:[
+   {t:"Atlas Masters",d:"Jado, Hilda and Doryani each give your maps perks through their own Atlas tree. Only one Master is active at a time, and switching is free. Start with Doryani or Hilda, and leave Jado until the Fortress and your first mechanic are done."},
+   {t:"Doryani",d:"Travel to the Corrupted Nexus and clear it for your first point. His perks include an extra revival, so you can run harder maps."},
+   {t:"Hilda",d:"Visit Hilda's Campsite and hunt the Great Beasts she marks. Her perks make more of your map bosses powerful, and powerful bosses drop the next Waystone tier."},
+   {t:"Jado",d:"Investigate the Sealed Vault. His perks improve what drops in your maps. The Sealed Vault can be failed for good, so go in ready."}
+  ]}
  ]},
  {tab:"Which mechanic first",items:null}
 ];
@@ -536,7 +545,9 @@ const MECHANICS=[
  {id:"expedition",name:"Expedition",cat:"Expedition",diff:"easy",diffNote:"Easy to start with.",from:"",drops:""},
  {id:"ritual",name:"Ritual",cat:"Ritual",diff:"easy",diffNote:"Easy to start with on a fresh character.",from:"",drops:""},
  {id:"breach",name:"Breach",cat:"Breach",diff:"disputed",diffNote:"Hits harder than the easy ones, but pays off early with belts, rings and amulets.",from:"Try it after Abyss if your build can take it.",drops:""},
- {id:"delirium",name:"Delirium",cat:"Delirium",rank:99,diff:"hard",diffNote:"Raises map difficulty and hits harder.",from:"Better once your build has real damage.",drops:""}
+ {id:"temple",name:"Vaal Temple",cat:null,diff:"disputed",diffNote:"Has its own Atlas tree, with its hub at the Vaal Ruins.",from:"",drops:""},
+ {id:"delirium",name:"Delirium",cat:"Delirium",rank:99,diff:"hard",diffNote:"Raises map difficulty and hits harder.",from:"Better once your build has real damage.",drops:""},
+ {id:"conquerors",name:"Conquerors of Wraeclast",cat:null,rank:100,diff:"disputed",diffNote:"The 1.0 league mechanic. Varric builds your Stronghold in the endgame and you pick one of three factions: Ezomyte, Maraketh or Karui. Up to three commanders take troops and Waystones and clear maps for you, and the factions fight over more than 100 castles on the Atlas.",from:"",drops:""}
 ];
 const DIFF_LABEL={easy:"Easy",medium:"Medium",disputed:"",hard:"Hard"};
 let EG_CATS, EG_RATES;
@@ -564,7 +575,7 @@ async function loadEndgamePrices(){
 const egN=n=>Math.round(n).toLocaleString("en"), egP=p=>p>=10?p.toFixed(1):p>=1?p.toFixed(2):p.toPrecision(2);
 function mechanicCard(m){
   let r="";
-  if(EG_CATS!==undefined) r=m.stats?` Traded: ${egN(m.stats.total)} Divine an hour. Most traded in its category: ${esc(m.stats.top.name)} at ${egP(m.stats.top.price)} Divine.`:" No price.";
+  if(m.cat&&EG_CATS!==undefined) r=m.stats?` Traded: ${egN(m.stats.total)} Divine an hour. Most traded in its category: ${esc(m.stats.top.name)} at ${egP(m.stats.top.price)} Divine.`:" No price.";
   return `<li class="tip"><h3>${esc(m.name)}</h3><p>${DIFF_LABEL[m.diff]?`<b>${DIFF_LABEL[m.diff]}.</b> `:""}${[m.diffNote,m.from,m.drops].filter(Boolean).map(esc).join(" ")}${r}</p>${GUIDES[m.id]?`<button type="button" class="gbtn" data-guide="${m.id}">Read the ${esc(m.name)} guide</button>`:""}</li>`;
 }
 function endgame(){
@@ -573,6 +584,7 @@ function endgame(){
   if(EG_CATS===undefined&&!endgame.busy){endgame.busy=true; loadEndgamePrices().then(c=>{EG_CATS=c; endgame.busy=false; if(state.tab==="endgame")render()})}
   if(state.guide) return guidePage();
   const sec=ENDGAME_SECTIONS[state.sec];
+  if(sec.groups) return `<div class="head"><h2 class="act">Endgame</h2></div>`+secTabs(ENDGAME_SECTIONS)+`<div class="bsticky"><div class="jump">${sec.groups.map(g=>`<button type="button" data-jump="${g.id}">${esc(g.label)}</button>`).join("")}</div></div>`+sec.groups.map(g=>`<h3 class="sec egh" id="sec-${g.id}">${esc(g.title)}</h3><ul class="tips">${g.items.map(tipHTML).join("")}</ul>`).join("");
   const list=sec.items?sec.items.map(tipHTML).join(""):orderMechanics(MECHANICS.map(m=>Object.assign({},m,{stats:rewardStats(EG_CATS,m.cat)}))).map(mechanicCard).join("");
   return `<div class="head"><h2 class="act">Endgame</h2></div>`+secTabs(ENDGAME_SECTIONS)+`<ul class="tips">${list}</ul>`;
 }
