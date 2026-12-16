@@ -3263,8 +3263,13 @@ function orderMechanics(list){
 async function loadEndgamePrices(){
   try{
     const q="?t="+Math.floor(Date.now()/600000);
-    const [a,b]=await Promise.all([fetch("data/latest.json"+q).then(r=>r.ok?r.json():null),fetch("data/items.json"+q).then(r=>r.ok?r.json():null)]);
-    if(a&&b&&a.league===b.league&&b.cats){EG_RATES=a.rates||null; return b.cats}
+    const [a,b]=await Promise.all([fetch("data/spreads.json"+q).then(r=>r.ok?r.json():null),fetch("data/items.json"+q).then(r=>r.ok?r.json():null)]);
+    const bs=a&&a.base;   // prices and rates come from GGG's digest; items.json supplies only names, icons and categories
+    if(a&&b&&a.league===b.league&&b.cats&&a.prices&&bs&&bs["divine|exalted"]&&bs["chaos|divine"]){
+      EG_RATES={exalted:1/bs["divine|exalted"].r,chaos:bs["chaos|divine"].r};
+      const cats={}; for(const c of Object.keys(b.cats)) cats[c]=b.cats[c].filter(x=>a.prices[x.id]).map(x=>Object.assign({},x,{price:a.prices[x.id].p,vol:a.prices[x.id].v}));
+      return cats;
+    }
     return null;
   }catch(e){return null}
 }
@@ -3779,17 +3784,17 @@ function scanner(){
     g("sc-fc").innerHTML=cats.map(c=>`<option${c==F.c?" selected":""}>${e2(c)}</option>`).join("");
     g("sc-fc").onchange=e=>{F.c=e.target.value;open=null;save();setup();draw()};
     const cur=F.c==="Currency"; g("sc-lg").style.display=cur?"":"none";
-    const SS=cur?SORTS:{vol:"Volume",chg:"7 day change",price:"Price"}; if(!SS[F.s])F.s=cur?"gap":"vol";
+    const SS=cur?SORTS:{vol:"Volume",chg:"24 hour change",price:"Price"}; if(!SS[F.s])F.s=cur?"gap":"vol";
     g("sc-fs").innerHTML=Object.entries(SS).map(([k,v])=>`<option value="${k}"${k==F.s?" selected":""}>${v}</option>`).join("");
     g("sc-fv").onchange=e=>{F.v=+e.target.value;save();draw()}; g("sc-fg").onchange=e=>{F.g=+e.target.value;save();draw()}; g("sc-fs").onchange=e=>{F.s=e.target.value;save();draw()};
     g("sc-list").onclick=e=>{const row=e.target.closest(".sc-row");if(!row||!e.target.closest("button"))return;open=open===row.dataset.id?null:row.dataset.id;draw();const b=document.querySelector(`.sc-row[data-id="${CSS.escape(row.dataset.id)}"]>button`);if(b)b.focus()};
   }
   // Market gaps from GGG's hourly digest: pay the highest hourly average in the last 6 hours, receive the lowest
   function ggRows(){
-    if(!(SP&&SP.items&&SP.league===D.league))return [];
-    const gx=gxOf(), out=[];
+    const gx=gxOf(); if(!(gx&&SP.items&&SP.league===D.league))return [];
+    const out=[];
     // units of each currency per 1 Divine: lowest value when paying (costs more Divine), highest when receiving (worth less Divine)
-    const pdv=(c,pay)=>c==="divine"?1:gx?(c==="exalted"?1/gx["divine|exalted"][pay?"hi":"lo"]:gx["chaos|divine"][pay?"lo":"hi"]):D.rates[c];
+    const pdv=(c,pay)=>c==="divine"?1:(c==="exalted"?1/gx["divine|exalted"][pay?"hi":"lo"]:gx["chaos|divine"][pay?"lo":"hi"]);
     for(const r of SP.items){
       const ks=Object.keys(r.ex||{}).filter(c=>r.mk[c]); let best=null;
       for(const b of ks)for(const s2 of ks){
@@ -3809,7 +3814,7 @@ function scanner(){
   const BASES=["divine","exalted","chaos"];
   let H={c:"exalted",a:""}; try{Object.assign(H,JSON.parse(localStorage.getItem("sc-h")||"{}"))}catch(e){}
   const saveH=()=>{try{localStorage.setItem("sc-h",JSON.stringify(H))}catch(e){}};
-  // Divine/Exalted/Chaos rates from GGG's hourly digest (exact volume averages), or null to use poe.ninja
+  // Divine/Exalted/Chaos rates from GGG's hourly digest (exact volume averages); null when missing or older than 3 hours
   function gxOf(){
     if(!(SP&&SP.base&&SP.league===D.league&&SP.lastHour&&Date.now()/1000-(SP.lastHour+3600)<10800))return null;
     const b=SP.base; return b["chaos|divine"]&&b["chaos|exalted"]&&b["divine|exalted"]?b:null;
@@ -3818,8 +3823,6 @@ function scanner(){
   function conv(X,Y,C){
     if(X===Y)return{q:1,v:Infinity};
     const gg=C.gx&&C.gx[gxKey(X,Y)]; if(gg)return{q:X<Y?1/gg.hi:gg.lo,v:gg.vol};   // worst edge of the 6-hour range: the fewest Y you get per X
-    const a=C.bi[X]&&C.bi[X].mk[Y]; if(a)return{q:a[0]*C.pd[Y],v:a[1]};
-    const b=C.bi[Y]&&C.bi[Y].mk[X]; if(b&&b[0]>0)return{q:1/(b[0]*C.pd[X]),v:b[1]};
     return null;
   }
   let XI=[];
@@ -3849,7 +3852,7 @@ function scanner(){
         if(b!==h&&s!==h)continue;   // at most 3 trades: a 4th step costs extra gold, so one side stays in the home currency
         if(r.dg&&!(r.ex&&r.ex[b]&&r.ex[s]))continue;
         const s1=hop(h,b,A); if(!s1)continue;
-        const rb=r.dg?r.ex[b][0]:r.mk[b][0]*C.pd[b], rs=r.dg?r.ex[s][1]:r.mk[s][0]*C.pd[s];   // digest items: pay the worse buy price, receive the worse sell price if(!(rb>0&&rs>0))continue;
+        const rb=r.ex[b][0], rs=r.ex[s][1];   // pay the worse buy price, receive the worse sell price if(!(rb>0&&rs>0))continue;
         let n=Math.floor(s1.got/rb); while(n>0&&Math.ceil(n*rb)>s1.got)n--; if(n<1)continue;
         const pay=Math.ceil(n*rb), bLeft=s1.got-pay, sg=n*rs, sw=Math.floor(sg); if(sw<1)continue;
         const s2=hop(s,h,sw); if(!s2)continue;
@@ -3879,19 +3882,21 @@ function scanner(){
   }
   function plan(){
     const el=g("sc-plan"); if(!el||!D)return;
-    const A=Math.floor(parseFloat(String(H.a).replace(/,/g,""))); const ageM=(Date.now()-new Date(D.generatedAt))/60000;
+    const A=Math.floor(parseFloat(String(H.a).replace(/,/g,"")));
     if(!(A>0)){el.innerHTML=`<p class="sc-age">Enter how many you hold and the best trades appear here.</p>`;return}
-    const C={pd:{divine:1,exalted:D.rates.exalted,chaos:D.rates.chaos},bi:{},gx:gxOf()}; D.items.forEach(r=>{if(r.id==="exalted"||r.id==="chaos")C.bi[r.id]=r});
-    const dgOk=SP&&SP.items&&SP.league===D.league; const dgIds=new Set(dgOk?SP.items.map(r=>r.id):[]), seen=new Set(D.items.map(r=>r.id)); XI=dgOk?SP.items.map(r=>Object.assign({dg:true},r)):[];   // route cards use only items with GGG buy and sell prices; poe.ninja averages carry no spread
+    const C={gx:gxOf()};
+    if(!C.gx){el.innerHTML=`<p class="sc-age">GGG prices are not available right now, so no trades are shown.</p>`;return}
+    const ageM=(Date.now()-new Date(SP.generatedAt))/60000;
+    XI=SP.league===D.league&&SP.items?SP.items.map(r=>Object.assign({dg:true},r)):[];   // route cards use only items with GGG buy and sell prices
     const rs=routes(H.c,A,C).filter(o=>o.ret>1&&o.cap>0&&isFinite(o.ret));
     rs.sort((x,y)=>((x.ret>1.15)-(y.ret>1.15))||(Math.min(A,y.cap)*(y.ret-1)-Math.min(A,x.cap)*(x.ret-1)));
     const base=rs.filter(o=>!o.r).slice(0,2), gaps=rs.filter(o=>o.r).slice(0,5), ords=orderRows(A).slice(0,5), N=MK[H.c], fw=x=>Math.round(x).toLocaleString();
     const dgAge=SP&&SP.lastHour?` Item gaps use averages from GGG's trade digest for the hour ending ${new Date((SP.lastHour+3600)*1000).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})}.`:"";
-    const age=`<p class="sc-age${ageM>90?" old":""}">Based on prices from ${ago(D.generatedAt)}${ageM>90?", older than expected":""}.${gaps.length||ords.length?dgAge:""}</p>`;
+    const age=`<p class="sc-age${ageM>90?" old":""}">Based on GGG prices from ${ago(SP.generatedAt)}${ageM>90?", older than expected":""}.${gaps.length||ords.length?dgAge:""}</p>`;
     const card=o=>{
       const st=o.steps.filter(x=>!(x[0]===H.c&&x[2]===H.c)).map((x,i)=>stepHTML(i+1,...x,o.r)).join("");
       const fit=A>o.cap?`Fits about ${num(o.cap)} ${N} an hour, so your ${num(A)} takes about ${Math.ceil(A/o.cap)} hours.`:`Fits about ${num(o.cap)} ${N} an hour, enough for all of yours.`;
-      const quirk=(o.ret>1.15?" Probably a pricing quirk.":"")+(o.r?(o.r.dg?"":" Uses poe.ninja average prices.")+" Test with a small amount first.":"");
+      const quirk=(o.ret>1.15?" Probably a pricing quirk.":"")+(o.r?" Test with a small amount first.":"");
       return `<div class="sc-rt"><div class="sc-rh"><b>${pct(o.ret-1,true)}</b><span>${Math.round(A).toLocaleString()} \u2192 ${Math.round(o.end).toLocaleString()} ${N}</span></div><ol>${st}</ol><div class="sc-rm${o.ret>1.15?" warn":""}">${fit}${quirk}</div></div>`;
     };
     const gap=o=>`<div class="sc-gr">${ico(o.r.id)}<div><span class="nm">${e2(o.r.name)}</span><p>Buy <b>${fw(o.n)}</b> for <b>${fw(o.pay)}</b> ${N}. Sell them for <b>${fw(o.got)}</b> ${MK[o.s]}, worth about <b>${fw(o.worth)}</b> ${N} at the average Divine price.</p><p class="sm">${o.cap<A?"Fits about "+fw(o.cap)+" "+N+" an hour. ":""}${num(o.v)} Div / hr. Test with a small amount first.</p></div><b class="gp">${pct(o.m,true)}</b></div>`;
@@ -3907,7 +3912,7 @@ function scanner(){
     if(F.c!=="Currency"&&IT&&IT.cats&&IT.cats[F.c]){ drawItems(); return }
     const items=ggRows().filter(r=>r.gap>0&&r.effVol>=F.v&&r.gap*100>=F.g);
     const key={gap:r=>-r.gap,vol:r=>-r.effVol}[F.s]; items.sort((a,b)=>key(a)-key(b));
-    let t=D.triangle; const gx=gxOf(); let gate=false;
+    let t=null; const gx=gxOf(); let gate=false;
     if(gx){   // same loop, priced from GGG's hourly averages and shown only when it beats the price swings
       const f=gx["chaos|exalted"].r/(gx["divine|exalted"].r*gx["chaos|divine"].r), rg=Math.max(...Object.values(gx).map(q=>q.hi/q.lo-1)), up=f>=1, gain=up?f-1:1/f-1;
       t={route:up?"Divine > Exalted > Chaos > Divine":"Divine > Chaos > Exalted > Divine",gain,effVol:Math.min(...Object.values(gx).map(q=>q.vol))}; gate=gain<=rg;
@@ -3920,7 +3925,7 @@ function scanner(){
     const rs=g("sc-rs"); if(rs) rs.onclick=()=>{F={v:5,g:0,s:"gap"};save();setup();draw()};
   }
   function orderRows(A){
-    const pd={divine:1,exalted:D.rates.exalted,chaos:D.rates.chaos}, out=[];
+    const out=[];
     for(const w of (SP&&SP.league===D.league&&SP.watch)||[]){
       if(w.b!==H.c)continue;
       const cap=0.1*w.vol*w.mid, spend=Math.min(A,cap), n=Math.floor(spend/w.lo); if(n<1)continue;
@@ -3931,36 +3936,25 @@ function scanner(){
     const tier=w=>w.vol>=1000?0:w.vol>=100?1:2;
     return out.sort((x,y)=>(tier(x.w)-tier(y.w))||(y.profit-x.profit));
   }
-  function gapRows(A){
-    const pd={divine:1,exalted:D.rates.exalted,chaos:D.rates.chaos}, out=[], items=(SP&&SP.league===D.league&&SP.items)||[];
-    for(const r of items){
-      let best=null;
-      for(const b of Object.keys(r.ex||{}))for(const s of Object.keys(r.ex)){
-        if(b!==H.c||s===b)continue; const v=Math.min(r.mk[b][1],r.mk[s][1]);
-        const cap=0.1*v*pd[H.c], spend=Math.min(A,cap), n=Math.floor(spend/r.ex[b][0]); if(n<1)continue;
-        const pay=Math.ceil(n*r.ex[b][0]), got=Math.floor(n*r.ex[s][1]); if(got<1)continue;
-        const worth=Math.floor(got*pd[H.c]/pd[s]), profit=worth-pay, m=profit/pay; if(!(profit>=1&&m>0.02))continue;
-        if(!best||profit>best.profit)best={r,b,s,m,v,n,pay,got,worth,profit,cap};
-      }
-      if(best)out.push(best);
-    }
-    return out.sort((x,y)=>y.profit-x.profit);
-  }
   function drawItems(){
-    const rows=IT.cats[F.c].filter(r=>r.vol>=F.v);
-    const key={vol:r=>-r.vol,chg:r=>-(r.chg7==null?-9:r.chg7),price:r=>-r.price}[F.s]; rows.sort((a,b)=>key(a)-key(b));
-    const price=p=>{const x=p*D.rates.exalted; if(p>=0.1)return num(p)+" Divine"; if(x>=0.5)return num(x)+" Exalted"; return num(p*D.rates.chaos)+" Chaos"};
+    const P=SP&&SP.league===D.league&&SP.prices?SP.prices:{}, gx=gxOf();
+    const cat=IT.cats[F.c], all=cat.filter(r=>P[r.id]).map(r=>Object.assign({},r,{price:P[r.id].p,vol:P[r.id].v,chg:P[r.id].c}));
+    const rows=all.filter(r=>r.vol>=F.v);
+    const key={vol:r=>-r.vol,chg:r=>-(r.chg==null?-9:r.chg),price:r=>-r.price}[F.s]; rows.sort((a,b)=>key(a)-key(b));
+    const ex=gx?1/gx["divine|exalted"].r:null, ch=gx?gx["chaos|divine"].r:null;
+    const price=p=>{if(!gx||p>=0.1)return num(p)+" Divine"; const x=p*ex; if(x>=0.5)return num(x)+" Exalted"; return num(p*ch)+" Chaos"};
     const gm={}; ggRows().forEach(x=>{gm[x.id]=x});
     const gap=r=>{const x=gm[r.id]; if(!x||x.gap<0.03)return ""; return `<small class="gl">Buy with ${MK[x.buy]}, sell for ${MK[x.sell]} <b>${pct(x.gap,true)}</b></small>`};
     g("sc-tri").innerHTML="";
-    g("sc-cnt").textContent=rows.length+(rows.length===1?" item matches":" items match")+" your filters";
-    g("sc-list").innerHTML=rows.length?rows.map(r=>`<div class="sc-row it">${ico(r.id)}<span><b>${e2(r.name)}</b><small>${num(r.vol)} Div / hr${r.chg7==null?"":" · 7 d "+pct(r.chg7,true)}</small>${gap(r)}</span><span class="sc-gp">${price(r.price)}</span></div>`).join(""):`<div class="sc-empty"><b>No items match</b>Lower the minimum volume to see more.</div>`;
+    const miss=cat.length-all.length;
+    g("sc-cnt").textContent=rows.length+(rows.length===1?" item matches":" items match")+" your filters"+(miss?". "+miss+" of "+cat.length+" have no GGG price":"");
+    g("sc-list").innerHTML=rows.length?rows.map(r=>`<div class="sc-row it">${ico(r.id)}<span><b>${e2(r.name)}</b><small>${num(r.vol)} Div / hr${r.chg==null?"":" · 24 h "+pct(r.chg,true)}</small>${gap(r)}</span><span class="sc-gp">${price(r.price)}</span></div>`).join(""):`<div class="sc-empty"><b>No items match</b>${all.length?"Lower the minimum volume to see more.":"GGG has no price for this category right now."}</div>`;
   }
   function head(){
     if(!D||!g("sc-meta"))return;
-    g("sc-meta").textContent=D.league+" · updated "+ago(D.generatedAt);
-    const age=(Date.now()-new Date(D.generatedAt))/60000; let b="";
-    if(S&&S.ok===false) b=`<div class="sc-bn">The last refresh failed, so these prices may be old.</div>`;
+    g("sc-meta").textContent=D.league+(SP&&SP.league===D.league?" · GGG prices updated "+ago(SP.generatedAt):" · no GGG prices yet");
+    const age=SP?(Date.now()-new Date(SP.generatedAt))/60000:0; let b="";
+    if(!SP||SP.league!==D.league) b=`<div class="sc-bn">GGG prices are not available yet for this league.</div>`;
     else if(age>90) b=`<div class="sc-bn">Data is ${Math.round(age/60)} h old. The scheduled update may be running late.</div>`;
     g("sc-bn").innerHTML=b;
   }

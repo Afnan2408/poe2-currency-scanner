@@ -23,7 +23,7 @@ BASE_META = {
 }
 KEEP_HOURS = 24      # hours stored per pair
 WINDOW = 6           # hours used for the clean range
-MAX_FETCH = 12       # digests fetched per run
+MAX_FETCH = 26       # digests fetched per run
 MIN_KEPT = 3         # hours that must pass the noise filter
 MIN_RATIO = 20       # API ratios are whole numbers: below ~20 per 1 the rounding alone is over 5%
 MIN_VALUE_VOL = 10   # hourly units traded of the more valuable side, median over the window
@@ -86,7 +86,7 @@ def one_hour(d, league, m, by_img):
         if not va or not vb:
             continue
         vw = va / vb
-        rec = {"vw": vw, "va": va, "vb": vb, "sa": mk["lowest_stock"].get(ma, 0)}
+        rec = {"vw": vw, "va": va, "vb": vb}
         rr = []
         for f in ("lowest_ratio", "highest_ratio"):
             ra, rb = mk[f].get(ma, 0), mk[f].get(mb, 0)
@@ -191,43 +191,124 @@ def digest_items(hours, last, tracked, skip, pd):
             ex = {b: v for b, v in ex.items() if b in mk}
         if len(mk) < 2:
             continue
-        ref = tracked[it].get("price")
-        med = statistics.median(x[0] for x in mk.values())
-        if ref and abs(med / ref - 1) > 0.3:           # digest price disagrees with poe.ninja: likely a wrong match
-            continue
         out.append({"id": it, "name": tracked[it]["name"], "mk": mk, "ex": ex})
     return out
 
 
-def base_rates(hours, last, pd):
+def base_rates(hours, last):
     """Divine / Exalted / Chaos rates straight from the digest's volume-weighted averages.
 
     Not run through clean(): ratios near 1:6 are whole numbers in the API, so lo/hi are useless, but
     the volume totals give an exact average. r is "first per second" (chaos|divine = Chaos per Divine).
     lo/hi are the lowest and highest hourly average over the window. vol is Divine traded per hour.
-    A pair is dropped if it is more than 20% away from poe.ninja's cross rate (likely a bad match).
+    The three pairs must agree with each other (Chaos per Exalted against the route through Divine)
+    within 20%, otherwise none is published.
     """
-    out = {}
     if not last:
-        return out
+        return {}
     win = [str(last - i * 3600) for i in range(WINDOW - 1, -1, -1)]
+    got = {}
     for k in ("chaos|divine", "chaos|exalted", "divine|exalted"):
         hrs = hours.get(k) or {}
         ser = [hrs[t] for t in win if t in hrs and hrs[t].get("vw")]
         if len(ser) < 3 or str(last) not in hrs or not hrs[str(last)].get("vw"):
-            continue
+            return {}
+        got[k] = (hrs[str(last)]["vw"], ser)
+    epd = 1 / got["divine|exalted"][0]            # Exalted per Divine
+    cpd = got["chaos|divine"][0]                  # Chaos per Divine
+    if abs(cpd / epd / got["chaos|exalted"][0] - 1) > 0.2:
+        return {}
+    per = {"divine": 1.0, "exalted": epd, "chaos": cpd}
+    out = {}
+    for k, (rt, ser) in got.items():
         a, b = k.split("|")
-        pa, pb = (1.0 if a == "divine" else pd[a]), (1.0 if b == "divine" else pd[b])
-        r = hrs[str(last)]["vw"]
-        if abs(r / (pa / pb) - 1) > 0.2:
-            continue
         vws = [x["vw"] for x in ser]
-        vol = statistics.median(min(x["va"] / pa, x["vb"] / pb) for x in ser)
-        out[k] = {"r": sig(r, 5), "lo": sig(min(vws), 5), "hi": sig(max(vws), 5), "vol": sig(vol, 3), "n": len(ser)}
-    return out if len(out) == 3 else {}
+        vol = statistics.median(min(x["va"] / per[a], x["vb"] / per[b]) for x in ser)
+        out[k] = {"r": sig(rt, 5), "lo": sig(min(vws), 5), "hi": sig(max(vws), 5), "vol": sig(vol, 3), "n": len(ser)}
+    return out
 
 
-def watch_items(hours, last, allr, prices, pd):
+MIN_HOUR_VALUE = 0.5      # an item pair-hour under 0.5 Divine traded is noise and is not stored
+
+
+def prune(hours):
+    """Drop item pair-hours worth under MIN_HOUR_VALUE Divine. Base pairs are kept whole."""
+    ex, ch = hours.get("divine|exalted", {}), hours.get("chaos|divine", {})
+    out = {}
+    for k, hrs in hours.items():
+        a, b = k.split("|")
+        if (a in BASE_META) and (b in BASE_META):
+            out[k] = hrs
+            continue
+        if (a in BASE_META) == (b in BASE_META):      # neither side is a base currency
+            continue
+        bs, side = (a, "va") if a in BASE_META else (b, "vb")
+        keep = {}
+        for t, r in hrs.items():
+            e, c = ex.get(t), ch.get(t)
+            if not (e and c and e.get("vw") and c.get("vw")):
+                continue
+            per = {"divine": 1.0, "exalted": 1 / e["vw"], "chaos": c["vw"]}[bs]
+            if r[side] / per >= MIN_HOUR_VALUE:
+                keep[t] = r
+        if keep:
+            out[k] = keep
+    return out
+
+
+def item_prices(hours, last, ids):
+    """GGG price for every catalogued item that trades against a base currency.
+
+    Price is the median hourly average in Divine over the last WINDOW hours in the market with the most
+    value traded; volume is the Divine traded per hour summed over all markets. Every hour is converted
+    with that same hour's Divine/Exalted/Chaos averages. change is the median of the last 3 hours over the
+    first 3 hours kept (about 24 h). No prices come from anywhere but the digest.
+    """
+    if not last:
+        return {}
+    win = {str(last - i * 3600) for i in range(WINDOW)}
+
+    def per(t):
+        a, b = hours.get("divine|exalted", {}).get(t), hours.get("chaos|divine", {}).get(t)
+        if not a or not b or not a.get("vw") or not b.get("vw"):
+            return None
+        return {"divine": 1.0, "exalted": 1 / a["vw"], "chaos": b["vw"]}
+
+    mk = {}
+    for k, hrs in hours.items():
+        a, b = k.split("|")
+        if (a in BASE_META) == (b in BASE_META):
+            continue
+        bs, it, base_first = (a, b, True) if a in BASE_META else (b, a, False)
+        if it not in ids:
+            continue
+        ser = []
+        for t, r in hrs.items():
+            p = per(t)
+            if not p or not r.get("vw"):
+                continue
+            bpi = r["vw"] if base_first else 1 / r["vw"]
+            units = r["vb"] if base_first else r["va"]
+            if units <= 0:
+                continue
+            pdiv = bpi / p[bs]
+            ser.append((int(t), pdiv, units * pdiv))
+        ser.sort()
+        rec = [x for x in ser if str(x[0]) in win]
+        if len(rec) < MIN_KEPT or statistics.median(x[2] for x in rec) < 0.5:       # under 0.5 Divine an hour is too thin
+            continue
+        mk.setdefault(it, []).append({"p": statistics.median(x[1] for x in rec), "v": statistics.median(x[2] for x in rec), "s": ser})
+    out = {}
+    for it, ms in mk.items():
+        best = max(ms, key=lambda m: m["v"])
+        ch = None
+        if len(best["s"]) >= 12:
+            ch = statistics.median(x[1] for x in best["s"][-3:]) / statistics.median(x[1] for x in best["s"][:3]) - 1
+        out[it] = {"p": sig(best["p"]), "v": sig(sum(m["v"] for m in ms), 3), "c": None if ch is None else sig(ch, 3)}
+    return out
+
+
+def watch_items(hours, last, allr, pd):
     """Pairs whose hourly volume-weighted price swung by 8% or more over the last hours.
 
     VWAP is backed by real trades and is not rounded, unlike the hourly lows and highs. The order
@@ -260,9 +341,6 @@ def watch_items(hours, last, allr, prices, pd):
         gran = statistics.median(1 / u + 1 / v for u, v in zip(units, bunits))     # rounding error of one hourly average
         if gran > (o[-2] / o[1] - 1) / 3:
             continue
-        ref = prices.get(it)
-        if ref and abs(statistics.median(ser) / pd[bs] / ref - 1) > 0.3:          # disagrees with poe.ninja: likely a wrong match
-            continue
         out.append({"id": it, "name": allr[it]["name"], "b": bs, "lo": sig(o[1]), "hi": sig(o[-2]),
                     "mid": sig(statistics.median(ser)), "rng": sig(rng), "vol": sig(statistics.median(units), 3), "seen": len(ser)})
     out.sort(key=lambda w: -w["vol"])
@@ -290,15 +368,25 @@ def main():
         except (ValueError, KeyError):
             pass
     m, by_img, ambiguous = idmap(tracked + extra)
+    mm = os.path.join(DATA, "metamap.json")      # GGG metadata id -> our id, built once from poe2db item pages
+    mapver = ""
+    if os.path.exists(mm):
+        try:
+            mj = json.load(open(mm, encoding="utf-8"))
+            m.update(mj["meta"])
+            mapver = f'{mj.get("built", "")}:{len(mj["meta"])}'
+        except (ValueError, KeyError):
+            pass
     if not by_img:
         print("skip: latest.json has no image names yet")
         return 0
     path = os.path.join(DATA, "spreads-hours.json")
     old = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
-    store = old.get("hours", {}) if old.get("league") == league else {}   # pair -> {hour: rec}
-    last = old.get("lastHour") if old.get("league") == league else None
+    same = old.get("league") == league and old.get("map", "") == mapver     # a new id map means the stored hours missed items: read them again
+    store = old.get("hours", {}) if same else {}   # pair -> {hour: rec}
+    last = old.get("lastHour") if same else None
     now_h = int(time.time()) // 3600 * 3600
-    start = (last + 3600) if last else now_h - 8 * 3600
+    start = (last + 3600) if last else now_h - (KEEP_HOURS - 1) * 3600
     start = max(start, now_h - KEEP_HOURS * 3600)
     fetched, unmapped, h = 0, 0, start
     # Only hours that closed at least 20 minutes ago: an unpublished hour answers 404 with a
@@ -331,7 +419,7 @@ def main():
     have_items = False
     if os.path.exists(sp):
         try:
-            have_items = json.load(open(sp, encoding="utf-8")).get("v") == 5
+            have_items = json.load(open(sp, encoding="utf-8")).get("v") == 6
         except ValueError:
             pass
     if fetched == 0 and have_items:
@@ -339,8 +427,7 @@ def main():
         return 0
     cutoff = (last or now_h) - (KEEP_HOURS - 1) * 3600
     out_pairs, kept_hours = {}, {}
-    for k, hrs in store.items():
-        hrs = {t: r for t, r in hrs.items() if int(t) >= cutoff}
+    for k, hrs in prune({k: {t: r for t, r in v.items() if int(t) >= cutoff} for k, v in store.items()}).items():
         if not hrs:
             continue
         kept_hours[k] = hrs
@@ -348,14 +435,14 @@ def main():
         c = clean(series)
         if c:
             out_pairs[k] = c
-    pd = {"divine": 1.0, **{k: float(v) for k, v in latest["rates"].items()}}
+    base = base_rates(kept_hours, last)
+    pd = {"divine": 1.0, "exalted": 1 / base["divine|exalted"]["r"], "chaos": base["chaos|divine"]["r"]} if base else None
     skip = set(BASE_META)      # every other item, the main currencies included, is priced from the digest
     tr = {r["id"]: r for r in tracked if r["id"] not in skip}
     allr = {r["id"]: r for r in tracked + extra if r["id"] not in BASE_META}
-    ditems = digest_items(kept_hours, last, tr, skip, pd)
-    prices = {r["id"]: r["price"] for r in tracked if r.get("price")}
-    watch = watch_items(kept_hours, last, allr, prices, pd)
-    base = base_rates(kept_hours, last, pd)
+    ditems = digest_items(kept_hours, last, tr, skip, pd) if pd else []
+    watch = watch_items(kept_hours, last, allr, pd) if pd else []
+    prices = item_prices(kept_hours, last, set(allr)) if pd else {}
     icons = {}
     try:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -369,14 +456,14 @@ def main():
     except Exception as e:  # noqa: BLE001
         print("icons skipped:", e)
     result = {"generatedAt": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-              "league": league, "lastHour": last, "unmapped": unmapped, "ambiguous": ambiguous, "pairs": out_pairs, "items": ditems, "watch": watch, "base": base, "icons": icons, "v": 5}
+              "league": league, "lastHour": last, "unmapped": unmapped, "ambiguous": ambiguous, "pairs": out_pairs, "items": ditems, "watch": watch, "base": base, "prices": prices, "icons": icons, "v": 6}
     with open(os.path.join(DATA, "spreads.json"), "w", encoding="utf-8") as f:
         json.dump(result, f, separators=(",", ":"))
     with open(path, "w", encoding="utf-8") as f:
-        json.dump({"league": league, "lastHour": last,
+        json.dump({"league": league, "lastHour": last, "map": mapver,
                    "hours": {k: {t: {a: sig(b, 5) for a, b in r.items()} for t, r in v.items()} for k, v in kept_hours.items()}},
                   f, separators=(",", ":"))
-    print(f"ok league={league} fetched={fetched} lastHour={last} pairs={len(out_pairs)} items={len(ditems)} watch={len(watch)} base={len(base)} unmapped={unmapped}")
+    print(f"ok league={league} fetched={fetched} lastHour={last} pairs={len(out_pairs)} items={len(ditems)} watch={len(watch)} prices={len(prices)} base={len(base)} unmapped={unmapped}")
     return 0
 
 
