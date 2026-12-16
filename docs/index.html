@@ -698,261 +698,538 @@ const ENDGAME_SECTIONS=[
  },
  {
   "tab": "Crafting",
-  "groups": [
+  "pages": [
    {
-    "id": "cr-rules",
-    "label": "Rules",
-    "title": "Before you spend",
-    "items": [
+    "tab": "Basics",
+    "groups": [
      {
-      "t": "Price the craft first",
-      "p": [
-       "**Compare** the cost with the price of a finished item before you craft for sale",
-       "**Craft of Exile** totals a craft before you spend"
+      "id": "cr-rules",
+      "label": "Rules",
+      "title": "Before you spend",
+      "items": [
+       {
+        "t": "Price the craft first",
+        "p": [
+         "**Compare** the cost with the price of a finished item before you craft for sale",
+         "**Craft of Exile** totals a craft before you spend"
+        ]
+       },
+       {
+        "t": "Tools",
+        "p": [
+         "**poe2db** shows each modifier's tier and the item level it needs",
+         "**Craft of Exile** prices a craft before you click",
+         "**Hold Alt** over an item in game to read its item level and tiers"
+        ]
+       },
+       {
+        "t": "Start from a Magic base",
+        "p": [
+         "Buy a **Magic** item that already has modifiers you want, then craft the rest",
+         "It is easier than starting from **white**",
+         "On the trade site set **Rarity to Magic**, or the search fills with finished Rares"
+        ]
+       }
       ]
      },
      {
-      "t": "Tools",
-      "p": [
-       "**poe2db** shows each modifier's tier and the item level it needs",
-       "**Craft of Exile** prices a craft before you click",
-       "**Hold Alt** over an item in game to read its item level and tiers"
+      "id": "cr-1",
+      "label": "1.0 rules",
+      "title": "What changed in 1.0",
+      "items": [
+       {
+        "t": "Fracturing",
+        "p": [
+         "A **Fracturing Orb** needs a Rare with **at least four fracturable modifiers**",
+         "A **desecrated** modifier does not count and cannot be fractured",
+         "Routes built on three real modifiers plus a desecration **no longer work**"
+        ],
+        "ic": "fracturing-orb"
+       },
+       {
+        "t": "Spell levels",
+        "p": [
+         "**Plus-level spell skill** modifiers on wands, staves and foci are now **prefixes**",
+         "Wands: up to **+3** to all spells and **+4** to one type",
+         "Staves: up to **+4** and **+5**"
+        ]
+       },
+       {
+        "t": "One desecrated modifier",
+        "p": [
+         "An item holds only **one** desecrated modifier"
+        ]
+       }
       ]
      },
      {
-      "t": "Start from a Magic base",
-      "p": [
-       "Buy a **Magic** item that already has modifiers you want, then craft the rest",
-       "It is easier than starting from **white**",
-       "On the trade site set **Rarity to Magic**, or the search fills with finished Rares"
+      "id": "cr-budget",
+      "label": "Budget",
+      "title": "Budget crafting",
+      "items": [
+       {
+        "t": "Magic to Rare",
+        "p": [
+         "A **Regal Orb** adds a random third modifier",
+         "A **Greater Essence** does the same with a **guaranteed** modifier",
+         "An **Orb of Alchemy** wipes the old modifiers",
+         "Never use it on a Magic item you like"
+        ],
+        "ic": "regal"
+       },
+       {
+        "t": "Essence, then fill",
+        "p": [
+         "An **Essence** adds one guaranteed modifier",
+         "Fill the open slots with **Exalted Orbs**",
+         "**Omen of Sinistral Exaltation** forces a prefix",
+         "**Omen of Dextral Exaltation** forces a suffix"
+        ],
+        "ic": "exalted"
+       },
+       {
+        "t": "Desecrate last",
+        "p": [
+         "**Leave a slot open** before you use a bone",
+         "A bone on a **full item** **replaces** one of your modifiers",
+         "Reveal it at the **Well of Souls** and pick **one of three**"
+        ],
+        "ic": "preserved-rib"
+       },
+       {
+        "t": "Weak early weapons",
+        "p": [
+         "Do not put **Exalted Orbs** on a weak early weapon",
+         "A better base replaces it within the hour"
+        ]
+       },
+       {
+        "t": "Chaos Orbs",
+        "p": [
+         "A Chaos Orb removes a **random** modifier, so it can delete your **best** one",
+         "Use it to reroll the **open** modifiers around a locked one"
+        ],
+        "ic": "chaos"
+       }
       ]
+     },
+     {
+      "id": "cr-fracture",
+      "label": "Fracture",
+      "title": "Fracture craft",
+      "items": [
+       {
+        "t": "Lock the best modifier",
+        "p": [
+         "Fracturing locks **one random** modifier",
+         "Use it on an item with **exactly four**",
+         "**1 in 4** chance to lock the one you want",
+         "A fractured modifier cannot be removed or changed"
+        ],
+        "ic": "fracturing-orb"
+       },
+       {
+        "t": "Reroll around it",
+        "p": [
+         "Use **Chaos Orbs** to reroll the open modifiers around the locked one",
+         "An **Annulment Orb** is safe only with an omen that picks a side"
+        ],
+        "ic": "annul"
+       },
+       {
+        "t": "Finish",
+        "p": [
+         "Fill the last slots with **Perfect Exalted Orbs**, or leave the final slot for a **bone**",
+         "Perfect orbs only roll **high tiers**, so use them on **high item level** bases"
+        ],
+        "ic": "perfect-exalted-orb"
+       },
+       {
+        "t": "The cost",
+        "p": [
+         "**Fracturing, Annulment and Divine Orbs** are expensive and random on their own",
+         "Use them with a **plan**, or sell them"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "cr-reforge",
+      "label": "Reforging",
+      "title": "Reforging",
+      "items": [
+       {
+        "t": "How it works",
+        "p": [
+         "**Forgemarks** mark modifiers on a Rare",
+         "At the **Forgemaster's Bench**, each marked modifier turns into a **random new** one",
+         "Mark the **worst** modifiers, **all of them**",
+         "Marking your best one replaces it with a random one",
+         "The new modifiers are **fractured**",
+         "An item with a fractured modifier **cannot be marked again**, so you get **one attempt**"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "cr-prices",
+      "label": "Prices",
+      "title": "Prices now",
+      "items": [
+       {
+        "t": "What this shows",
+        "p": [
+         "Current **poe.ninja** prices for the orbs, omens and bones these crafts use",
+         "**Add them up** before you start"
+        ]
+       }
+      ],
+      "rewards": {
+       "title": "Crafting prices",
+       "cats": [],
+       "names": [
+        "Fracturing Orb",
+        "Orb of Annulment",
+        "Perfect Exalted Orb",
+        "Perfect Chaos Orb",
+        "Perfect Orb of Transmutation",
+        "Perfect Orb of Augmentation",
+        "Orb of Chance",
+        "Omen of Whittling",
+        "Omen of Sinistral Exaltation",
+        "Omen of Dextral Exaltation",
+        "Omen of Sinistral Annulment",
+        "Omen of Dextral Annulment",
+        "Omen of Abyssal Echoes",
+        "Omen of Light",
+        "Ancient Rib",
+        "Preserved Rib",
+        "Ancient Jawbone",
+        "Preserved Jawbone",
+        "Ancient Collarbone",
+        "Preserved Collarbone"
+       ]
+      }
      }
     ]
    },
    {
-    "id": "cr-1",
-    "label": "1.0 rules",
-    "title": "What changed in 1.0",
-    "items": [
+    "tab": "Boots",
+    "groups": [
      {
-      "t": "Fracturing",
-      "p": [
-       "A **Fracturing Orb** needs a Rare with **at least four fracturable modifiers**",
-       "A **desecrated** modifier does not count and cannot be fractured",
-       "Routes built on three real modifiers plus a desecration **no longer work**"
+      "id": "b-target",
+      "label": "Target",
+      "title": "What to aim for",
+      "items": [
+       {
+        "t": "Movement speed",
+        "p": [
+         "Movement speed is a **prefix**",
+         "**35%** is the top tier, **30%** is the usual target",
+         "Top tiers need **item level 82**",
+         "30% needs only **item level 65**"
+        ]
+       },
+       {
+        "t": "Resistances",
+        "p": [
+         "Aim for a resistance suffix too",
+         "Total resistance over **70%** is the goal"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "b-steps",
+      "label": "Steps",
+      "title": "Example: movement speed boots",
+      "items": [
+       {
+        "t": "1. Base",
+        "p": [
+         "Buy **Magic boots** of high item level",
+         "**30% or more** movement speed",
+         "One **elemental resistance**"
+        ]
+       },
+       {
+        "t": "2. Essence",
+        "p": [
+         "Use the **Greater Essence** for the missing resistance",
+         "The boots become **Rare** with that resistance **guaranteed**"
+        ]
+       },
+       {
+        "t": "3. Prefix",
+        "p": [
+         "Activate an **Omen of Sinistral Exaltation**",
+         "Use an **Exalted Orb** for a **life, mana or defence** prefix"
+        ],
+        "ic": "omen-of-sinistral-exaltation"
+       },
+       {
+        "t": "4. Fill",
+        "p": [
+         "Use more **Exalted Orbs** for the open slots",
+         "**Omen of Dextral Exaltation** forces the next one onto a suffix, which guarantees the third resistance slot",
+         "One slot still open? A **Preserved Rib** can add a desecrated modifier instead of the last Exalted Orb"
+        ],
+        "ic": "omen-of-dextral-exaltation"
+       },
+       {
+        "t": "5. Check",
+        "p": [
+         "Add up the orbs and omens on the **price table** below",
+         "Compare the total with what **finished boots** cost"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "b-cost",
+      "label": "Cost",
+      "title": "What it costs",
+      "items": [
+       {
+        "t": "The base",
+        "p": [
+         "A base costs about **1 to 5 Exalted Orbs**",
+         "With a **30 Exalted** budget, shop near the **5 Exalted** mark"
+        ],
+        "ic": "exalted"
+       },
+       {
+        "t": "The whole craft",
+        "p": [
+         "About **15 to 35 Exalted Orbs**",
+         "For **30% or more** movement speed and over **70%** total resistance"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "b-bases",
+      "label": "Bases",
+      "title": "Boot bases",
+      "items": [
+       {
+        "t": "Level 80 bases",
+        "p": [
+         "**Tasalian Greaves**: armour",
+         "**Drakeskin Boots**: evasion",
+         "**Sekhema Sandals**: energy shield",
+         "Hybrid: **Blacksteel Sabatons, Daggerfoot Shoes, Cryptic Leggings**"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "b-prices",
+      "label": "Prices",
+      "title": "Prices now",
+      "items": [
+       {
+        "t": "What this shows",
+        "p": [
+         "Current **poe.ninja** prices for what the boots craft uses"
+        ]
+       }
       ],
-      "ic": "fracturing-orb"
-     },
-     {
-      "t": "Spell levels",
-      "p": [
-       "**Plus-level spell skill** modifiers on wands, staves and foci are now **prefixes**",
-       "Wands: up to **+3** to all spells and **+4** to one type",
-       "Staves: up to **+4** and **+5**"
-      ]
-     },
-     {
-      "t": "One desecrated modifier",
-      "p": [
-       "An item holds only **one** desecrated modifier"
-      ]
+      "rewards": {
+       "title": "Boots craft prices",
+       "cats": [],
+       "names": [
+        "Greater Essence of Grounding",
+        "Greater Essence of Insulation",
+        "Greater Essence of Thawing",
+        "Greater Essence of Ruin",
+        "Omen of Sinistral Exaltation",
+        "Omen of Dextral Exaltation",
+        "Preserved Rib",
+        "Perfect Orb of Transmutation",
+        "Perfect Orb of Augmentation"
+       ]
+      }
      }
     ]
    },
    {
-    "id": "cr-budget",
-    "label": "Budget",
-    "title": "Budget crafting",
-    "items": [
+    "tab": "Weapons",
+    "groups": [
      {
-      "t": "Magic to Rare",
-      "p": [
-       "A **Regal Orb** adds a random third modifier",
-       "A **Greater Essence** does the same with a **guaranteed** modifier",
-       "An **Orb of Alchemy** wipes the old modifiers",
-       "Never use it on a Magic item you like"
-      ],
-      "ic": "regal"
-     },
-     {
-      "t": "Essence, then fill",
-      "p": [
-       "An **Essence** adds one guaranteed modifier",
-       "Fill the open slots with **Exalted Orbs**",
-       "**Omen of Sinistral Exaltation** forces a prefix",
-       "**Omen of Dextral Exaltation** forces a suffix"
-      ],
-      "ic": "exalted"
-     },
-     {
-      "t": "Desecrate last",
-      "p": [
-       "**Leave a slot open** before you use a bone",
-       "A bone on a **full item** **replaces** one of your modifiers",
-       "Reveal it at the **Well of Souls** and pick **one of three**"
-      ],
-      "ic": "preserved-rib"
-     },
-     {
-      "t": "Weak early weapons",
-      "p": [
-       "Do not put **Exalted Orbs** on a weak early weapon",
-       "A better base replaces it within the hour"
+      "id": "w-method",
+      "label": "Method",
+      "title": "Martial weapon method",
+      "items": [
+       {
+        "t": "1. Base",
+        "p": [
+         "Spears and bows: **item level 82**",
+         "Caster weapons: **item level 81**"
+        ]
+       },
+       {
+        "t": "2. Essence",
+        "p": [
+         "Make it Rare with an **Essence** for the modifier you need",
+         "An item holds only **one crafted modifier**",
+         "A Perfect Essence cannot go on after a normal one"
+        ]
+       },
+       {
+        "t": "3. Desecrate",
+        "p": [
+         "Use a **weapon bone** and reveal it at the **Well of Souls**",
+         "**Omen of Sinistral Necromancy** limits it to a prefix",
+         "**Omen of Dextral Necromancy** limits it to a suffix"
+        ],
+        "ic": "omen-of-sinistral-necromancy"
+       }
       ]
      },
      {
-      "t": "Chaos Orbs",
-      "p": [
-       "A Chaos Orb removes a **random** modifier, so it can delete your **best** one",
-       "Use it to reroll the **open** modifiers around a locked one"
+      "id": "w-spear",
+      "label": "Spear",
+      "title": "Spear",
+      "items": [
+       {
+        "t": "Example",
+        "p": [
+         "Buy a **Magic** spear with high **Accuracy** and a decent suffix",
+         "Use a bone on it with a slot open",
+         "Reveal it and **pick one of three**"
+        ],
+        "ic": "preserved-jawbone"
+       },
+       {
+        "t": "Spear bases",
+        "p": [
+         "**Grand Spear** (level 79) is the top base",
+         "**Flying Spear** and **Akoyan Spear** (level 78)",
+         "**Temple Spear** (level 76)",
+         "Every spear gives **Spear Throw**"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "w-bow",
+      "label": "Bow",
+      "title": "Bow",
+      "items": [
+       {
+        "t": "Bow bases",
+        "p": [
+         "**Fanatic Bow** (level 79) has the highest base damage",
+         "**Obliterator Bow** and **Gemini Bow** (level 78)",
+         "**Guardian Bow** (level 77)"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "w-prices",
+      "label": "Prices",
+      "title": "Prices now",
+      "items": [
+       {
+        "t": "What this shows",
+        "p": [
+         "Current **poe.ninja** prices for what weapon crafts use"
+        ]
+       }
       ],
-      "ic": "chaos"
+      "rewards": {
+       "title": "Weapon craft prices",
+       "cats": [],
+       "names": [
+        "Omen of Sinistral Necromancy",
+        "Omen of Dextral Necromancy",
+        "Preserved Jawbone",
+        "Ancient Jawbone",
+        "Omen of Sinistral Exaltation",
+        "Omen of Dextral Exaltation",
+        "Perfect Exalted Orb"
+       ]
+      }
      }
     ]
    },
    {
-    "id": "cr-boots",
-    "label": "Boots",
-    "title": "Example: movement speed boots",
-    "items": [
+    "tab": "Armour",
+    "groups": [
      {
-      "t": "1. Base",
-      "p": [
-       "Buy **Magic boots** of high item level",
-       "**30% or more** movement speed",
-       "One **elemental resistance**"
+      "id": "a-steps",
+      "label": "Steps",
+      "title": "Craft steps",
+      "items": [
+       {
+        "t": "Same steps as boots",
+        "p": [
+         "Start from a **Magic** base",
+         "Use a **Greater Essence**, then an omen and **Exalted Orbs**",
+         "Finish with a **Preserved Rib** in an open slot",
+         "Use an **item level 82** base for the top tiers"
+        ],
+        "ic": "preserved-rib"
+       }
       ]
      },
      {
-      "t": "2. Essence",
-      "p": [
-       "Use the **Greater Essence** for the missing resistance",
-       "The boots become **Rare** with that resistance **guaranteed**"
+      "id": "a-gloves",
+      "label": "Gloves",
+      "title": "Glove bases",
+      "items": [
+       {
+        "t": "Level 80 bases",
+        "p": [
+         "**Massive Mitts**: armour",
+         "**Polished Bracers**: evasion",
+         "**Sirenscale Gloves**: energy shield",
+         "Hybrid: **Blacksteel Gauntlets, Adherent Cuffs, Secured Wraps**"
+        ]
+       }
       ]
      },
      {
-      "t": "3. Prefix",
-      "p": [
-       "Activate an **Omen of Sinistral Exaltation**",
-       "Use an **Exalted Orb** for a **life, mana or defence** prefix"
-      ],
-      "ic": "omen-of-sinistral-exaltation"
-     },
-     {
-      "t": "4. Fill",
-      "p": [
-       "Use more **Exalted Orbs** for the open slots",
-       "**Omen of Dextral Exaltation** forces the next one onto a suffix, which guarantees the third resistance slot",
-       "One slot still open? A **Preserved Rib** can add a desecrated modifier instead of the last Exalted Orb"
-      ],
-      "ic": "omen-of-dextral-exaltation"
-     },
-     {
-      "t": "5. Check",
-      "p": [
-       "Add up the orbs and omens on the **price table** below",
-       "Compare the total with what **finished boots** cost"
+      "id": "a-helmet",
+      "label": "Helmet",
+      "title": "Helmet bases",
+      "items": [
+       {
+        "t": "Level 80 bases",
+        "p": [
+         "**Imperial Greathelm**: armour",
+         "**Freebooter Cap**: evasion",
+         "**Ancestral Tiara**: energy shield",
+         "Hybrid: **Gladiatorial Helm, Cryptic Crown, Grinning Mask**"
+        ]
+       }
       ]
-     }
-    ]
-   },
-   {
-    "id": "cr-fracture",
-    "label": "Fracture",
-    "title": "Fracture craft",
-    "items": [
-     {
-      "t": "Lock the best modifier",
-      "p": [
-       "Fracturing locks **one random** modifier",
-       "Use it on an item with **exactly four**",
-       "**1 in 4** chance to lock the one you want",
-       "A fractured modifier cannot be removed or changed"
-      ],
-      "ic": "fracturing-orb"
      },
      {
-      "t": "Reroll around it",
-      "p": [
-       "Use **Chaos Orbs** to reroll the open modifiers around the locked one",
-       "An **Annulment Orb** is safe only with an omen that picks a side"
-      ],
-      "ic": "annul"
-     },
-     {
-      "t": "Finish",
-      "p": [
-       "Fill the last slots with **Perfect Exalted Orbs**, or leave the final slot for a **bone**",
-       "Perfect orbs only roll **high tiers**, so use them on **high item level** bases"
-      ],
-      "ic": "perfect-exalted-orb"
-     },
-     {
-      "t": "The cost",
-      "p": [
-       "**Fracturing, Annulment and Divine Orbs** are expensive and random on their own",
-       "Use them with a **plan**, or sell them"
+      "id": "a-body",
+      "label": "Body armour",
+      "title": "Body armour bases",
+      "items": [
+       {
+        "t": "Level 80 bases",
+        "p": [
+         "**Warlord Cuirass**: armour, and its implicit adds some Armour to elemental damage",
+         "**Corsair Coat**: evasion, with **5% movement speed**",
+         "**Feathered Raiment**: energy shield",
+         "**Seastorm Mantle**: armour and energy shield, recoups damage as life"
+        ]
+       },
+       {
+        "t": "Implicits count",
+        "p": [
+         "An implicit such as **movement speed** or **recoup** can beat a few points of defence"
+        ]
+       }
       ]
      }
     ]
-   },
-   {
-    "id": "cr-reforge",
-    "label": "Reforging",
-    "title": "Reforging",
-    "items": [
-     {
-      "t": "How it works",
-      "p": [
-       "**Forgemarks** mark modifiers on a Rare",
-       "At the **Forgemaster's Bench**, each marked modifier turns into a **random new** one",
-       "Mark the **worst** modifiers, **all of them**",
-       "Marking your best one replaces it with a random one",
-       "The new modifiers are **fractured**",
-       "An item with a fractured modifier **cannot be marked again**, so you get **one attempt**"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "cr-prices",
-    "label": "Prices",
-    "title": "Prices now",
-    "items": [
-     {
-      "t": "What this shows",
-      "p": [
-       "Current **poe.ninja** prices for the orbs, omens and bones these crafts use",
-       "**Add them up** before you start"
-      ]
-     }
-    ],
-    "rewards": {
-     "title": "Crafting prices",
-     "cats": [],
-     "names": [
-      "Fracturing Orb",
-      "Orb of Annulment",
-      "Perfect Exalted Orb",
-      "Perfect Chaos Orb",
-      "Perfect Orb of Transmutation",
-      "Perfect Orb of Augmentation",
-      "Orb of Chance",
-      "Omen of Whittling",
-      "Omen of Sinistral Exaltation",
-      "Omen of Dextral Exaltation",
-      "Omen of Sinistral Annulment",
-      "Omen of Dextral Annulment",
-      "Omen of Abyssal Echoes",
-      "Omen of Light",
-      "Ancient Rib",
-      "Preserved Rib",
-      "Ancient Jawbone",
-      "Preserved Jawbone",
-      "Ancient Collarbone",
-      "Preserved Collarbone"
-     ]
-    }
    }
   ]
  }
@@ -1077,8 +1354,9 @@ function endgame(){
   if(state.guide&&!GUIDES[state.guide]) state.guide=null;
   if(EG_CATS===undefined&&!endgame.busy){endgame.busy=true; loadEndgamePrices().then(c=>{EG_CATS=c; endgame.busy=false; if(state.tab==="endgame")render()})}
   if(state.guide) return guidePage();
-  const sec=ENDGAME_SECTIONS[state.sec];
-  if(sec.groups) return `<div class="head"><h2 class="act">Endgame</h2></div>`+secTabs(ENDGAME_SECTIONS)+`<div class="bsticky"><div class="jump">${sec.groups.map(g=>`<button type="button" data-jump="${g.id}">${esc(g.label)}</button>`).join("")}</div></div>`+sec.groups.map(g=>`<h3 class="sec egh" id="sec-${g.id}">${esc(g.title)}</h3>${egBands(g.bands)}<ul class="tips">${g.items.map(egTip).join("")}</ul>`+(g.rewards?`<div style="margin-top:14px">${guideTable(g.rewards)}</div>`:"")).join("");
+  let sec=ENDGAME_SECTIONS[state.sec], sub="";
+  if(sec.pages){ if(state.ct>=sec.pages.length) state.ct=0; sub=secTabs(sec.pages,state.ct,"ct"); sec=sec.pages[state.ct]; }
+  if(sec.groups) return `<div class="head"><h2 class="act">Endgame</h2></div>`+secTabs(ENDGAME_SECTIONS)+sub+`<div class="bsticky"><div class="jump">${sec.groups.map(g=>`<button type="button" data-jump="${g.id}">${esc(g.label)}</button>`).join("")}</div></div>`+sec.groups.map(g=>`<h3 class="sec egh" id="sec-${g.id}">${esc(g.title)}</h3>${egBands(g.bands)}<ul class="tips">${g.items.map(egTip).join("")}</ul>`+(g.rewards?`<div style="margin-top:14px">${guideTable(g.rewards)}</div>`:"")).join("");
   const list=sec.items?sec.items.map(egTip).join(""):orderMechanics(MECHANICS.map(m=>Object.assign({},m,{stats:rewardStats(EG_CATS,m.cat)}))).map(mechanicCard).join("");
   return `<div class="head"><h2 class="act">Endgame</h2></div>`+secTabs(ENDGAME_SECTIONS)+`<ul class="tips">${list}</ul>`;
 }
@@ -1492,7 +1770,7 @@ const TABS=[
  {id:"scanner",label:"Scanner",icon:'<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v10M9.5 9.5c0-1 1-1.6 2.5-1.6s2.5.6 2.5 1.6-1 1.4-2.5 1.8-2.5.8-2.5 1.8 1 1.6 2.5 1.6 2.5-.6 2.5-1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>'},
  {id:"endgame",label:"Endgame",icon:'<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/>'}
 ];
-const state={tab:"campaign",act:"general",sec:0,guide:null,gsec:0,on:{confirmed:true,common:true,unverified:true}};
+const state={tab:"campaign",act:"general",sec:0,ct:0,guide:null,gsec:0,on:{confirmed:true,common:true,unverified:true}};
 try{const s=localStorage.getItem("ec-act"); if(s && ACTS.some(a=>a.id===s)) state.act=s;}catch(e){}
 const h=location.hash.slice(1); if(ACTS.some(a=>a.id===h)) state.act=h; else if(TABS.some(t=>t.id===h)) state.tab=h;
 
@@ -1726,13 +2004,14 @@ function render(){
   const cur=document.querySelector('.node[aria-current="true"]'); if(cur) cur.scrollIntoView({inline:"center",block:"nearest"});
 }
 document.addEventListener("click",e=>{
-  const n=e.target.closest("[data-act]"), t=e.target.closest("[data-tab]"), k=e.target.closest("[data-k]"), sc=e.target.closest("[data-sec]"), gb=e.target.closest("[data-guide]"), gs=e.target.closest("[data-gsec]"), bk=e.target.closest("[data-back]"), jp=e.target.closest("[data-jump]");
+  const n=e.target.closest("[data-act]"), t=e.target.closest("[data-tab]"), k=e.target.closest("[data-k]"), sc=e.target.closest("[data-sec]"), gb=e.target.closest("[data-guide]"), gs=e.target.closest("[data-gsec]"), ct=e.target.closest("[data-ct]"), bk=e.target.closest("[data-back]"), jp=e.target.closest("[data-jump]");
   if(n){state.act=n.dataset.act; state.sec=0; try{localStorage.setItem("ec-act",state.act)}catch(_){} history.replaceState(null,"","#"+state.act); render(); window.scrollTo(0,0);}
   else if(t){state.tab=t.dataset.tab; history.replaceState(null,"","#"+(state.tab==="campaign"?state.act:state.tab)); render(); window.scrollTo(0,0);}
   else if(jp){const el=document.getElementById("sec-"+jp.dataset.jump); if(el) el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});}
   else if(gb){state.guide=gb.dataset.guide; state.gsec=0; render(); window.scrollTo(0,0);}
   else if(bk){state.guide=null; state.sec=1; render(); window.scrollTo(0,0);}
   else if(gs){state.gsec=+gs.dataset.gsec; render(); }
+  else if(ct){state.ct=+ct.dataset.ct; render(); window.scrollTo(0,0);}
   else if(sc){state.sec=+sc.dataset.sec; render(); }
   else if(k){const x=k.dataset.k; state.on[x]=!state.on[x]; if(!Object.values(state.on).some(Boolean)) state.on[x]=true; render();}
 });
