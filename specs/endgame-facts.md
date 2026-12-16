@@ -64,3 +64,25 @@ Order: Abyss first (OL lists it first; MB: prioritize early) and Delirium last (
 | Conquerors: Varric builds the Stronghold (called Bastion in one guide) in the endgame; three factions Ezomyte, Maraketh, Karui; up to three commanders take troops and Waystones; 100+ castles fought over | OL, pathofexile.gg (commanders also Epic Games Store) | keep |
 | Neither has a poe.ninja category, so no traded figure | n/a | cards show none |
 Order on the page: Conquerors last (rank 100), Vaal Temple unrated in the middle band.
+
+## Crafting section (2026-12-16)
+Sources: CC = Conquest Capped crafting guide (13 Dec), BF = BugFreeGG 1.0 crafting tricks (10 Dec), plus search summaries of other 1.0 guides (marked S).
+| Fact | Sources | Verdict |
+|---|---|---|
+| Fracturing needs 4 fracturable mods; desecrated does not count | CC, BF, S | keep |
+| Spell-level mods are prefixes; wand +3/+4, staff +4/+5 | CC, BF | keep |
+| One crafted + one desecrated mod; Chaos/Divine/Annul still work after desecrating | CC, S | keep |
+| Transmute, Augment, then Regal or Essence; Alchemy wipes mods; Regal on 1-mod magic gives 2-mod rare | CC, S | keep |
+| Sinistral/Dextral Exaltation omens pick prefix or suffix | CC, S | keep |
+| Bone on a full item removes a random mod first | CC, S | keep |
+| No Exalts on weak early weapon | CC, S | keep |
+| Compare craft cost with finished item; stop when spend nears value | CC, S (pathofexile2wiki) | keep |
+| poe2db and Craft of Exile as tools | CC, BF | keep |
+| Forgemark: mark the worst mods; marking the best replaces it | CC, BF | keep |
+| Chaos rerolls open mods around a locked one; not on a good item | CC, BF | keep |
+| Fracture on exactly 4 mods for best odds | CC; BF (fracture then annul) | keep, loosely |
+| Hold Chaos Orbs as an appreciating stock | BF only | dropped |
+| Finished boots/helm cost 4 to 5 Div, sell 20+ Div | BF only | dropped |
+| Boots craft costs 15 to 35 Ex | CC only | dropped (stale by day) |
+| Orb of Chance sniping, selling spare bones, Sanctify gamble, Reforging single attempt, Bloodmark level 65 | BF only | dropped |
+No profit figures on the page: live prices table instead. Crafting is section index 2 so Back (state.sec=1) is unaffected.

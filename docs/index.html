@@ -539,7 +539,38 @@ const ENDGAME_SECTIONS=[
    {t:"Jado",d:"Investigate the Sealed Vault. His perks improve what drops in your maps. The Sealed Vault can be failed for good, so go in ready."}
   ]}
  ]},
- {tab:"Which mechanic first",items:null}
+ {tab:"Which mechanic first",items:null},
+  {tab:"Crafting",groups:[
+   {id:"cr-rules",label:"Rules",title:"Before you spend",items:[
+    {t:"Price the craft first",d:"Before you craft anything for sale, compare the cost with the price of a finished item. Stop when your spend nears what the item sells for, and sell it as it is or buy the finished one instead."},
+    {t:"Tools",d:"poe2db shows each modifier's tier and the item level it needs. Craft of Exile prices a craft before you click. Hold Alt over an item in game to read its item level and modifier tiers."},
+    {t:"Buy the hard part",d:"Buy a base that already has the modifier that is hard to roll, then craft the rest. On the trade site set Rarity to Magic when you want a Magic base, or the search fills with finished Rares."}
+   ]},
+   {id:"cr-1",label:"1.0 rules",title:"What changed in 1.0",items:[
+    {t:"Fracturing",d:"A Fracturing Orb needs a Rare with at least four fracturable modifiers. A desecrated modifier does not count and cannot be fractured, so any route built on three real modifiers plus a desecration no longer works."},
+    {t:"Spell levels",d:"The plus-level spell skill modifiers on wands, staves and foci are now prefixes. Wands roll up to +3 to all spells and +4 to one type, staves up to +4 and +5."},
+    {t:"One crafted, one desecrated",d:"An item holds one crafted modifier and one desecrated modifier. Chaos Orbs, Divine Orbs and Annulment Orbs still work on it after you desecrate. Only a second desecration is blocked."}
+   ]},
+   {id:"cr-budget",label:"Budget",title:"Budget crafting",items:[
+    {t:"The basic route",d:"Orb of Transmutation, then Orb of Augmentation, then a Regal Orb or an Essence to make it Rare. A Regal Orb on a Magic item with one modifier leaves you a Rare with two. An Orb of Alchemy wipes the old modifiers, so never use it on a Magic item you like."},
+    {t:"Essence, then fill",d:"An Essence adds one guaranteed modifier. Fill the open slots with Exalted Orbs. Use an Omen of Sinistral Exaltation to force a prefix or an Omen of Dextral Exaltation to force a suffix."},
+    {t:"Desecrate last",d:"Leave a slot open before you use a bone, because a bone on a full item removes a random modifier first. Reveal the modifier at the Well of Souls and pick one of three."},
+    {t:"Weak early weapons",d:"Do not put Exalted Orbs on a weak early weapon. A better base replaces it within the hour."},
+    {t:"Chaos Orbs",d:"A Chaos Orb removes a random modifier, so it can delete your best one. Use it to reroll the open modifiers around a locked one."}
+   ]},
+   {id:"cr-fracture",label:"Fracture",title:"Fracture craft",items:[
+    {t:"Lock the best modifier",d:"Fracturing locks one random modifier, so you get the best odds on a base with exactly four modifiers where the one you want is the only good one. A fractured modifier cannot be removed or changed."},
+    {t:"Reroll around it",d:"Use Chaos Orbs to reroll the open modifiers around the locked one. An Annulment Orb is safe only with an omen that picks a side."},
+    {t:"Finish",d:"Fill the last slots with Perfect Exalted Orbs, or leave the final slot for a bone. Perfect orbs only roll high tiers, so use them on high item level bases."},
+    {t:"The cost",d:"Fracturing, Annulment and Divine Orbs are expensive and random on their own. Use them with a plan, or sell them."}
+   ]},
+   {id:"cr-reforge",label:"Reforging",title:"Reforging",items:[
+    {t:"How it works",d:"Forgemarks mark modifiers on a Rare. At the Forgemaster's Bench, each marked modifier turns into a random new one. Mark the worst modifiers, all of them. Marking your best one replaces it with a random one."}
+   ]},
+   {id:"cr-prices",label:"Prices",title:"Prices now",items:[
+    {t:"What this shows",d:"Current poe.ninja prices for the orbs, omens and bones these crafts use. Add them up before you start."}
+   ],rewards:{"title": "Crafting prices", "cats": [], "names": ["Fracturing Orb", "Orb of Annulment", "Perfect Exalted Orb", "Perfect Chaos Orb", "Perfect Orb of Transmutation", "Perfect Orb of Augmentation", "Orb of Chance", "Omen of Whittling", "Omen of Sinistral Exaltation", "Omen of Dextral Exaltation", "Omen of Sinistral Annulment", "Omen of Dextral Annulment", "Omen of Abyssal Echoes", "Omen of Light", "Ancient Rib", "Preserved Rib", "Ancient Jawbone", "Preserved Jawbone", "Ancient Collarbone", "Preserved Collarbone"]}}
+  ]}
 ];
 const MECHANICS=[
  {id:"abyss",name:"Abyss",cat:"Abyss",rank:0,diff:"easy",diffNote:"Easy to start with.",from:"Guides say to prioritize it early.",drops:""},
@@ -585,7 +616,7 @@ function endgame(){
   if(EG_CATS===undefined&&!endgame.busy){endgame.busy=true; loadEndgamePrices().then(c=>{EG_CATS=c; endgame.busy=false; if(state.tab==="endgame")render()})}
   if(state.guide) return guidePage();
   const sec=ENDGAME_SECTIONS[state.sec];
-  if(sec.groups) return `<div class="head"><h2 class="act">Endgame</h2></div>`+secTabs(ENDGAME_SECTIONS)+`<div class="bsticky"><div class="jump">${sec.groups.map(g=>`<button type="button" data-jump="${g.id}">${esc(g.label)}</button>`).join("")}</div></div>`+sec.groups.map(g=>`<h3 class="sec egh" id="sec-${g.id}">${esc(g.title)}</h3><ul class="tips">${g.items.map(tipHTML).join("")}</ul>`).join("");
+  if(sec.groups) return `<div class="head"><h2 class="act">Endgame</h2></div>`+secTabs(ENDGAME_SECTIONS)+`<div class="bsticky"><div class="jump">${sec.groups.map(g=>`<button type="button" data-jump="${g.id}">${esc(g.label)}</button>`).join("")}</div></div>`+sec.groups.map(g=>`<h3 class="sec egh" id="sec-${g.id}">${esc(g.title)}</h3><ul class="tips">${g.items.map(tipHTML).join("")}</ul>`+(g.rewards?`<div style="margin-top:14px">${guideTable(g.rewards)}</div>`:"")).join("");
   const list=sec.items?sec.items.map(tipHTML).join(""):orderMechanics(MECHANICS.map(m=>Object.assign({},m,{stats:rewardStats(EG_CATS,m.cat)}))).map(mechanicCard).join("");
   return `<div class="head"><h2 class="act">Endgame</h2></div>`+secTabs(ENDGAME_SECTIONS)+`<ul class="tips">${list}</ul>`;
 }
