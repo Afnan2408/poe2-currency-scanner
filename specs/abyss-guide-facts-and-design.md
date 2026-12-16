@@ -6,7 +6,7 @@ Sources read in full: MA = Mobalytics Abyss guide (Lolcohol, updated 12 Dec 2026
 | Fact | Sources | Verdict |
 |---|---|---|
 | Abyss shows as cracks in the ground that spawn monsters; clear enough and a final wave spawns from the pit, with a chance of an Abyss chest | MA, CR (troves) | keep |
-| Abysses appear in maps and can be added with Abyss Precursor Tablets | MA, MP (both Mobalytics, same-site pair) | keep, flagged same-site |
+| Abysses appear in maps and can be added with Abyss Precursor Tablets | MA, MP, and poe2db game data (Abyss Tablet: 'Adds Abysses to a Map') | keep (poe2db is an independent third source) |
 | Abyssal monsters drop general currency; bones (desecration) and omens are the signature drops | MP, CR, MA | keep |
 | Bones add a hidden Desecrated modifier, revealed at the Well of Souls | MA, CR (different sites) | keep |
 | Bone tiers: Gnawed (campaign, item level up to 64), Preserved (maps, any item), Ancient (Vessel of Kulemak kills, rarely in maps) | CR; MA names bones only | drop tiers detail except Ancient from Vessel (MA, CR) |
@@ -32,3 +32,6 @@ Sources read in full: MA = Mobalytics Abyss guide (Lolcohol, updated 12 Dec 2026
 - Rules unchanged: two-source facts only, no notes on the page, "traded" not "income", missing price shows "no price".
 - Non-goals: the other four guides, boss phase walkthrough (no two-source detail yet), crafting steps at the Well, build advice.
 - Approach chosen by Afnan: Abyss first as template.
+
+## Source check (2026-12-16)
+poe2db.tw/Abyss (game data) lists the same omens, bones, Abyssal Eyes, bosses (Vessel of Kulemak, Tasgul, Vandroth) and uniques as the guides. It also lists a boss, Igrulog the Incubator Queen, that no guide covered: left out. No Maxroll PoE2 Abyss guide exists (the Maxroll result was the PoE1 one). poe2wiki.net blocked the fetch with a bot check; not bypassed. How-to-run facts rest on MA and CR only; poe2db confirms names, not behaviour.
