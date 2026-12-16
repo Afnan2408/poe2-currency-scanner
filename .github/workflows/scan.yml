@@ -43,6 +43,6 @@ jobs:
             echo "Nothing changed"
           else
             git commit -m "Update prices"
-            git pull --rebase
+            git pull --rebase -X theirs   # on a data conflict keep this run's fresh data
             git push
           fi
