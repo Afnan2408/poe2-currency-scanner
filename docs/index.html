@@ -78,6 +78,7 @@ h2.act{font:italic 400 34px/1.1 var(--display);margin:0;text-wrap:balance}
 .tip h3{margin:0;font:700 20px/1.3 var(--display)}
 .gbtn,.back{min-height:44px;padding:0 16px;border-radius:2px;background:var(--surface);border:1px solid var(--gold);color:var(--text);font:700 17px var(--body);cursor:pointer;margin-top:10px}
 .back{border-color:var(--line);color:var(--muted);margin:0 0 14px}
+li.tip[id]{scroll-margin-top:64px}
 .eh{display:flex;align-items:center;gap:10px}
 .egic{width:36px;height:36px;flex:0 0 auto;object-fit:contain}
 .pts{list-style:none;margin:8px 0 2px;padding:0}
@@ -87,7 +88,7 @@ h2.act{font:italic 400 34px/1.1 var(--display);margin:0;text-wrap:balance}
 .pill{padding:1px 9px;border:1px solid currentColor;border-radius:2px;font:700 14px var(--body);white-space:nowrap}
 .pill.easy{color:var(--verdigris)}.pill.hard{color:var(--oxblood)}
 .bands{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 14px}
-.band{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--gold);padding:8px 4px 7px;text-align:center}
+.band{font:inherit;color:inherit;cursor:pointer;min-height:44px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--gold);padding:8px 4px 7px;text-align:center}
 .band b{display:block;font:700 19px/1.2 var(--display)}.band small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
 .rw{list-style:none;margin:10px 0 0;padding:0}
 .rw li{align-items:center}.rw li>.egic{width:32px;height:32px}.rw .rn{flex:1;min-width:0}
@@ -555,19 +556,23 @@ const ENDGAME_SECTIONS=[
     "bands": [
      [
       "1 to 5",
-      "Area 65 to 69"
+      "Area 65 to 69",
+      "t1"
      ],
      [
       "6 to 10",
-      "Area 70 to 74"
+      "Area 70 to 74",
+      "t2"
      ],
      [
       "11 to 14",
-      "Area 75 to 78"
+      "Area 75 to 78",
+      "t3"
      ],
      [
       "15",
-      "Area 79"
+      "Area 79",
+      "t4"
      ]
     ],
     "items": [
@@ -578,7 +583,8 @@ const ENDGAME_SECTIONS=[
        "Move up when you clear maps **without dying**",
        "Run only as high as your build survives",
        "Every death costs a **portal**"
-      ]
+      ],
+      "id": "t1"
      },
      {
       "t": "Tier 6 to 10 (area level 70 to 74)",
@@ -587,15 +593,17 @@ const ENDGAME_SECTIONS=[
        "Stop at **five modifiers** while your character is weak",
        "Six modifiers leave you a **single portal**"
       ],
-      "ic": "alch"
+      "ic": "alch",
+      "id": "t2"
      },
      {
       "t": "Tier 11 to 14 (area level 75 to 78)",
       "p": [
        "Keep your **Exalted Orbs** for Tier 14 and 15 Waystones",
-       "Until then an **Orb of Alchemy** is enough"
+       "An **Orb of Alchemy** is enough until then"
       ],
-      "ic": "exalted"
+      "ic": "exalted",
+      "id": "t3"
      },
      {
       "t": "Tier 15 (area level 79)",
@@ -603,9 +611,10 @@ const ENDGAME_SECTIONS=[
        "Run the **highest tier** you can clear without dying",
        "Keep a few **spares of the tier below**",
        "**Tier 16** comes only from corrupting a Tier 15 with a **Vaal Orb**",
-       "The result is random, so do not use your last one"
+       "The result is random, so do not use your **last Vaal Orb**"
       ],
-      "ic": "vaal"
+      "ic": "vaal",
+      "id": "t4"
      }
     ]
    },
@@ -625,10 +634,8 @@ const ENDGAME_SECTIONS=[
      {
       "t": "How to keep Waystones in stock",
       "p": [
-       "**Three** Waystones of one tier make **one** of the next tier",
-       "Do it at the **Forgemaster's Bench**",
-       "**Doryani** sells Waystones one tier below your highest cleared map, for gold",
-       "He restocks when you level up"
+       "**Three** Waystones of one tier make **one** of the next tier at the **Forgemaster's Bench**",
+       "**Doryani** sells Waystones one tier below your highest cleared map, for gold, and restocks when you level up"
       ]
      },
      {
@@ -661,8 +668,7 @@ const ENDGAME_SECTIONS=[
       "p": [
        "Travel to the **Corrupted Nexus**",
        "Clear it for your **first point**",
-       "His perks include an **extra revival**",
-       "So you can run harder maps"
+       "His perks include an **extra revival**, so you can run harder maps"
       ]
      },
      {
@@ -701,8 +707,7 @@ const ENDGAME_SECTIONS=[
      {
       "t": "Price the craft first",
       "p": [
-       "**Compare** the cost with the price of a finished item",
-       "Do it **before** you craft for sale",
+       "**Compare** the cost with the price of a finished item before you craft for sale",
        "**Craft of Exile** totals a craft before you spend"
       ]
      },
@@ -717,9 +722,8 @@ const ENDGAME_SECTIONS=[
      {
       "t": "Start from a Magic base",
       "p": [
-       "Buy a **Magic** item that already has modifiers you want",
-       "Then craft the rest",
-       "Easier than starting from **white**",
+       "Buy a **Magic** item that already has modifiers you want, then craft the rest",
+       "It is easier than starting from **white**",
        "On the trade site set **Rarity to Magic**, or the search fills with finished Rares"
       ]
      }
@@ -784,7 +788,7 @@ const ENDGAME_SECTIONS=[
       "t": "Desecrate last",
       "p": [
        "**Leave a slot open** before you use a bone",
-       "On a full item it **replaces** one of your modifiers",
+       "A bone on a **full item** **replaces** one of your modifiers",
        "Reveal it at the **Well of Souls** and pick **one of three**"
       ],
       "ic": "preserved-rib"
@@ -799,8 +803,7 @@ const ENDGAME_SECTIONS=[
      {
       "t": "Chaos Orbs",
       "p": [
-       "A Chaos Orb removes a **random** modifier",
-       "It can delete your **best** one",
+       "A Chaos Orb removes a **random** modifier, so it can delete your **best** one",
        "Use it to reroll the **open** modifiers around a locked one"
       ],
       "ic": "chaos"
@@ -824,16 +827,14 @@ const ENDGAME_SECTIONS=[
       "t": "2. Essence",
       "p": [
        "Use the **Greater Essence** for the missing resistance",
-       "The boots become **Rare**",
-       "That resistance is **guaranteed**"
+       "The boots become **Rare** with that resistance **guaranteed**"
       ]
      },
      {
       "t": "3. Prefix",
       "p": [
        "Activate an **Omen of Sinistral Exaltation**",
-       "Use an **Exalted Orb**",
-       "For a **life, mana or defence** prefix"
+       "Use an **Exalted Orb** for a **life, mana or defence** prefix"
       ],
       "ic": "omen-of-sinistral-exaltation"
      },
@@ -881,8 +882,7 @@ const ENDGAME_SECTIONS=[
      {
       "t": "Finish",
       "p": [
-       "Fill the last slots with **Perfect Exalted Orbs**",
-       "Or leave the final slot for a **bone**",
+       "Fill the last slots with **Perfect Exalted Orbs**, or leave the final slot for a **bone**",
        "Perfect orbs only roll **high tiers**, so use them on **high item level** bases"
       ],
       "ic": "perfect-exalted-orb"
@@ -966,7 +966,7 @@ const MECHANICS=[
   "diff": "easy",
   "pts": [
    "Easy to start with",
-   "Guides say to **prioritize it early**"
+   "A good one to do **early**"
   ]
  },
  {
@@ -1038,10 +1038,10 @@ const MECHANICS=[
 const DIFF_LABEL={easy:"Easy",medium:"Medium",disputed:"",hard:"Hard"};
 const egMd=t=>esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
 const EG_PNG=new Set(["annul", "architects-orb", "chance", "chaos", "cryptic-key", "crystallised-corruption", "divine", "exalted", "fracturing-orb", "greater-chaos-orb", "greater-exalted-orb", "hinekoras-lock", "mirror", "orb-of-extraction", "perfect-chaos-orb", "perfect-exalted-orb", "perfect-jewellers-orb", "perfect-orb-of-augmentation", "vaal-armourers-infuser", "vaal-blacksmiths-infuser", "vaal-catalysing-infuser", "vaal-cultivation-orb"]);
-const egIc=id=>id?`<img class="egic" src="assets/icons/${esc(id)}.${EG_PNG.has(id)?"png":"webp"}" alt="" width="36" height="36" onerror="if(!this.dataset.w){this.dataset.w=1;this.src=this.src.replace(/\\.(webp|png)$/,m=>m==='.webp'?'.png':'.webp')}else{this.remove()}">`:"";
+const egIc=id=>id?`<img class="egic" src="assets/icons/${esc(id)}.${EG_PNG.has(id)?"png":"webp"}" alt="" width="36" height="36" onerror="if(!this.dataset.w){this.dataset.w=1;this.src=this.src.replace(/\\.(webp|png)$/,m=>m===\'.webp\'?\'.png\':\'.webp\')}else{this.remove()}">`:"";
 const egPts=a=>`<ul class="pts">${a.map(x=>`<li>${egMd(x)}</li>`).join("")}</ul>`;
-const egTip=x=>`<li class="tip"><div class="eh">${egIc(x.ic)}<h3>${esc(x.t)}</h3></div>${egPts(x.p)}</li>`;
-const egBands=b=>b?`<div class="bands">${b.map((x,i)=>`<div class="band" style="border-top-color:color-mix(in srgb,var(--gold) ${30+i*23}%,var(--line))"><b>${esc(x[0])}</b><small>${esc(x[1])}</small></div>`).join("")}</div>`:"";
+const egTip=x=>`<li class="tip"${x.id?` id="sec-${x.id}"`:""}><div class="eh">${egIc(x.ic)}<h3>${esc(x.t)}</h3></div>${egPts(x.p)}</li>`;
+const egBands=b=>b?`<div class="bands">${b.map((x,i)=>`<button type="button" class="band" data-jump="${esc(x[2])}" style="border-top-color:color-mix(in srgb,var(--gold) ${30+i*23}%,var(--line))"><b>${esc(x[0])}</b><small>${esc(x[1])}</small></button>`).join("")}</div>`:"";
 let EG_CATS, EG_RATES;
 function rewardStats(cats,cat){
   const r=cats&&cats[cat]; if(!r||!r.length)return null;
@@ -1113,7 +1113,7 @@ const GUIDES={abyss:{
     {
      "t": "A good first mechanic",
      "p": [
-      "Guides tell new players to **start with it**",
+      "A good one to **start with** as a new player",
       "The monsters drop general currency, plus **bones and omens**"
      ]
     }
@@ -1126,32 +1126,28 @@ const GUIDES={abyss:{
      "t": "The Abyssal Depths",
      "p": [
       "After you clear an Abyss, an opening to the **Abyssal Depths** can appear",
-      "It holds more Abyss monsters",
-      "It ends in **chests**"
+      "It holds more Abyss monsters and ends in **chests**"
      ]
     },
     {
      "t": "Three factions",
      "p": [
       "**Kurgal, Ulaman and Amanamu**",
-      "**Ulaman** gives more currency chests",
-      "And more currency from kills"
+      "**Ulaman** gives more currency chests and more currency from kills"
      ]
     },
     {
      "t": "Amanamu rares",
      "p": [
       "An Amanamu rare can carry a **smoke cloud**",
-      "Kill it **outside the cloud** for the better omens",
-      "Like **Omen of Light** and **Omen of Abyssal Echoes**"
+      "Kill it **outside the cloud** for the better omens, like **Omen of Light** and **Omen of Abyssal Echoes**"
      ],
      "ic": "omen-of-light"
     },
     {
      "t": "Rogue Exiles",
      "p": [
-      "A **Rogue Exile** that spawns next to an Abyss comes back as a **Lichborn** version",
-      "It drops **Heart of the Well**"
+      "A **Rogue Exile** that spawns next to an Abyss comes back as a **Lichborn** version and drops **Heart of the Well**"
      ]
     }
    ]
@@ -1221,7 +1217,7 @@ const GUIDES={abyss:{
        "p": [
         "First points: **Balance of Power** and **Vile Treasures**",
         "They decide what the farm drops",
-        "Then add the **pit and monster nodes** for your setup",
+        "After those, add the **pit and monster nodes** for your setup",
         "Choose the reward first, then the nodes that give you more chances to find it"
        ]
       },
@@ -1259,8 +1255,7 @@ const GUIDES={abyss:{
       {
        "t": "At Tier 15",
        "p": [
-        "The farming setups run a **Tier 15** Waystone with **six modifiers**",
-        "**Corrupted** with a Vaal Orb",
+        "The farming setups run a **Tier 15** Waystone with **six modifiers**, corrupted with a **Vaal Orb**",
         "Roll it up to six modifiers, then corrupt it",
         "Corrupting is a **gamble**: wait until your build clears Tier 15 comfortably"
        ],
@@ -1269,8 +1264,7 @@ const GUIDES={abyss:{
       {
        "t": "Modifiers to look for",
        "p": [
-        "**Item rarity** first",
-        "Then **item quantity**, because Abyss omens scale with it",
+        "**Item rarity** first, then **item quantity**, because Abyss omens scale with it",
         "**Extra rare monsters** or **monster effectiveness** help once your build copes",
         "With Close to the Surface these follow you into the Depths, so skip any you cannot clear down there"
        ]
@@ -1301,8 +1295,7 @@ const GUIDES={abyss:{
       {
        "t": "Start cheap",
        "p": [
-        "Start with **one or two** good modifiers",
-        "Then spend more once you know how fast your build clears"
+        "Start with **one or two** good modifiers, then spend more once you know how fast your build clears"
        ]
       },
       {
@@ -1319,9 +1312,9 @@ const GUIDES={abyss:{
        "t": "Unforeseen Consequences",
        "p": [
         "A **unique** tablet with **one use**",
-        "Adds **14 to 18** extra Abysses",
+        "Adds **14 to 18** extra Abysses, which is a lot to clear",
         "Makes the map **overrun by the Abyssal**",
-        "That is a lot to clear, so run it only when your build handles Abysses fast"
+        "Run it only when your build handles Abysses fast"
        ]
       }
      ]
@@ -1334,8 +1327,7 @@ const GUIDES={abyss:{
       {
        "t": "City maps",
        "p": [
-        "They take a **fourth tablet**",
-        "So they carry the most Abyss modifiers",
+        "They take a **fourth tablet**, so they carry the most Abyss modifiers",
         "Any other map works too, with fewer tablets"
        ]
       }
@@ -1454,8 +1446,7 @@ const GUIDES={abyss:{
     {
      "t": "The Vessel of Kulemak",
      "p": [
-      "The invitation opens the fight with the **Vessel of Kulemak**",
-      "The Abyss **pinnacle boss**",
+      "The invitation opens the fight with the **Vessel of Kulemak**, the Abyss **pinnacle boss**",
       "Every kill drops an **Ancient bone** and an **Abyss unique**"
      ],
      "ic": "ancient-rib"
@@ -1463,8 +1454,7 @@ const GUIDES={abyss:{
     {
      "t": "Atlas points",
      "p": [
-      "Each pinnacle boss kill gives **3 points**",
-      "In that boss's **own Atlas tree**"
+      "Each pinnacle boss kill gives **3 points** in that boss's **own Atlas tree**"
      ]
     }
    ]
