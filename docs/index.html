@@ -79,6 +79,7 @@ h2.act{font:italic 400 34px/1.1 var(--display);margin:0;text-wrap:balance}
 .gbtn,.back{min-height:44px;padding:0 16px;border-radius:2px;background:var(--surface);border:1px solid var(--gold);color:var(--text);font:700 17px var(--body);cursor:pointer;margin-top:10px}
 .back{border-color:var(--line);color:var(--muted);margin:0 0 14px}
 li.tip[id]{scroll-margin-top:64px}
+.tot{border-color:var(--gold)}.tot .pts b{font-size:20px}.inc{color:var(--muted);font-size:15px;margin:6px 0 0}
 .eh{display:flex;align-items:center;gap:10px}
 .egic{width:36px;height:36px;flex:0 0 auto;object-fit:contain}
 .pts{list-style:none;margin:8px 0 2px;padding:0}
@@ -1042,7 +1043,30 @@ const ENDGAME_SECTIONS=[
           "Omen of Sinistral Exaltation",
           "Omen of Dextral Exaltation",
           "Preserved Rib"
-         ]
+         ],
+         "recipe": {
+          "items": [
+           {
+            "n": "one resistance essence",
+            "any": [
+             "Greater Essence of Insulation",
+             "Greater Essence of Grounding",
+             "Greater Essence of Thawing"
+            ]
+           },
+           {
+            "n": "Omen of Sinistral Exaltation"
+           },
+           {
+            "n": "Omen of Dextral Exaltation"
+           }
+          ],
+          "ex": 3,
+          "base": [
+           1,
+           5
+          ]
+         }
         }
        }
       ]
@@ -1137,7 +1161,21 @@ const ENDGAME_SECTIONS=[
           "Greater Essence of Enhancement",
           "Preserved Rib",
           "Omen of Sinistral Necromancy"
-         ]
+         ],
+         "recipe": {
+          "items": [
+           {
+            "n": "Greater Essence of Enhancement"
+           },
+           {
+            "n": "Preserved Rib"
+           },
+           {
+            "n": "Omen of Sinistral Necromancy"
+           }
+          ],
+          "ex": 2
+         }
         }
        }
       ]
@@ -1238,7 +1276,21 @@ const ENDGAME_SECTIONS=[
           "Greater Essence of Enhancement",
           "Preserved Rib",
           "Omen of Sinistral Necromancy"
-         ]
+         ],
+         "recipe": {
+          "items": [
+           {
+            "n": "Greater Essence of Enhancement"
+           },
+           {
+            "n": "Preserved Rib"
+           },
+           {
+            "n": "Omen of Sinistral Necromancy"
+           }
+          ],
+          "ex": 2
+         }
         }
        }
       ]
@@ -1332,7 +1384,21 @@ const ENDGAME_SECTIONS=[
           "Greater Essence of Enhancement",
           "Preserved Rib",
           "Omen of Sinistral Necromancy"
-         ]
+         ],
+         "recipe": {
+          "items": [
+           {
+            "n": "Greater Essence of Enhancement"
+           },
+           {
+            "n": "Preserved Rib"
+           },
+           {
+            "n": "Omen of Sinistral Necromancy"
+           }
+          ],
+          "ex": 2
+         }
         }
        }
       ]
@@ -1450,7 +1516,21 @@ const ENDGAME_SECTIONS=[
             "Omen of Sinistral Necromancy",
             "Omen of Dextral Necromancy",
             "Preserved Jawbone"
-           ]
+           ],
+           "recipe": {
+            "items": [
+             {
+              "n": "Greater Essence of Abrasion"
+             },
+             {
+              "n": "Preserved Jawbone"
+             },
+             {
+              "n": "Omen of Sinistral Necromancy"
+             }
+            ],
+            "ex": 2
+           }
           }
          }
         ]
@@ -1565,7 +1645,21 @@ const ENDGAME_SECTIONS=[
             "Omen of Sinistral Necromancy",
             "Omen of Dextral Necromancy",
             "Preserved Jawbone"
-           ]
+           ],
+           "recipe": {
+            "items": [
+             {
+              "n": "Greater Essence of Abrasion"
+             },
+             {
+              "n": "Preserved Jawbone"
+             },
+             {
+              "n": "Omen of Sinistral Necromancy"
+             }
+            ],
+            "ex": 2
+           }
           }
          }
         ]
@@ -1681,7 +1775,21 @@ const ENDGAME_SECTIONS=[
             "Omen of Sinistral Necromancy",
             "Omen of Dextral Necromancy",
             "Preserved Jawbone"
-           ]
+           ],
+           "recipe": {
+            "items": [
+             {
+              "n": "Greater Essence of Abrasion"
+             },
+             {
+              "n": "Preserved Jawbone"
+             },
+             {
+              "n": "Omen of Sinistral Necromancy"
+             }
+            ],
+            "ex": 2
+           }
           }
          }
         ]
@@ -1796,7 +1904,21 @@ const ENDGAME_SECTIONS=[
             "Omen of Sinistral Necromancy",
             "Omen of Dextral Necromancy",
             "Preserved Jawbone"
-           ]
+           ],
+           "recipe": {
+            "items": [
+             {
+              "n": "Greater Essence of Abrasion"
+             },
+             {
+              "n": "Preserved Jawbone"
+             },
+             {
+              "n": "Omen of Sinistral Necromancy"
+             }
+            ],
+            "ex": 2
+           }
           }
          }
         ]
@@ -1910,7 +2032,21 @@ const ENDGAME_SECTIONS=[
             "Omen of Sinistral Necromancy",
             "Omen of Dextral Necromancy",
             "Preserved Jawbone"
-           ]
+           ],
+           "recipe": {
+            "items": [
+             {
+              "n": "Greater Essence of Abrasion"
+             },
+             {
+              "n": "Preserved Jawbone"
+             },
+             {
+              "n": "Omen of Sinistral Necromancy"
+             }
+            ],
+            "ex": 2
+           }
           }
          }
         ]
@@ -2025,7 +2161,21 @@ const ENDGAME_SECTIONS=[
             "Omen of Sinistral Necromancy",
             "Omen of Dextral Necromancy",
             "Preserved Jawbone"
-           ]
+           ],
+           "recipe": {
+            "items": [
+             {
+              "n": "Greater Essence of Abrasion"
+             },
+             {
+              "n": "Preserved Jawbone"
+             },
+             {
+              "n": "Omen of Sinistral Necromancy"
+             }
+            ],
+            "ex": 2
+           }
           }
          }
         ]
@@ -2138,7 +2288,21 @@ const ENDGAME_SECTIONS=[
             "Omen of Sinistral Necromancy",
             "Omen of Dextral Necromancy",
             "Preserved Jawbone"
-           ]
+           ],
+           "recipe": {
+            "items": [
+             {
+              "n": "Greater Essence of Abrasion"
+             },
+             {
+              "n": "Preserved Jawbone"
+             },
+             {
+              "n": "Omen of Sinistral Necromancy"
+             }
+            ],
+            "ex": 2
+           }
           }
          }
         ]
@@ -2250,7 +2414,21 @@ const ENDGAME_SECTIONS=[
             "Omen of Sinistral Necromancy",
             "Omen of Dextral Necromancy",
             "Preserved Jawbone"
-           ]
+           ],
+           "recipe": {
+            "items": [
+             {
+              "n": "Greater Essence of Abrasion"
+             },
+             {
+              "n": "Preserved Jawbone"
+             },
+             {
+              "n": "Omen of Sinistral Necromancy"
+             }
+            ],
+            "ex": 2
+           }
           }
          }
         ]
@@ -2365,7 +2543,21 @@ const ENDGAME_SECTIONS=[
             "Omen of Sinistral Necromancy",
             "Omen of Dextral Necromancy",
             "Preserved Jawbone"
-           ]
+           ],
+           "recipe": {
+            "items": [
+             {
+              "n": "Greater Essence of Abrasion"
+             },
+             {
+              "n": "Preserved Jawbone"
+             },
+             {
+              "n": "Omen of Sinistral Necromancy"
+             }
+            ],
+            "ex": 2
+           }
           }
          }
         ]
@@ -2479,7 +2671,21 @@ const ENDGAME_SECTIONS=[
             "Omen of Sinistral Necromancy",
             "Omen of Dextral Necromancy",
             "Preserved Jawbone"
-           ]
+           ],
+           "recipe": {
+            "items": [
+             {
+              "n": "Greater Essence of Abrasion"
+             },
+             {
+              "n": "Preserved Jawbone"
+             },
+             {
+              "n": "Omen of Sinistral Necromancy"
+             }
+            ],
+            "ex": 2
+           }
           }
          }
         ]
@@ -2592,7 +2798,21 @@ const ENDGAME_SECTIONS=[
             "Omen of Sinistral Necromancy",
             "Omen of Dextral Necromancy",
             "Preserved Jawbone"
-           ]
+           ],
+           "recipe": {
+            "items": [
+             {
+              "n": "Greater Essence of Abrasion"
+             },
+             {
+              "n": "Preserved Jawbone"
+             },
+             {
+              "n": "Omen of Sinistral Necromancy"
+             }
+            ],
+            "ex": 2
+           }
           }
          }
         ]
@@ -2692,7 +2912,21 @@ const ENDGAME_SECTIONS=[
             "Greater Essence of Sorcery",
             "Preserved Jawbone",
             "Omen of Sinistral Necromancy"
-           ]
+           ],
+           "recipe": {
+            "items": [
+             {
+              "n": "Greater Essence of Sorcery"
+             },
+             {
+              "n": "Preserved Jawbone"
+             },
+             {
+              "n": "Omen of Sinistral Necromancy"
+             }
+            ],
+            "ex": 0
+           }
           }
          }
         ]
@@ -2790,7 +3024,21 @@ const ENDGAME_SECTIONS=[
             "Greater Essence of Sorcery",
             "Preserved Jawbone",
             "Omen of Sinistral Necromancy"
-           ]
+           ],
+           "recipe": {
+            "items": [
+             {
+              "n": "Greater Essence of Sorcery"
+             },
+             {
+              "n": "Preserved Jawbone"
+             },
+             {
+              "n": "Omen of Sinistral Necromancy"
+             }
+            ],
+            "ex": 0
+           }
           }
          }
         ]
@@ -3434,7 +3682,22 @@ function guideTable(spec){
   if(EG_CATS===undefined)return "";
   const rows=guideRewards(EG_CATS,spec);
   if(!rows.length)return `<div class="tip"><h3>${esc(spec.title)}</h3><p>No prices right now.</p></div>`;
-  return `<div class="tip"><h3>${esc(spec.title)}</h3><ul class="rw">`+rows.map(r=>`<li>${egIc(r.id)}<span class="rn"><b>${esc(r.name)}</b><small>${egN(r.vol)} Divine traded an hour</small></span><span class="pr">${egPrice(r.price)}</span></li>`).join("")+`</ul></div>`;
+  return `<div class="tip"><h3>${esc(spec.title)}</h3><ul class="rw">`+rows.map(r=>`<li>${egIc(r.id)}<span class="rn"><b>${esc(r.name)}</b><small>${egN(r.vol)} Divine traded an hour</small></span><span class="pr">${egPrice(r.price)}</span></li>`).join("")+`</ul></div>`+(spec.recipe?egTotal(spec.recipe,rows):"");
+}
+function egTotal(rc,rows){
+  const r=EG_RATES; if(!r)return "";
+  const by={}; rows.forEach(x=>by[x.name]=x.price);
+  let lo=0,hi=0;
+  for(const it of rc.items){
+    const ps=(it.any||[it.n]).map(n=>by[n]); if(ps.some(p=>p===undefined))return `<div class="tip"><h3>Total for this craft</h3><p>No price right now.</p></div>`;
+    lo+=Math.min(...ps); hi+=Math.max(...ps);
+  }
+  const ex=rc.ex/r.exalted; lo+=ex; hi+=ex;
+  let bl=0,bh=0; if(rc.base){bl=rc.base[0]/r.exalted; bh=rc.base[1]/r.exalted; lo+=bl; hi+=bh;}
+  const f=n=>n>=100?Math.round(n).toLocaleString("en"):n>=10?n.toFixed(1):n>=1?n.toFixed(2):n.toPrecision(2);
+  const line=(k,u)=>{const a=lo*k,b=hi*k; return `<li><b>${a===b||f(a)===f(b)?f(a):f(a)+" to "+f(b)}</b> ${u}</li>`};
+  const inc=rc.items.map(i=>esc(i.n)).concat(rc.ex?[rc.ex+" Exalted Orbs"]:[],rc.base?["a base at "+rc.base[0]+" to "+rc.base[1]+" Exalted"]:[]).join(", ");
+  return `<div class="tip tot"><h3>Total for this craft</h3><ul class="pts">${line(r.exalted,"Exalted")}${line(r.chaos,"Chaos")}${line(1,"Divine")}</ul><p class="inc">Includes ${inc}.${rc.base?"":" The base is not included."}</p></div>`;
 }
 function guidePage(){
   const g=GUIDES[state.guide];
