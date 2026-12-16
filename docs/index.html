@@ -933,8 +933,7 @@ const ENDGAME_SECTIONS=[
        {
         "t": "Resistances",
         "p": [
-         "Aim for a resistance suffix too",
-         "Total resistance over **70%** is the goal"
+         "Aim for a **resistance suffix** as well"
         ]
        }
       ]
@@ -997,13 +996,6 @@ const ENDGAME_SECTIONS=[
          "With a **30 Exalted** budget, shop near the **5 Exalted** mark"
         ],
         "ic": "exalted"
-       },
-       {
-        "t": "The whole craft",
-        "p": [
-         "About **15 to 35 Exalted Orbs**",
-         "For **30% or more** movement speed and over **70%** total resistance"
-        ]
        }
       ]
      },
@@ -1065,25 +1057,33 @@ const ENDGAME_SECTIONS=[
         "t": "1. Base",
         "p": [
          "Spears and bows: **item level 82**",
-         "Caster weapons: **item level 81**"
+         "A **Magic** base with high physical damage is cheap to buy"
         ]
        },
        {
         "t": "2. Essence",
         "p": [
-         "Make it Rare with an **Essence** for the modifier you need",
+         "Make it Rare with an **Essence**, such as **Greater Essence of Abrasion** for flat physical damage",
          "An item holds only **one crafted modifier**",
          "A Perfect Essence cannot go on after a normal one"
-        ]
+        ],
+        "ic": "greater-essence-of-abrasion"
        },
        {
         "t": "3. Desecrate",
         "p": [
-         "Use a **weapon bone** and reveal it at the **Well of Souls**",
+         "Use a **Preserved Jawbone** (weapons and quivers) and reveal it at the **Well of Souls**",
          "**Omen of Sinistral Necromancy** limits it to a prefix",
          "**Omen of Dextral Necromancy** limits it to a suffix"
         ],
         "ic": "omen-of-sinistral-necromancy"
+       },
+       {
+        "t": "4. Fill",
+        "p": [
+         "Fill the last slots with **Exalted Orbs**"
+        ],
+        "ic": "exalted"
        }
       ]
      },
@@ -1095,9 +1095,10 @@ const ENDGAME_SECTIONS=[
        {
         "t": "Example",
         "p": [
-         "Buy a **Magic** spear with high **Accuracy** and a decent suffix",
-         "Use a bone on it with a slot open",
-         "Reveal it and **pick one of three**"
+         "Buy a **Magic** spear with around **140 to 150%** physical damage",
+         "Use **Greater Essence of Abrasion**",
+         "Desecrate a prefix with **Omen of Sinistral Necromancy**",
+         "Slam two **Greater Exalted Orbs**, reveal, and pick the best of three"
         ],
         "ic": "preserved-jawbone"
        },
@@ -1143,6 +1144,7 @@ const ENDGAME_SECTIONS=[
        "title": "Weapon craft prices",
        "cats": [],
        "names": [
+      "Greater Essence of Abrasion",
         "Omen of Sinistral Necromancy",
         "Omen of Dextral Necromancy",
         "Preserved Jawbone",
@@ -1164,12 +1166,12 @@ const ENDGAME_SECTIONS=[
       "title": "Craft steps",
       "items": [
        {
-        "t": "Same steps as boots",
+        "t": "Same method as boots",
         "p": [
-         "Start from a **Magic** base",
-         "Use a **Greater Essence**, then an omen and **Exalted Orbs**",
-         "Finish with a **Preserved Rib** in an open slot",
-         "Use an **item level 82** base for the top tiers"
+         "Buy a **Magic** base with high **flat energy shield or life** and a resistance",
+         "Use a **Greater Essence**",
+         "Use a **Preserved Rib** (armour only) with **Omen of Sinistral Necromancy** for a desecrated prefix",
+         "Fill the open suffixes with **Exalted Orbs**"
         ],
         "ic": "preserved-rib"
        }
@@ -1217,7 +1219,7 @@ const ENDGAME_SECTIONS=[
         "p": [
          "**Warlord Cuirass**: armour, and its implicit adds some Armour to elemental damage",
          "**Corsair Coat**: evasion, with **5% movement speed**",
-         "**Feathered Raiment**: energy shield",
+         "**Feathered Raiment**: energy shield, and **Vile Robe** (level 65) is a strong early pick",
          "**Seastorm Mantle**: armour and energy shield, recoups damage as life"
         ]
        },
@@ -1228,6 +1230,31 @@ const ENDGAME_SECTIONS=[
         ]
        }
       ]
+     },
+     {
+      "id": "a-prices",
+      "label": "Prices",
+      "title": "Prices now",
+      "items": [
+       {
+        "t": "What this shows",
+        "p": [
+         "Current **poe.ninja** prices for the bone and omen"
+        ]
+       }
+      ],
+      "rewards": {
+       "title": "Armour craft prices",
+       "cats": [],
+       "names": [
+      "Greater Essence of Enhancement",
+        "Preserved Rib",
+        "Omen of Sinistral Necromancy",
+        "Omen of Dextral Necromancy",
+        "Omen of Sinistral Exaltation",
+        "Omen of Dextral Exaltation"
+       ]
+      }
      }
     ]
    }
