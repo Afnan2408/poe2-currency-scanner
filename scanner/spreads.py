@@ -363,7 +363,10 @@ def watch_items(hours, last, allr, pd):
         gran = statistics.median(1 / u + 1 / v for u, v in zip(units, bunits))     # rounding error of one hourly average
         if gran > (o[-2] / o[1] - 1) / 3:
             continue
+        qs = statistics.quantiles(ser, n=4, method="inclusive")      # quartiles sit closer to the average, so orders there fill sooner
+        dv = statistics.median(u * p / pd[bs] for u, p in zip(units, ser))      # Divine traded an hour
         out.append({"id": it, "name": allr[it]["name"], "b": bs, "lo": sig(o[1]), "hi": sig(o[-2]),
+                    "q1": sig(qs[0]), "q3": sig(qs[2]), "dv": sig(dv, 3),
                     "mid": sig(statistics.median(ser)), "rng": sig(rng), "vol": sig(statistics.median(units), 3), "seen": len(ser)})
     out.sort(key=lambda w: -w["vol"])
     return out[:80]
