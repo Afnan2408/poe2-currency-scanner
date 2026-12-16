@@ -99,3 +99,6 @@ Crafting has Basics, Boots, Weapons, Armour. Page claims and backing:
 - Armour method (Magic base, Greater Essence, Rib + Sinistral Necromancy, fill suffixes): Mobalytics + Conquest Capped boots/bone notes. Vile Robe best early ES body: Mobalytics, Rankedboost, Conquest Capped. Base lists: Conquest Capped item-bases page (game data).
 - Cut as single-source: 30 Ex budget near 5 Ex bases (Maxroll), Magic physical base is cheap (Mobalytics), spear example, 15 to 35 Ex total, 70% resistance goal, caster item level 81 line, Maxroll spear example.
 - Left out: belt, rings, amulet, staff, wand, sceptre (no per-slot guide, or single source).
+
+## Crafting standard layout (2026-12-16)
+Crafting pages: Basics, Boots, Gloves, Body armour, Helmet, Weapons. Each item page has the same parts: Target, Steps, Cost, Bases, Prices. Gloves, Body armour and Helmet share the armour method (Mobalytics + Conquest Capped) and say "Not covered yet" for cost. Weapons Bases lists every weapon type from the Conquest Capped item-bases page (game data, single page): bows, crossbows, spears, one/two-hand maces, quarterstaves, swords, daggers, traps, talismans, axes/claws/flails, staves, wands, sceptres, focus. That page labels no hand type for swords or axes.

@@ -918,7 +918,7 @@ const ENDGAME_SECTIONS=[
     "tab": "Boots",
     "groups": [
      {
-      "id": "b-target",
+      "id": "bo-target",
       "label": "Target",
       "title": "What to aim for",
       "items": [
@@ -940,9 +940,9 @@ const ENDGAME_SECTIONS=[
       ]
      },
      {
-      "id": "b-steps",
+      "id": "bo-steps",
       "label": "Steps",
-      "title": "Example: movement speed boots",
+      "title": "Steps",
       "items": [
        {
         "t": "1. Base",
@@ -986,7 +986,7 @@ const ENDGAME_SECTIONS=[
       ]
      },
      {
-      "id": "b-cost",
+      "id": "bo-cost",
       "label": "Cost",
       "title": "What it costs",
       "items": [
@@ -1000,9 +1000,9 @@ const ENDGAME_SECTIONS=[
       ]
      },
      {
-      "id": "b-bases",
+      "id": "bo-bases",
       "label": "Bases",
-      "title": "Boot bases",
+      "title": "Bases",
       "items": [
        {
         "t": "Level 80 bases",
@@ -1016,14 +1016,14 @@ const ENDGAME_SECTIONS=[
       ]
      },
      {
-      "id": "b-prices",
+      "id": "bo-prices",
       "label": "Prices",
       "title": "Prices now",
       "items": [
        {
         "t": "What this shows",
         "p": [
-         "Current **poe.ninja** prices for what the boots craft uses"
+         "Current **poe.ninja** prices for what this craft uses"
         ]
        }
       ],
@@ -1046,12 +1046,309 @@ const ENDGAME_SECTIONS=[
     ]
    },
    {
+    "tab": "Gloves",
+    "groups": [
+     {
+      "id": "gl-target",
+      "label": "Target",
+      "title": "What to aim for",
+      "items": [
+       {
+        "t": "What to aim for",
+        "p": [
+         "High **flat energy shield or life**",
+         "Resistances on the suffixes",
+         "Use an **item level 82** base for the top tiers"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "gl-steps",
+      "label": "Steps",
+      "title": "Steps",
+      "items": [
+       {
+        "t": "Energy shield or life armour",
+        "p": [
+         "Buy a **Magic** base with high **flat energy shield or life** and a resistance",
+         "Use a **Greater Essence**",
+         "Use a **Preserved Rib** (armour only) with **Omen of Sinistral Necromancy** for a desecrated prefix",
+         "Fill the open suffixes with **Exalted Orbs**"
+        ],
+        "ic": "preserved-rib"
+       }
+      ]
+     },
+     {
+      "id": "gl-cost",
+      "label": "Cost",
+      "title": "What it costs",
+      "items": [
+       {
+        "t": "Not covered yet",
+        "p": [
+         "No cost figures for this craft yet",
+         "Price the **finished item** first",
+         "Then add up the **Prices** tab before you start"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "gl-bases",
+      "label": "Bases",
+      "title": "Bases",
+      "items": [
+       {
+        "t": "Level 80 bases",
+        "p": [
+         "**Massive Mitts**: armour",
+         "**Polished Bracers**: evasion",
+         "**Sirenscale Gloves**: energy shield",
+         "Hybrid: **Blacksteel Gauntlets, Adherent Cuffs, Secured Wraps**"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "gl-prices",
+      "label": "Prices",
+      "title": "Prices now",
+      "items": [
+       {
+        "t": "What this shows",
+        "p": [
+         "Current **poe.ninja** prices for what this craft uses"
+        ]
+       }
+      ],
+      "rewards": {
+       "title": "Armour craft prices",
+       "cats": [],
+       "names": [
+        "Greater Essence of Enhancement",
+        "Preserved Rib",
+        "Omen of Sinistral Necromancy"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "tab": "Body armour",
+    "groups": [
+     {
+      "id": "bd-target",
+      "label": "Target",
+      "title": "What to aim for",
+      "items": [
+       {
+        "t": "What to aim for",
+        "p": [
+         "High **flat energy shield or life**",
+         "Resistances on the suffixes",
+         "Use an **item level 82** base for the top tiers"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "bd-steps",
+      "label": "Steps",
+      "title": "Steps",
+      "items": [
+       {
+        "t": "Energy shield or life armour",
+        "p": [
+         "Buy a **Magic** base with high **flat energy shield or life** and a resistance",
+         "Use a **Greater Essence**",
+         "Use a **Preserved Rib** (armour only) with **Omen of Sinistral Necromancy** for a desecrated prefix",
+         "Fill the open suffixes with **Exalted Orbs**"
+        ],
+        "ic": "preserved-rib"
+       }
+      ]
+     },
+     {
+      "id": "bd-cost",
+      "label": "Cost",
+      "title": "What it costs",
+      "items": [
+       {
+        "t": "Not covered yet",
+        "p": [
+         "No cost figures for this craft yet",
+         "Price the **finished item** first",
+         "Then add up the **Prices** tab before you start"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "bd-bases",
+      "label": "Bases",
+      "title": "Bases",
+      "items": [
+       {
+        "t": "Level 80 bases",
+        "p": [
+         "**Warlord Cuirass**: armour, and its implicit adds some Armour to elemental damage",
+         "**Corsair Coat**: evasion, with **5% movement speed**",
+         "**Feathered Raiment**: energy shield, and **Vile Robe** (level 65) is the top energy shield base",
+         "**Seastorm Mantle**: armour and energy shield, recoups damage as life"
+        ]
+       },
+       {
+        "t": "Implicits count",
+        "p": [
+         "An implicit such as **movement speed** or **recoup** can beat a few points of defence"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "bd-prices",
+      "label": "Prices",
+      "title": "Prices now",
+      "items": [
+       {
+        "t": "What this shows",
+        "p": [
+         "Current **poe.ninja** prices for what this craft uses"
+        ]
+       }
+      ],
+      "rewards": {
+       "title": "Armour craft prices",
+       "cats": [],
+       "names": [
+        "Greater Essence of Enhancement",
+        "Preserved Rib",
+        "Omen of Sinistral Necromancy"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "tab": "Helmet",
+    "groups": [
+     {
+      "id": "he-target",
+      "label": "Target",
+      "title": "What to aim for",
+      "items": [
+       {
+        "t": "What to aim for",
+        "p": [
+         "High **flat energy shield or life**",
+         "Resistances on the suffixes",
+         "Use an **item level 82** base for the top tiers"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "he-steps",
+      "label": "Steps",
+      "title": "Steps",
+      "items": [
+       {
+        "t": "Energy shield or life armour",
+        "p": [
+         "Buy a **Magic** base with high **flat energy shield or life** and a resistance",
+         "Use a **Greater Essence**",
+         "Use a **Preserved Rib** (armour only) with **Omen of Sinistral Necromancy** for a desecrated prefix",
+         "Fill the open suffixes with **Exalted Orbs**"
+        ],
+        "ic": "preserved-rib"
+       }
+      ]
+     },
+     {
+      "id": "he-cost",
+      "label": "Cost",
+      "title": "What it costs",
+      "items": [
+       {
+        "t": "Not covered yet",
+        "p": [
+         "No cost figures for this craft yet",
+         "Price the **finished item** first",
+         "Then add up the **Prices** tab before you start"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "he-bases",
+      "label": "Bases",
+      "title": "Bases",
+      "items": [
+       {
+        "t": "Level 80 bases",
+        "p": [
+         "**Imperial Greathelm**: armour",
+         "**Freebooter Cap**: evasion",
+         "**Ancestral Tiara**: energy shield",
+         "Hybrid: **Gladiatorial Helm, Cryptic Crown, Grinning Mask**"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "he-prices",
+      "label": "Prices",
+      "title": "Prices now",
+      "items": [
+       {
+        "t": "What this shows",
+        "p": [
+         "Current **poe.ninja** prices for what this craft uses"
+        ]
+       }
+      ],
+      "rewards": {
+       "title": "Armour craft prices",
+       "cats": [],
+       "names": [
+        "Greater Essence of Enhancement",
+        "Preserved Rib",
+        "Omen of Sinistral Necromancy"
+       ]
+      }
+     }
+    ]
+   },
+   {
     "tab": "Weapons",
     "groups": [
      {
-      "id": "w-method",
-      "label": "Method",
-      "title": "Martial weapon method",
+      "id": "we-target",
+      "label": "Target",
+      "title": "What to aim for",
+      "items": [
+       {
+        "t": "Martial weapons",
+        "p": [
+         "Spears, bows and the other martial weapons: **item level 82** for the top tiers"
+        ]
+       },
+       {
+        "t": "Spell weapons",
+        "p": [
+         "**Spell level** modifiers are prefixes",
+         "Wands: up to **+3** to all spells and **+4** to one type",
+         "Staves: up to **+4** and **+5**"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "we-steps",
+      "label": "Steps",
+      "title": "Steps",
       "items": [
        {
         "t": "1. Base",
@@ -1087,38 +1384,168 @@ const ENDGAME_SECTIONS=[
       ]
      },
      {
-      "id": "w-spear",
-      "label": "Spear",
-      "title": "Spear bases",
+      "id": "we-cost",
+      "label": "Cost",
+      "title": "What it costs",
       "items": [
        {
-        "t": "Spear bases",
+        "t": "Not covered yet",
         "p": [
-         "**Grand Spear** (level 79) is the top base",
-         "**Flying Spear** and **Akoyan Spear** (level 78)",
-         "**Temple Spear** (level 76)",
-         "Every spear gives **Spear Throw**"
+         "No cost figures for this craft yet",
+         "Price the **finished item** first",
+         "Then add up the **Prices** tab before you start"
         ]
        }
       ]
      },
      {
-      "id": "w-bow",
-      "label": "Bow",
-      "title": "Bow",
+      "id": "we-bases",
+      "label": "Bases",
+      "title": "Bases",
       "items": [
        {
-        "t": "Bow bases",
+        "t": "Bows",
         "p": [
-         "**Fanatic Bow** (level 79) has the highest base damage",
-         "**Obliterator Bow** and **Gemini Bow** (level 78)",
-         "**Guardian Bow** (level 77)"
+         "**Fanatic Bow** (79) has the highest base damage",
+         "**Obliterator Bow** (78): 50% increased Rain projectiles",
+         "**Gemini Bow** (78): +50% chance of an extra projectile",
+         "**Guardian Bow** (77): 25 to 35% chance to Chain",
+         "Others are picked for their implicit"
+        ]
+       },
+       {
+        "t": "Crossbows",
+        "p": [
+         "Implicits decide builds: grenade builds want an extra grenade, Rain builds an extra projectile",
+         "**Siege Crossbow** (79) and **Bombard Crossbow** (33): an extra grenade",
+         "**Gemini Crossbow** (78): Rain skills fire an extra projectile",
+         "**Elegant Crossbow** (78): bolts pierce 1 more target",
+         "**Engraved Crossbow** (70): loads an extra bolt"
+        ]
+       },
+       {
+        "t": "Spears",
+        "p": [
+         "Every spear gives **Spear Throw**",
+         "**Grand Spear** (79): the top base, 25% more melee strike range",
+         "**Flying Spear** (78): projectile speed",
+         "**Akoyan Spear** (78): Ancestrally Boosted strikes",
+         "**Temple Spear** (76): +20 Spirit"
+        ]
+       },
+       {
+        "t": "One-hand maces",
+        "p": [
+         "**Molten Hammer** (77) has the highest base damage, with fire on top of physical",
+         "**Fortified Hammer** (79) and **Akoyan Club** (78)",
+         "**Strife Pick** (78): +5 to 10% critical damage bonus",
+         "**Marauding Mace** (77): breaks armour on hit"
+        ]
+       },
+       {
+        "t": "Two-hand maces",
+        "p": [
+         "Hit about **1.3 times** as hard as one-handers",
+         "**Ruination Maul** (79): enemies explode on critical kill",
+         "**Tawhoan Greatclub** (78): Warcries empower an extra attack",
+         "**Fanatic Greathammer** (78), **Massive Greathammer** (77), **Ironwood Greathammer** (77)"
+        ]
+       },
+       {
+        "t": "Quarterstaves",
+        "p": [
+         "Implicits support specific **Monk** skills",
+         "**Aegis Quarterstaff** (79): +12 to 18% block chance",
+         "**Dreaming Quarterstaff** (78): Broken Stance magnitude",
+         "**Razor Quarterstaff** (77): Fissures branch an extra time",
+         "**Pious Quarterstaff** (76): 10 to 12% increased Spirit"
+        ]
+       },
+       {
+        "t": "Swords",
+        "p": [
+         "New in 1.0, for the **Duelist**",
+         "**Molten Shortsword** (79), **Imperial Sword** (78), **Messer** (77), **Vampiric Sword** (76)",
+         "**Balanced Longsword** (79), **Tyrant Blade** (78), **Khanda** (77), **Holy Longsword** (75), **Greatsword** (73)"
+        ]
+       },
+       {
+        "t": "Daggers",
+        "p": [
+         "New in 1.0, for the **Shadow**",
+         "Most top implicits reward **Ambush**",
+         "**Crescent Dagger** (79), **Ritual Dagger** (78), **Storm Dagger** (77), **Ornate Knife** (77), **Spectral Kris** (76)"
+        ]
+       },
+       {
+        "t": "Traps",
+        "p": [
+         "New in 1.0, for the **Shadow**",
+         "**Mechanised Trap** (79): +1 cooldown use",
+         "**Masterwork Trap** (78): +1 trap limit",
+         "**Voltaic Trap** (78): grants the Conduit skill",
+         "**Heavy Trap** (77)"
+        ]
+       },
+       {
+        "t": "Talismans",
+        "p": [
+         "The **Druid** weapons",
+         "**Maji Talisman** (79): +7 to 10 maximum Rage",
+         "**Jade Talisman** (78) and **Thunder Talisman** (77)",
+         "**Fang Talisman** (77): minions deal 30 to 50% increased damage"
+        ]
+       },
+       {
+        "t": "Axes, claws and flails",
+        "p": [
+         "They top out at lower levels and mostly have no implicit, so pick the **highest damage**",
+         "**Dread Hatchet** (61), **Vile Greataxe** (61), **Ember Greataxe** (50)",
+         "**Talon Claw** (65), **Abyssal Flail** (61)"
+        ]
+       },
+       {
+        "t": "Staves",
+        "p": [
+         "The granted skill is the main reason to pick one",
+         "**Ravenous Staff** (65): Feast of Flesh",
+         "**Dark Staff** (61): Dark Pact",
+         "**Sanctified Staff** (58): Consecrate",
+         "**Roaring Staff** (49): Unleash",
+         "**Rending Staff** (33): Soulrend"
+        ]
+       },
+       {
+        "t": "Wands",
+        "p": [
+         "The granted skill is the main reason to pick one",
+         "**Dueling Wand** (61): Spellslinger",
+         "**Primordial Wand** (57): Wither",
+         "**Critical Wand** (54): Chaos Bolt"
+        ]
+       },
+       {
+        "t": "Sceptres",
+        "p": [
+         "The granted skill is the main reason to pick one",
+         "**Hallowed Sceptre** (61): Skeletal Warrior Minion",
+         "**Chronal Sceptre** (58): Transience",
+         "**Wrath Sceptre** (49): Fulmination",
+         "**Clasped Sceptre** (36): Heart of Ice",
+         "**Shrine Sceptre** (26): Purity of Fire, **Omen Sceptre** (16): Malice, **Stoic Sceptre** (6): Discipline"
+        ]
+       },
+       {
+        "t": "Focus",
+        "p": [
+         "Take the highest **energy shield** you can afford",
+         "**Tasalian Focus** (80) tops the list"
         ]
        }
       ]
      },
      {
-      "id": "w-prices",
+      "id": "we-prices",
       "label": "Prices",
       "title": "Prices now",
       "items": [
@@ -1137,104 +1564,6 @@ const ENDGAME_SECTIONS=[
         "Omen of Sinistral Necromancy",
         "Omen of Dextral Necromancy",
         "Preserved Jawbone"
-       ]
-      }
-     }
-    ]
-   },
-   {
-    "tab": "Armour",
-    "groups": [
-     {
-      "id": "a-steps",
-      "label": "Steps",
-      "title": "Craft steps",
-      "items": [
-       {
-        "t": "Energy shield or life armour",
-        "p": [
-         "Buy a **Magic** base with high **flat energy shield or life** and a resistance",
-         "Use a **Greater Essence**",
-         "Use a **Preserved Rib** (armour only) with **Omen of Sinistral Necromancy** for a desecrated prefix",
-         "Fill the open suffixes with **Exalted Orbs**"
-        ],
-        "ic": "preserved-rib"
-       }
-      ]
-     },
-     {
-      "id": "a-gloves",
-      "label": "Gloves",
-      "title": "Glove bases",
-      "items": [
-       {
-        "t": "Level 80 bases",
-        "p": [
-         "**Massive Mitts**: armour",
-         "**Polished Bracers**: evasion",
-         "**Sirenscale Gloves**: energy shield",
-         "Hybrid: **Blacksteel Gauntlets, Adherent Cuffs, Secured Wraps**"
-        ]
-       }
-      ]
-     },
-     {
-      "id": "a-helmet",
-      "label": "Helmet",
-      "title": "Helmet bases",
-      "items": [
-       {
-        "t": "Level 80 bases",
-        "p": [
-         "**Imperial Greathelm**: armour",
-         "**Freebooter Cap**: evasion",
-         "**Ancestral Tiara**: energy shield",
-         "Hybrid: **Gladiatorial Helm, Cryptic Crown, Grinning Mask**"
-        ]
-       }
-      ]
-     },
-     {
-      "id": "a-body",
-      "label": "Body armour",
-      "title": "Body armour bases",
-      "items": [
-       {
-        "t": "Level 80 bases",
-        "p": [
-         "**Warlord Cuirass**: armour, and its implicit adds some Armour to elemental damage",
-         "**Corsair Coat**: evasion, with **5% movement speed**",
-         "**Feathered Raiment**: energy shield, and **Vile Robe** (level 65) is the top energy shield base",
-         "**Seastorm Mantle**: armour and energy shield, recoups damage as life"
-        ]
-       },
-       {
-        "t": "Implicits count",
-        "p": [
-         "An implicit such as **movement speed** or **recoup** can beat a few points of defence"
-        ]
-       }
-      ]
-     },
-     {
-      "id": "a-prices",
-      "label": "Prices",
-      "title": "Prices now",
-      "items": [
-       {
-        "t": "What this shows",
-        "p": [
-         "Current **poe.ninja** prices for the essence, bone and omen"
-        ]
-       }
-      ],
-      "rewards": {
-       "title": "Armour craft prices",
-       "cats": [],
-       "names": [
-        "Greater Essence of Enhancement",
-        "Preserved Rib",
-        "Omen of Sinistral Necromancy"
        ]
       }
      }
