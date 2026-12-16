@@ -3894,7 +3894,8 @@ function scanner(){
     const ageM=(Date.now()-new Date(SP.generatedAt))/60000;
     XI=SP.league===D.league&&SP.items?SP.items.map(r=>Object.assign({dg:true},r)):[];   // route cards use only items with GGG buy and sell prices
     const rs=routes(H.c,A,C).filter(o=>o.ret>1&&o.cap>0&&isFinite(o.ret)&&(!fastOn()||o.liq>=FAST_VOL));
-    rs.sort((x,y)=>((x.ret>1.15)-(y.ret>1.15))||(Math.min(A,y.cap)*(y.ret-1)-Math.min(A,x.cap)*(x.ret-1)));
+    if(fastOn()){for(let i=rs.length;i--;)if(rs[i].ret<1.01)rs.splice(i,1)}   // a fast route still has to be worth the trades
+    rs.sort(fastOn()?(x,y)=>((x.ret>1.15)-(y.ret>1.15))||(y.liq-x.liq)||(y.ret-x.ret):(x,y)=>((x.ret>1.15)-(y.ret>1.15))||(Math.min(A,y.cap)*(y.ret-1)-Math.min(A,x.cap)*(x.ret-1)));
     const base=rs.filter(o=>!o.r).slice(0,2), gaps=rs.filter(o=>o.r).slice(0,5), ords=orderRows(A).slice(0,5), N=MK[H.c], fw=x=>Math.round(x).toLocaleString();
     const dgAge=SP&&SP.lastHour?` Item gaps use averages from GGG's trade digest for the hour ending ${new Date((SP.lastHour+3600)*1000).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})}.`:"";
     const age=`<p class="sc-age${ageM>90?" old":""}">Based on GGG prices from ${ago(SP.generatedAt)}${ageM>90?", older than expected":""}.${gaps.length||ords.length?dgAge:""}</p>`;
@@ -3902,15 +3903,15 @@ function scanner(){
     const card=o=>{
       const st=o.steps.filter(x=>!(x[0]===H.c&&x[2]===H.c)).map((x,i)=>stepHTML(i+1,...x,o.r)).join("");
       const sh=o.liq&&isFinite(o.liq)?Math.min(A,o.cap)*vhOf/o.liq:0, shT=sh?` Your trade is about ${sh<0.01?"under 1":Math.round(sh*100)}% of what the thinnest step trades in an hour.`:"";
-      const fit=(A>o.cap?`Fits about ${num(o.cap)} ${N} an hour, so your ${num(A)} takes about ${Math.ceil(A/o.cap)} hours.`:`Fits about ${num(o.cap)} ${N} an hour, enough for all of yours.`)+shT;
+      const fit=(A>o.cap?`Fits about ${num(o.cap)} ${N} an hour, so your ${num(A)} takes ${A/o.cap>48?"more than 2 days":"about "+Math.ceil(A/o.cap)+" hours"}.`:`Fits about ${num(o.cap)} ${N} an hour, enough for all of yours.`)+shT;
       const quirk=(o.ret>1.15?" Probably a pricing quirk.":"")+(o.r?" Post each trade at the amounts shown or a little better. Test with a small amount first.":"");
       return `<div class="sc-rt"><div class="sc-rh"><b>${pct(o.ret-1,true)}</b><span>${Math.round(A).toLocaleString()} \u2192 ${Math.round(o.end).toLocaleString()} ${N}</span></div><ol>${st}</ol><div class="sc-rm${o.ret>1.15?" warn":""}">${fit}${quirk}</div></div>`;
     };
     const gap=o=>`<div class="sc-gr">${ico(o.r.id)}<div><span class="nm">${e2(o.r.name)}</span><p>Buy <b>${fw(o.n)}</b> for <b>${fw(o.pay)}</b> ${N}. Sell them for <b>${fw(o.got)}</b> ${MK[o.s]}, worth about <b>${fw(o.worth)}</b> ${N} at the average Divine price.</p><p class="sm">${o.cap<A?"Fits about "+fw(o.cap)+" "+N+" an hour. ":""}${num(o.v)} Div / hr. Test with a small amount first.</p></div><b class="gp">${pct(o.m,true)}</b></div>`;
-    const ord=o=>`<div class="sc-gr">${ico(o.w.id)}<div><span class="nm">${e2(o.w.name)}</span><p>Buy order: <b>${fw(o.pay)}</b> ${N} for <b>${fw(o.n)}</b> ${e2(o.w.name)}. Sell order: <b>${fw(o.n)}</b> ${e2(o.w.name)} for <b>${fw(o.got)}</b> ${N}.</p><p class="sm">${fw(o.w.vol)} traded an hour. ${fastOn()?"Orders sit at the lower and upper quarter of the last "+o.w.seen+" hourly averages, so price reaches them often":"Hourly average price ranged "+num(o.lo)+" to "+num(o.hi)+" "+N+" each over "+o.w.seen+" hours"}. ${o.cap<A?"Fits about "+fw(o.cap)+" "+N+" an hour. ":""}${fastOn()?"Busy market, so it should fill sooner, but the price can still move.":"Takes hours to fill and the price can move."}</p></div><b class="gp">${pct(o.m,true)}</b></div>`;
-    el.innerHTML=`<h4 class="sc-sub">Buy an item, sell it for another currency</h4>`+(gaps.length?gaps.map(card).join(""):`<p class="sc-age">No item gap starts from your ${fw(A)} ${N} right now.</p>`)
+    const ord=o=>`<div class="sc-gr">${ico(o.w.id)}<div><span class="nm">${e2(o.w.name)}</span><p>Buy order: <b>${fw(o.pay)}</b> ${N} for <b>${fw(o.n)}</b> ${e2(o.w.name)}. Sell order: <b>${fw(o.n)}</b> ${e2(o.w.name)} for <b>${fw(o.got)}</b> ${N}.</p><p class="sm">${fw(o.w.vol)} traded an hour. ${fastOn()?"The hourly average was at or below your buy price and at or above your sell price in at least 3 of the last "+o.w.seen+" hours":"Hourly average price ranged "+num(o.lo)+" to "+num(o.hi)+" "+N+" each over "+o.w.seen+" hours"}. ${o.cap<A?"Fits about "+fw(o.cap)+" "+N+" an hour. ":""}${fastOn()?"Thin margin, busy market. Both prices were reached repeatedly, so it should fill sooner, but the price can still move.":"Takes hours to fill and the price can move."}</p></div><b class="gp">${pct(o.m,true)}</b></div>`;
+    el.innerHTML=`<h4 class="sc-sub">Buy an item, sell it for another currency</h4>`+(gaps.length?gaps.map(card).join(""):`<p class="sc-age">No item gap starts from your ${fw(A)} ${N} right now.${fastOn()?" Turn off Fast fills to see slower trades.":""}</p>`)
       +`<h4 class="sc-sub">Between Divine, Exalted and Chaos</h4>`+gxLines(C)+(base.length?base.map(card).join(""):`<p class="sc-age">No trade grows your ${fw(A)} ${N} right now.</p>`)
-      +`<h4 class="sc-sub">Orders to check in game</h4>`+(ords.length?ords.map(ord).join("")+`<p class="sc-age">These come from hourly average prices, not the live book. Check the exchange in game before you place them.</p>`:`<p class="sc-age">No price swing worth an order for your ${fw(A)} ${N} right now.</p>`)+age;
+      +`<h4 class="sc-sub">Orders to check in game</h4>`+(ords.length?ords.map(ord).join("")+`<p class="sc-age">These come from hourly average prices, not the live book. Check the exchange in game before you place them.</p>`:`<p class="sc-age">No price swing worth an order for your ${fw(A)} ${N} right now.${fastOn()?" Turn off Fast fills to see slower orders with bigger margins.":""}</p>`)+age;
   }
   function draw(){
     if(!g("sc-list"))return;
@@ -3935,15 +3936,15 @@ function scanner(){
     const out=[], fast=fastOn();
     for(const w of (SP&&SP.league===D.league&&SP.watch)||[]){
       if(w.b!==H.c)continue;
-      if(fast&&!(w.dv>=FAST_VOL&&w.q1&&w.q3))continue;   // Fast: busy markets only, and orders at the quartile prices, which price reaches far more often than the day's extremes
-      const lo=fast?w.q1:w.lo, hi=fast?w.q3:w.hi;
+      if(fast&&!(w.dv>=FAST_VOL&&w.fb&&w.fs))continue;   // Fast: busy markets only, and prices the hourly average reached in at least 3 of the last hours
+      const lo=fast?w.fb:w.lo, hi=fast?w.fs:w.hi;
       const cap=(fast?SHARE_FAST:SHARE_ALL)*w.vol*w.mid, spend=Math.min(A,cap), n=Math.floor(spend/lo); if(n<1)continue;
       const pay=Math.ceil(n*lo), got=Math.floor(n*hi), profit=got-pay, m=profit/pay;
-      if(!(profit>=1&&m>=(fast?0.03:0.04)))continue;
+      if(!(profit>=1&&m>=(fast?0.015:0.04)))continue;
       out.push({w,n,pay,got,profit,m,cap,lo,hi});
     }
     const tier=w=>w.vol>=1000?0:w.vol>=100?1:2;
-    return out.sort((x,y)=>(tier(x.w)-tier(y.w))||(y.profit-x.profit));
+    return out.sort(fast?(x,y)=>(y.w.dv-x.w.dv):(x,y)=>(tier(x.w)-tier(y.w))||(y.profit-x.profit));
   }
   function drawItems(){
     const P=SP&&SP.league===D.league&&SP.prices?SP.prices:{}, gx=gxOf();
