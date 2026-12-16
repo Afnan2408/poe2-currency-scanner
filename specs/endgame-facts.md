@@ -102,3 +102,5 @@ Crafting has Basics, Boots, Weapons, Armour. Page claims and backing:
 
 ## Crafting standard layout (2026-12-16)
 Crafting pages: Basics, Boots, Gloves, Body armour, Helmet, Weapons. Each item page has the same parts: Target, Steps, Cost, Bases, Prices. Gloves, Body armour and Helmet share the armour method (Mobalytics + Conquest Capped) and say "Not covered yet" for cost. Weapons Bases lists every weapon type from the Conquest Capped item-bases page (game data, single page): bows, crossbows, spears, one/two-hand maces, quarterstaves, swords, daggers, traps, talismans, axes/claws/flails, staves, wands, sceptres, focus. That page labels no hand type for swords or axes.
+
+Advice lines on the Weapons Bases tab were cut (game data only: names, levels, implicits, granted skills). Spell weapon steps: Greater Essence of Sorcery on a Magic wand or staff (Mobalytics + Conquest Capped wand note), Preserved Jawbone with Omen of Sinistral Necromancy (Conquest Capped wand example + games.gg omen list). Armour Target no longer claims item level 82.
