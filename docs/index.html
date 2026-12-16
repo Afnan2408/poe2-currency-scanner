@@ -78,7 +78,19 @@ h2.act{font:italic 400 34px/1.1 var(--display);margin:0;text-wrap:balance}
 .tip h3{margin:0;font:700 20px/1.3 var(--display)}
 .gbtn,.back{min-height:44px;padding:0 16px;border-radius:2px;background:var(--surface);border:1px solid var(--gold);color:var(--text);font:700 17px var(--body);cursor:pointer;margin-top:10px}
 .back{border-color:var(--line);color:var(--muted);margin:0 0 14px}
+.eh{display:flex;align-items:center;gap:10px}
+.egic{width:36px;height:36px;flex:0 0 auto;object-fit:contain}
+.pts{list-style:none;margin:8px 0 2px;padding:0}
+.pts li{position:relative;padding-left:18px;margin:6px 0;color:var(--muted);font-size:18px;line-height:1.4}
+.pts li::before{content:"";position:absolute;left:3px;top:.6em;width:6px;height:6px;background:var(--gold);transform:rotate(45deg)}
+.pts b{color:var(--text);font-weight:700}
+.pill{padding:1px 9px;border:1px solid currentColor;border-radius:2px;font:700 14px var(--body);white-space:nowrap}
+.pill.easy{color:var(--verdigris)}.pill.hard{color:var(--oxblood)}
+.bands{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 14px}
+.band{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--gold);padding:8px 4px 7px;text-align:center}
+.band b{display:block;font:700 19px/1.2 var(--display)}.band small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
 .rw{list-style:none;margin:10px 0 0;padding:0}
+.rw li{align-items:center}.rw li>.egic{width:32px;height:32px}.rw .rn{flex:1;min-width:0}
 .rw li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:17px}
 .rw b{font-weight:700;color:var(--text)}.rw small{display:block;color:var(--muted);font-size:15px}.rw .pr{white-space:nowrap;text-align:right}
 .tip p{margin:4px 0 0;color:var(--muted);font-size:18px;max-width:60ch}
@@ -517,78 +529,519 @@ ACT_SECTIONS["act-6"]=[
   ]}
 ];
 const ENDGAME_SECTIONS=[
- {tab:"Path to Tier 15",groups:[
- {id:"start",label:"Start",title:"Getting started",items:[
-   {t:"Before your first map",d:"After the Beast in Act 6, travel to the Ziggurat Refuge and talk to Doryani for your free Waystone. Maps apply a -60% resistance penalty, so cap Fire, Cold and Lightning at 75% before you push tiers."}
-  ]},
- {id:"tiers",label:"By tier",title:"Tier by tier",items:[
-   {t:"Tier 1 to 5 (area level 65 to 69)",d:"Use plain or lightly modified Waystones. Move up when you clear maps without dying. Run only as high as your build survives, because every death costs a portal."},
-   {t:"Tier 6 to 10 (area level 70 to 74)",d:"Roll Waystones with an Orb of Alchemy. Stop at five modifiers while your character is weak: six leave you a single portal."},
-   {t:"Tier 11 to 14 (area level 75 to 78)",d:"Keep your Exalted Orbs for Tier 14 and 15 Waystones. Until then an Orb of Alchemy is enough."},
-   {t:"Tier 15 (area level 79)",d:"Run the highest tier you can clear without dying, and keep a few spares of the tier below. Tier 16 comes only from corrupting a Tier 15 with a Vaal Orb. The result is random, so do not use your last one."}
-  ]},
- {id:"climb",label:"Climbing",title:"Climbing and staying stocked",items:[
-   {t:"How to climb",d:"Powerful map bosses drop a Waystone one tier higher, so save your best Waystone for maps that have one. An Overseer tablet makes the boss of any map powerful."},
-   {t:"How to keep Waystones in stock",d:"Three Waystones of one tier make one of the next tier at the Forgemaster's Bench. Doryani sells Waystones one tier below your highest cleared map for gold, and restocks when you level up."},
-   {t:"Maps you cannot retry",d:"Six special maps can be failed for good: Jade Isles, Sacred Reservoir, Derelict Mansion, Sealed Vault, Patriarch Halls and Matriarch Halls. Enter them with capped resistances and full flasks."}
-  ]},
- {id:"masters",label:"Masters",title:"Atlas Masters",items:[
-   {t:"Atlas Masters",d:"Jado, Hilda and Doryani each give your maps perks through their own Atlas tree. Only one Master is active at a time, and switching is free. Start with Doryani or Hilda, and leave Jado until the Fortress and your first mechanic are done."},
-   {t:"Doryani",d:"Travel to the Corrupted Nexus and clear it for your first point. His perks include an extra revival, so you can run harder maps."},
-   {t:"Hilda",d:"Visit Hilda's Campsite and hunt the Great Beasts she marks. Her perks make more of your map bosses powerful, and powerful bosses drop the next Waystone tier."},
-   {t:"Jado",d:"Investigate the Sealed Vault. His perks improve what drops in your maps. The Sealed Vault can be failed for good, so go in ready."}
-  ]}
- ]},
- {tab:"Mechanics",items:null},
-  {tab:"Crafting",groups:[
-   {id:"cr-rules",label:"Rules",title:"Before you spend",items:[
-    {t:"Price the craft first",d:"Before you craft anything for sale, compare the cost with the price of a finished item. Craft of Exile totals a craft before you spend."},
-    {t:"Tools",d:"poe2db shows each modifier's tier and the item level it needs. Craft of Exile prices a craft before you click. Hold Alt over an item in game to read its item level and modifier tiers."},
-    {t:"Start from a Magic base",d:"Buy a Magic item that already has the modifiers you want, then craft the rest. It is easier than starting from white. On the trade site set Rarity to Magic, or the search fills with finished Rares."}
-   ]},
-   {id:"cr-1",label:"1.0 rules",title:"What changed in 1.0",items:[
-    {t:"Fracturing",d:"A Fracturing Orb needs a Rare with at least four fracturable modifiers. A desecrated modifier does not count and cannot be fractured, so any route built on three real modifiers plus a desecration no longer works."},
-    {t:"Spell levels",d:"The plus-level spell skill modifiers on wands, staves and foci are now prefixes. Wands roll up to +3 to all spells and +4 to one type, staves up to +4 and +5."},
-    {t:"One desecrated modifier",d:"An item holds only one desecrated modifier."}
-   ]},
-   {id:"cr-budget",label:"Budget",title:"Budget crafting",items:[
-    {t:"Magic to Rare",d:"A Regal Orb adds a random third modifier. A Greater Essence does the same job with a guaranteed modifier. An Orb of Alchemy wipes the old modifiers, so never use it on a Magic item you like."},
-    {t:"Essence, then fill",d:"An Essence adds one guaranteed modifier. Fill the open slots with Exalted Orbs. Use an Omen of Sinistral Exaltation to force a prefix or an Omen of Dextral Exaltation to force a suffix."},
-    {t:"Desecrate last",d:"Leave a slot open before you use a bone, because on a full item it replaces one of your modifiers. Reveal the modifier at the Well of Souls and pick one of three."},
-    {t:"Weak early weapons",d:"Do not put Exalted Orbs on a weak early weapon. A better base replaces it within the hour."},
-    {t:"Chaos Orbs",d:"A Chaos Orb removes a random modifier, so it can delete your best one. Use it to reroll the open modifiers around a locked one."}
-   ]},
-   {id:"cr-boots",label:"Boots",title:"Example: movement speed boots",items:[
-    {t:"1. Base",d:"Buy Magic boots of high item level with 30% or more movement speed and one elemental resistance."},
-    {t:"2. Essence",d:"Use the Greater Essence for the missing resistance. The boots become Rare with that resistance guaranteed."},
-    {t:"3. Prefix",d:"Activate an Omen of Sinistral Exaltation, then use an Exalted Orb for a life, mana or defence prefix."},
-    {t:"4. Fill",d:"Use more Exalted Orbs for the open slots. An Omen of Dextral Exaltation forces the next one onto a suffix, which guarantees the third resistance slot. If one slot stays open, a Preserved Rib can add a desecrated modifier instead of the last Exalted Orb."},
-    {t:"5. Check",d:"Add up the orbs and omens on the price table below, then compare the total with what finished boots cost."}
-   ]},
-   {id:"cr-fracture",label:"Fracture",title:"Fracture craft",items:[
-    {t:"Lock the best modifier",d:"Fracturing locks one random modifier, so use it on an item with exactly four: you have a one in four chance to lock the one you want. A fractured modifier cannot be removed or changed."},
-    {t:"Reroll around it",d:"Use Chaos Orbs to reroll the open modifiers around the locked one. An Annulment Orb is safe only with an omen that picks a side."},
-    {t:"Finish",d:"Fill the last slots with Perfect Exalted Orbs, or leave the final slot for a bone. Perfect orbs only roll high tiers, so use them on high item level bases."},
-    {t:"The cost",d:"Fracturing, Annulment and Divine Orbs are expensive and random on their own. Use them with a plan, or sell them."}
-   ]},
-   {id:"cr-reforge",label:"Reforging",title:"Reforging",items:[
-    {t:"How it works",d:"Forgemarks mark modifiers on a Rare. At the Forgemaster's Bench, each marked modifier turns into a random new one. Mark the worst modifiers, all of them. Marking your best one replaces it with a random one. The new modifiers are fractured, and an item with a fractured modifier cannot be marked again, so you get one attempt."}
-   ]},
-   {id:"cr-prices",label:"Prices",title:"Prices now",items:[
-    {t:"What this shows",d:"Current poe.ninja prices for the orbs, omens and bones these crafts use. Add them up before you start."}
-   ],rewards:{"title": "Crafting prices", "cats": [], "names": ["Fracturing Orb", "Orb of Annulment", "Perfect Exalted Orb", "Perfect Chaos Orb", "Perfect Orb of Transmutation", "Perfect Orb of Augmentation", "Orb of Chance", "Omen of Whittling", "Omen of Sinistral Exaltation", "Omen of Dextral Exaltation", "Omen of Sinistral Annulment", "Omen of Dextral Annulment", "Omen of Abyssal Echoes", "Omen of Light", "Ancient Rib", "Preserved Rib", "Ancient Jawbone", "Preserved Jawbone", "Ancient Collarbone", "Preserved Collarbone"]}}
-  ]}
+ {
+  "tab": "Path to Tier 15",
+  "groups": [
+   {
+    "id": "start",
+    "label": "Start",
+    "title": "Getting started",
+    "items": [
+     {
+      "t": "Before your first map",
+      "p": [
+       "After the **Beast in Act 6**, go to the **Ziggurat Refuge**",
+       "**Doryani** gives you a free Waystone",
+       "Maps apply a **-60% resistance penalty**",
+       "Cap Fire, Cold and Lightning at **75%** before you push tiers"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "tiers",
+    "label": "By tier",
+    "title": "Tier by tier",
+    "bands": [
+     [
+      "1 to 5",
+      "Area 65 to 69"
+     ],
+     [
+      "6 to 10",
+      "Area 70 to 74"
+     ],
+     [
+      "11 to 14",
+      "Area 75 to 78"
+     ],
+     [
+      "15",
+      "Area 79"
+     ]
+    ],
+    "items": [
+     {
+      "t": "Tier 1 to 5 (area level 65 to 69)",
+      "p": [
+       "Use **plain or lightly modified** Waystones",
+       "Move up when you clear maps **without dying**",
+       "Run only as high as your build survives",
+       "Every death costs a **portal**"
+      ]
+     },
+     {
+      "t": "Tier 6 to 10 (area level 70 to 74)",
+      "p": [
+       "Roll Waystones with an **Orb of Alchemy**",
+       "Stop at **five modifiers** while your character is weak",
+       "Six modifiers leave you a **single portal**"
+      ],
+      "ic": "alch"
+     },
+     {
+      "t": "Tier 11 to 14 (area level 75 to 78)",
+      "p": [
+       "Keep your **Exalted Orbs** for Tier 14 and 15 Waystones",
+       "Until then an **Orb of Alchemy** is enough"
+      ],
+      "ic": "exalted"
+     },
+     {
+      "t": "Tier 15 (area level 79)",
+      "p": [
+       "Run the **highest tier** you can clear without dying",
+       "Keep a few **spares of the tier below**",
+       "**Tier 16** comes only from corrupting a Tier 15 with a **Vaal Orb**",
+       "The result is random, so do not use your last one"
+      ],
+      "ic": "vaal"
+     }
+    ]
+   },
+   {
+    "id": "climb",
+    "label": "Climbing",
+    "title": "Climbing and staying stocked",
+    "items": [
+     {
+      "t": "How to climb",
+      "p": [
+       "**Powerful map bosses** drop a Waystone one tier higher",
+       "Save your best Waystone for maps that have one",
+       "An **Overseer tablet** makes the boss of any map powerful"
+      ]
+     },
+     {
+      "t": "How to keep Waystones in stock",
+      "p": [
+       "**Three** Waystones of one tier make **one** of the next tier",
+       "Do it at the **Forgemaster's Bench**",
+       "**Doryani** sells Waystones one tier below your highest cleared map, for gold",
+       "He restocks when you level up"
+      ]
+     },
+     {
+      "t": "Maps you cannot retry",
+      "p": [
+       "Six special maps can be **failed for good**",
+       "**Jade Isles, Sacred Reservoir, Derelict Mansion, Sealed Vault, Patriarch Halls, Matriarch Halls**",
+       "Enter with **capped resistances** and **full flasks**"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "masters",
+    "label": "Masters",
+    "title": "Atlas Masters",
+    "items": [
+     {
+      "t": "Atlas Masters",
+      "p": [
+       "**Jado, Hilda and Doryani** each give your maps perks through their own Atlas tree",
+       "Only **one** Master is active at a time",
+       "Switching is **free**",
+       "Start with **Doryani or Hilda**",
+       "Leave **Jado** until the Fortress and your first mechanic are done"
+      ]
+     },
+     {
+      "t": "Doryani",
+      "p": [
+       "Travel to the **Corrupted Nexus**",
+       "Clear it for your **first point**",
+       "His perks include an **extra revival**",
+       "So you can run harder maps"
+      ]
+     },
+     {
+      "t": "Hilda",
+      "p": [
+       "Visit **Hilda's Campsite**",
+       "Hunt the **Great Beasts** she marks",
+       "Her perks make more map bosses **powerful**",
+       "Powerful bosses drop the **next Waystone tier**"
+      ]
+     },
+     {
+      "t": "Jado",
+      "p": [
+       "Investigate the **Sealed Vault**",
+       "His perks improve **what drops** in your maps",
+       "The Sealed Vault can be **failed for good**, so go in ready"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "tab": "Mechanics",
+  "items": null
+ },
+ {
+  "tab": "Crafting",
+  "groups": [
+   {
+    "id": "cr-rules",
+    "label": "Rules",
+    "title": "Before you spend",
+    "items": [
+     {
+      "t": "Price the craft first",
+      "p": [
+       "**Compare** the cost with the price of a finished item",
+       "Do it **before** you craft for sale",
+       "**Craft of Exile** totals a craft before you spend"
+      ]
+     },
+     {
+      "t": "Tools",
+      "p": [
+       "**poe2db** shows each modifier's tier and the item level it needs",
+       "**Craft of Exile** prices a craft before you click",
+       "**Hold Alt** over an item in game to read its item level and tiers"
+      ]
+     },
+     {
+      "t": "Start from a Magic base",
+      "p": [
+       "Buy a **Magic** item that already has modifiers you want",
+       "Then craft the rest",
+       "Easier than starting from **white**",
+       "On the trade site set **Rarity to Magic**, or the search fills with finished Rares"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "cr-1",
+    "label": "1.0 rules",
+    "title": "What changed in 1.0",
+    "items": [
+     {
+      "t": "Fracturing",
+      "p": [
+       "A **Fracturing Orb** needs a Rare with **at least four fracturable modifiers**",
+       "A **desecrated** modifier does not count and cannot be fractured",
+       "Routes built on three real modifiers plus a desecration **no longer work**"
+      ],
+      "ic": "fracturing-orb"
+     },
+     {
+      "t": "Spell levels",
+      "p": [
+       "**Plus-level spell skill** modifiers on wands, staves and foci are now **prefixes**",
+       "Wands: up to **+3** to all spells and **+4** to one type",
+       "Staves: up to **+4** and **+5**"
+      ]
+     },
+     {
+      "t": "One desecrated modifier",
+      "p": [
+       "An item holds only **one** desecrated modifier"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "cr-budget",
+    "label": "Budget",
+    "title": "Budget crafting",
+    "items": [
+     {
+      "t": "Magic to Rare",
+      "p": [
+       "A **Regal Orb** adds a random third modifier",
+       "A **Greater Essence** does the same with a **guaranteed** modifier",
+       "An **Orb of Alchemy** wipes the old modifiers",
+       "Never use it on a Magic item you like"
+      ],
+      "ic": "regal"
+     },
+     {
+      "t": "Essence, then fill",
+      "p": [
+       "An **Essence** adds one guaranteed modifier",
+       "Fill the open slots with **Exalted Orbs**",
+       "**Omen of Sinistral Exaltation** forces a prefix",
+       "**Omen of Dextral Exaltation** forces a suffix"
+      ],
+      "ic": "exalted"
+     },
+     {
+      "t": "Desecrate last",
+      "p": [
+       "**Leave a slot open** before you use a bone",
+       "On a full item it **replaces** one of your modifiers",
+       "Reveal it at the **Well of Souls** and pick **one of three**"
+      ],
+      "ic": "preserved-rib"
+     },
+     {
+      "t": "Weak early weapons",
+      "p": [
+       "Do not put **Exalted Orbs** on a weak early weapon",
+       "A better base replaces it within the hour"
+      ]
+     },
+     {
+      "t": "Chaos Orbs",
+      "p": [
+       "A Chaos Orb removes a **random** modifier",
+       "It can delete your **best** one",
+       "Use it to reroll the **open** modifiers around a locked one"
+      ],
+      "ic": "chaos"
+     }
+    ]
+   },
+   {
+    "id": "cr-boots",
+    "label": "Boots",
+    "title": "Example: movement speed boots",
+    "items": [
+     {
+      "t": "1. Base",
+      "p": [
+       "Buy **Magic boots** of high item level",
+       "**30% or more** movement speed",
+       "One **elemental resistance**"
+      ]
+     },
+     {
+      "t": "2. Essence",
+      "p": [
+       "Use the **Greater Essence** for the missing resistance",
+       "The boots become **Rare**",
+       "That resistance is **guaranteed**"
+      ]
+     },
+     {
+      "t": "3. Prefix",
+      "p": [
+       "Activate an **Omen of Sinistral Exaltation**",
+       "Use an **Exalted Orb**",
+       "For a **life, mana or defence** prefix"
+      ],
+      "ic": "omen-of-sinistral-exaltation"
+     },
+     {
+      "t": "4. Fill",
+      "p": [
+       "Use more **Exalted Orbs** for the open slots",
+       "**Omen of Dextral Exaltation** forces the next one onto a suffix, which guarantees the third resistance slot",
+       "One slot still open? A **Preserved Rib** can add a desecrated modifier instead of the last Exalted Orb"
+      ],
+      "ic": "omen-of-dextral-exaltation"
+     },
+     {
+      "t": "5. Check",
+      "p": [
+       "Add up the orbs and omens on the **price table** below",
+       "Compare the total with what **finished boots** cost"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "cr-fracture",
+    "label": "Fracture",
+    "title": "Fracture craft",
+    "items": [
+     {
+      "t": "Lock the best modifier",
+      "p": [
+       "Fracturing locks **one random** modifier",
+       "Use it on an item with **exactly four**",
+       "**1 in 4** chance to lock the one you want",
+       "A fractured modifier cannot be removed or changed"
+      ],
+      "ic": "fracturing-orb"
+     },
+     {
+      "t": "Reroll around it",
+      "p": [
+       "Use **Chaos Orbs** to reroll the open modifiers around the locked one",
+       "An **Annulment Orb** is safe only with an omen that picks a side"
+      ],
+      "ic": "annul"
+     },
+     {
+      "t": "Finish",
+      "p": [
+       "Fill the last slots with **Perfect Exalted Orbs**",
+       "Or leave the final slot for a **bone**",
+       "Perfect orbs only roll **high tiers**, so use them on **high item level** bases"
+      ],
+      "ic": "perfect-exalted-orb"
+     },
+     {
+      "t": "The cost",
+      "p": [
+       "**Fracturing, Annulment and Divine Orbs** are expensive and random on their own",
+       "Use them with a **plan**, or sell them"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "cr-reforge",
+    "label": "Reforging",
+    "title": "Reforging",
+    "items": [
+     {
+      "t": "How it works",
+      "p": [
+       "**Forgemarks** mark modifiers on a Rare",
+       "At the **Forgemaster's Bench**, each marked modifier turns into a **random new** one",
+       "Mark the **worst** modifiers, **all of them**",
+       "Marking your best one replaces it with a random one",
+       "The new modifiers are **fractured**",
+       "An item with a fractured modifier **cannot be marked again**, so you get **one attempt**"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "cr-prices",
+    "label": "Prices",
+    "title": "Prices now",
+    "items": [
+     {
+      "t": "What this shows",
+      "p": [
+       "Current **poe.ninja** prices for the orbs, omens and bones these crafts use",
+       "**Add them up** before you start"
+      ]
+     }
+    ],
+    "rewards": {
+     "title": "Crafting prices",
+     "cats": [],
+     "names": [
+      "Fracturing Orb",
+      "Orb of Annulment",
+      "Perfect Exalted Orb",
+      "Perfect Chaos Orb",
+      "Perfect Orb of Transmutation",
+      "Perfect Orb of Augmentation",
+      "Orb of Chance",
+      "Omen of Whittling",
+      "Omen of Sinistral Exaltation",
+      "Omen of Dextral Exaltation",
+      "Omen of Sinistral Annulment",
+      "Omen of Dextral Annulment",
+      "Omen of Abyssal Echoes",
+      "Omen of Light",
+      "Ancient Rib",
+      "Preserved Rib",
+      "Ancient Jawbone",
+      "Preserved Jawbone",
+      "Ancient Collarbone",
+      "Preserved Collarbone"
+     ]
+    }
+   }
+  ]
+ }
 ];
 const MECHANICS=[
- {id:"abyss",name:"Abyss",cat:"Abyss",rank:0,diff:"easy",diffNote:"Easy to start with.",from:"Guides say to prioritize it early.",drops:""},
- {id:"expedition",name:"Expedition",cat:"Expedition",diff:"easy",diffNote:"Easy to start with.",from:"",drops:""},
- {id:"ritual",name:"Ritual",cat:"Ritual",diff:"easy",diffNote:"Easy to start with on a fresh character.",from:"",drops:""},
- {id:"breach",name:"Breach",cat:"Breach",diff:"disputed",diffNote:"Hits harder than the easy ones, but pays off early with belts, rings and amulets.",from:"Try it after Abyss if your build can take it.",drops:""},
- {id:"temple",name:"Vaal Temple",cat:null,diff:"disputed",diffNote:"Has its own Atlas tree, with its hub at the Vaal Ruins.",from:"",drops:""},
- {id:"delirium",name:"Delirium",cat:"Delirium",rank:99,diff:"hard",diffNote:"Raises map difficulty and hits harder.",from:"Better once your build has real damage.",drops:""},
- {id:"conquerors",name:"Conquerors of Wraeclast",cat:null,rank:100,diff:"disputed",diffNote:"The 1.0 league mechanic. Varric builds your Stronghold in the endgame and you pick one of three factions: Ezomyte, Maraketh or Karui. Up to three commanders take troops and Waystones and clear maps for you, and the factions fight over more than 100 castles on the Atlas.",from:"",drops:""}
+ {
+  "id": "abyss",
+  "name": "Abyss",
+  "cat": "Abyss",
+  "rank": 0,
+  "diff": "easy",
+  "pts": [
+   "Easy to start with",
+   "Guides say to **prioritize it early**"
+  ]
+ },
+ {
+  "id": "expedition",
+  "name": "Expedition",
+  "cat": "Expedition",
+  "diff": "easy",
+  "pts": [
+   "Easy to start with"
+  ]
+ },
+ {
+  "id": "ritual",
+  "name": "Ritual",
+  "cat": "Ritual",
+  "diff": "easy",
+  "pts": [
+   "Easy to start with on a **fresh character**"
+  ]
+ },
+ {
+  "id": "breach",
+  "name": "Breach",
+  "cat": "Breach",
+  "diff": "disputed",
+  "pts": [
+   "Hits harder than the easy ones",
+   "Pays off early with **belts, rings and amulets**",
+   "Try it after Abyss if your build can take it"
+  ]
+ },
+ {
+  "id": "temple",
+  "name": "Vaal Temple",
+  "cat": null,
+  "diff": "disputed",
+  "pts": [
+   "Has its own **Atlas tree**",
+   "Hub at the **Vaal Ruins**"
+  ]
+ },
+ {
+  "id": "delirium",
+  "name": "Delirium",
+  "cat": "Delirium",
+  "rank": 99,
+  "diff": "hard",
+  "pts": [
+   "Raises map difficulty",
+   "Hits harder",
+   "Better once your build has **real damage**"
+  ]
+ },
+ {
+  "id": "conquerors",
+  "name": "Conquerors of Wraeclast",
+  "cat": null,
+  "rank": 100,
+  "diff": "disputed",
+  "pts": [
+   "The **1.0 league mechanic**",
+   "**Varric** builds your Stronghold in the endgame",
+   "Pick one of three factions: **Ezomyte, Maraketh or Karui**",
+   "Up to **three commanders** take troops and Waystones and clear maps for you",
+   "The factions fight over **more than 100 castles** on the Atlas"
+  ]
+ }
 ];
 const DIFF_LABEL={easy:"Easy",medium:"Medium",disputed:"",hard:"Hard"};
+const egMd=t=>esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+const EG_PNG=new Set(["annul", "architects-orb", "chance", "chaos", "cryptic-key", "crystallised-corruption", "divine", "exalted", "fracturing-orb", "greater-chaos-orb", "greater-exalted-orb", "hinekoras-lock", "mirror", "orb-of-extraction", "perfect-chaos-orb", "perfect-exalted-orb", "perfect-jewellers-orb", "perfect-orb-of-augmentation", "vaal-armourers-infuser", "vaal-blacksmiths-infuser", "vaal-catalysing-infuser", "vaal-cultivation-orb"]);
+const egIc=id=>id?`<img class="egic" src="assets/icons/${esc(id)}.${EG_PNG.has(id)?"png":"webp"}" alt="" width="36" height="36" onerror="if(!this.dataset.w){this.dataset.w=1;this.src=this.src.replace(/\\.(webp|png)$/,m=>m==='.webp'?'.png':'.webp')}else{this.remove()}">`:"";
+const egPts=a=>`<ul class="pts">${a.map(x=>`<li>${egMd(x)}</li>`).join("")}</ul>`;
+const egTip=x=>`<li class="tip"><div class="eh">${egIc(x.ic)}<h3>${esc(x.t)}</h3></div>${egPts(x.p)}</li>`;
+const egBands=b=>b?`<div class="bands">${b.map((x,i)=>`<div class="band" style="border-top-color:color-mix(in srgb,var(--gold) ${30+i*23}%,var(--line))"><b>${esc(x[0])}</b><small>${esc(x[1])}</small></div>`).join("")}</div>`:"";
 let EG_CATS, EG_RATES;
 function rewardStats(cats,cat){
   const r=cats&&cats[cat]; if(!r||!r.length)return null;
@@ -613,9 +1066,11 @@ async function loadEndgamePrices(){
 }
 const egN=n=>Math.round(n).toLocaleString("en"), egP=p=>p>=10?p.toFixed(1):p>=1?p.toFixed(2):p.toPrecision(2);
 function mechanicCard(m){
-  let r="";
-  if(m.cat&&EG_CATS!==undefined) r=m.stats?` Traded: ${egN(m.stats.total)} Divine an hour. Most traded in its category: ${esc(m.stats.top.name)} at ${egP(m.stats.top.price)} Divine.`:" No price.";
-  return `<li class="tip"><h3>${esc(m.name)}</h3><p>${DIFF_LABEL[m.diff]?`<b>${DIFF_LABEL[m.diff]}.</b> `:""}${[m.diffNote,m.from,m.drops].filter(Boolean).map(esc).join(" ")}${r}</p>${GUIDES[m.id]?`<button type="button" class="gbtn" data-guide="${m.id}">Read the ${esc(m.name)} guide</button>`:""}</li>`;
+  const pts=m.pts.slice();
+  if(m.cat&&EG_CATS!==undefined) pts.push(m.stats?`Traded: **${egN(m.stats.total)} Divine** an hour`:"No price");
+  if(m.cat&&EG_CATS!==undefined&&m.stats) pts.push(`Most traded in its category: **${m.stats.top.name}** at ${egP(m.stats.top.price)} Divine`);
+  const pill=DIFF_LABEL[m.diff]?`<span class="pill ${m.diff}">${DIFF_LABEL[m.diff]}</span>`:"";
+  return `<li class="tip"><div class="eh"><h3>${esc(m.name)}</h3>${pill}</div>${egPts(pts)}${GUIDES[m.id]?`<button type="button" class="gbtn" data-guide="${m.id}">Read the ${esc(m.name)} guide</button>`:""}</li>`;
 }
 function endgame(){
   if(state.sec>=ENDGAME_SECTIONS.length) state.sec=0;
@@ -623,72 +1078,399 @@ function endgame(){
   if(EG_CATS===undefined&&!endgame.busy){endgame.busy=true; loadEndgamePrices().then(c=>{EG_CATS=c; endgame.busy=false; if(state.tab==="endgame")render()})}
   if(state.guide) return guidePage();
   const sec=ENDGAME_SECTIONS[state.sec];
-  if(sec.groups) return `<div class="head"><h2 class="act">Endgame</h2></div>`+secTabs(ENDGAME_SECTIONS)+`<div class="bsticky"><div class="jump">${sec.groups.map(g=>`<button type="button" data-jump="${g.id}">${esc(g.label)}</button>`).join("")}</div></div>`+sec.groups.map(g=>`<h3 class="sec egh" id="sec-${g.id}">${esc(g.title)}</h3><ul class="tips">${g.items.map(tipHTML).join("")}</ul>`+(g.rewards?`<div style="margin-top:14px">${guideTable(g.rewards)}</div>`:"")).join("");
-  const list=sec.items?sec.items.map(tipHTML).join(""):orderMechanics(MECHANICS.map(m=>Object.assign({},m,{stats:rewardStats(EG_CATS,m.cat)}))).map(mechanicCard).join("");
+  if(sec.groups) return `<div class="head"><h2 class="act">Endgame</h2></div>`+secTabs(ENDGAME_SECTIONS)+`<div class="bsticky"><div class="jump">${sec.groups.map(g=>`<button type="button" data-jump="${g.id}">${esc(g.label)}</button>`).join("")}</div></div>`+sec.groups.map(g=>`<h3 class="sec egh" id="sec-${g.id}">${esc(g.title)}</h3>${egBands(g.bands)}<ul class="tips">${g.items.map(egTip).join("")}</ul>`+(g.rewards?`<div style="margin-top:14px">${guideTable(g.rewards)}</div>`:"")).join("");
+  const list=sec.items?sec.items.map(egTip).join(""):orderMechanics(MECHANICS.map(m=>Object.assign({},m,{stats:rewardStats(EG_CATS,m.cat)}))).map(mechanicCard).join("");
   return `<div class="head"><h2 class="act">Endgame</h2></div>`+secTabs(ENDGAME_SECTIONS)+`<ul class="tips">${list}</ul>`;
 }
-const GUIDES={
- abyss:{title:"Abyss",sections:[
-  {tab:"Start",items:[
-   {t:"What it is",d:"Abyss shows up as cracks in the ground that spawn monsters. Clear them and a final wave comes out of the pit, with a chance of a chest."},
-   {t:"Where you find it",d:"Abysses turn up in your maps. An Abyss tablet adds some to a map you open."},
-   {t:"The quest",d:"The hub is the Well of Souls on the Atlas, east of the Ziggurat Refuge. Its quest gives the points for the Abyss Atlas tree."},
-   {t:"A good first mechanic",d:"Guides tell new players to start with it. The monsters drop general currency, plus bones and omens."}
-  ]},
-  {tab:"How to run it",items:[
-   {t:"The Abyssal Depths",d:"After you clear an Abyss, an opening to the Abyssal Depths can appear. It holds more Abyss monsters and ends in chests."},
-   {t:"Three factions",d:"Kurgal, Ulaman and Amanamu. Ulaman gives more currency chests and more currency from kills."},
-   {t:"Amanamu rares",d:"An Amanamu rare can carry a smoke cloud. Kill it outside the cloud for the better omens, like Omen of Light and Omen of Abyssal Echoes."},
-   {t:"Rogue Exiles",d:"A Rogue Exile that spawns next to an Abyss comes back as a Lichborn version and drops Heart of the Well."}
-  ]},
-  {tab:"Farming",groups:[
-   {id:"farm-setup",label:"Setups",title:"Four setups",items:[
-    {t:"Pick one first",d:"Abyss farming has four setups: troves, Ulaman currency chests, Amanamu omens, and Depths with bosses. Pick one before you buy anything. On a new character, start with troves."},
-    {t:"Troves",d:"On the Atlas tree take From Below, Dark Depths and Sprawling Rupture. Any tablet that adds Abysses works, and the Waystone only needs to be one you clear reliably. This setup asks little of your build."},
-    {t:"Ulaman currency chests",d:"Take Balance of Power on Ulaman and Strange Aversions, so Ulaman pits roll currency chests. Use tablets that add Abysses or make pits more likely to hold rewards."},
-    {t:"Amanamu omens",d:"Take Balance of Power on Amanamu, Vile Treasures on Omens and Lord of the Pit on the per-pit effectiveness option. That option makes the rares tougher, so take it once your build handles them. Pull each Void rare out of its cloud before you kill it. Omens drop by chance and scale with item quantity, so check that your loot filter shows Omen of Light and Omen of Abyssal Echoes."},
-    {t:"Depths and bosses",d:"Take Close to the Surface. Run the Depths for high item level bases, Abyssal Eyes, Lineage Supports, or Kulemak's Invitation. The Waystone matters here, because its modifiers follow you down."}
-   ]},
-   {id:"farm-atlas",label:"Atlas",title:"Atlas points",items:[
-    {t:"Which points first",d:"Spend your first points on Balance of Power and Vile Treasures, since they decide what the farm drops. Then add the pit and monster nodes for your setup. Choose the reward first, then the nodes that give you more chances to find it."},
-    {t:"Locked notables",d:"Some notables sit behind the Abyssal Wounds on the Atlas. Finish those objectives to open them."},
-    {t:"Atlas Master",d:"Tablet-heavy Abyss farms take a Master node that raises tablet effect: Hilda's Ancient Inscriptions or Jado's Partial Translations. The Masters list is on the Path to Tier 15 tab."}
-   ]},
-   {id:"farm-waystone",label:"Waystone",title:"Waystone",items:[
-    {t:"Until Tier 15",d:"Run the highest tier you clear without dying. Use Orbs of Alchemy up to Tier 13 and keep your Exalted Orbs for Tier 14 and 15. Stop at five modifiers while your build is weak: six leave you a single portal."},
-    {t:"At Tier 15",d:"The farming setups run a Tier 15 Waystone with six modifiers, corrupted with a Vaal Orb. Roll it up to six modifiers, then corrupt it. Corrupting is a gamble, so leave it until your build clears Tier 15 comfortably."},
-    {t:"Modifiers to look for",d:"Item rarity first, then item quantity, because Abyss omens scale with it. Extra rare monsters or monster effectiveness help once your build copes. With Close to the Surface these modifiers follow you into the Depths, so skip any you cannot clear down there."},
-    {t:"Abyssal Boss",d:"Abysses lead to an Abyssal Boss guarantees a boss at the end of the final pit: Tasgul in the Lightless Void or Vandroth in the Dark Domain. Use it when you want Kulemak's Invitation."}
-   ]},
-   {id:"farm-tablet",label:"Tablet",title:"Tablet",items:[
-    {t:"Abyss tablet",d:"An Abyss tablet adds Abysses to your map and has 10 uses."},
-    {t:"Start cheap",d:"Start with one or two good modifiers, then spend more once you know how fast your build clears."},
-    {t:"Modifiers to look for",d:"Item rarity and monster effectiveness suit every setup. More Abysses help all of them. Chest setups want pits more likely to hold rewards. The Depths setup wants a higher chance for an Abyss to lead to a Depths. The omen setup wants additional random map modifiers and more rare monsters."},
-    {t:"Unforeseen Consequences",d:"A unique tablet with one use. It adds 14 to 18 extra Abysses and makes the map overrun by the Abyssal. That is a lot to clear, so run it only when your build handles Abysses fast."}
-   ]},
-   {id:"farm-map",label:"Map",title:"Which map",items:[
-    {t:"City maps",d:"City maps take a fourth tablet, so they carry the most Abyss modifiers. Any other map works too, with fewer tablets."}
-   ]},
-   {id:"farm-adv",label:"Advanced",title:"Advanced setup",items:[
-    {t:"Before you try it",d:"This is the high-investment omen and currency farm. It is rated Extreme for difficulty and very high for cost, and it needs a finished Abyss Atlas tree and strong gear, with around 100% item rarity. Do the setups above first."},
-    {t:"Waystone",d:"Tier 15, rolled to six modifiers with Exalted Orbs and then corrupted with a Vaal Orb. Look for a high monster rarity roll. Do not use Greater Exalted Orbs to craft it."},
-    {t:"Tablets",d:"Run Unforeseen Consequences plus three different tablets. Its own roll does not matter. Put Map has 2 Additional Random Modifiers and increased number of rare monsters on the others. Good extras, in order: monster effectiveness, monster rarity, item rarity, pack size. Never run two of the same tablet, and none of the others should be an Abyss tablet."},
-    {t:"Atlas and Master",d:"Take Vile Treasures on Omens and Balance of Power on Amanamu. Use Hilda as your Master: Ancient Inscriptions adds 8% tablet effect for each tablet type, and Breeding Season adds rare monsters and more modifiers on them."},
-    {t:"Map",d:"City maps, because they give the fourth tablet slot. The fourth slot costs 25% tablet effect, and Hilda's node wins most of that back. Full-clear each map so you find every Abyss, and kill Amanamu's Void rares outside their cloud."}
-   ]}
-  ]},
-  {tab:"Rewards",items:[
-   {t:"Currency",d:"Abyss monsters drop general currency."},
-   {t:"Bones",d:"A bone adds a hidden Desecrated modifier to an item. You reveal it at the Well of Souls."},
-   {t:"Omens",d:"Abyss rares drop omens."}
-  ],rewards:{title:"Priced items from Abyss",cats:["Abyss"],names:["Omen of Light","Omen of Abyssal Echoes","Omen of Sinistral Necromancy","Omen of Dextral Necromancy","Omen of Putrefaction","Omen of the Liege","Omen of the Blackblooded","Omen of the Sovereign","Kulemak's Invitation"]}},
-  {tab:"Boss and Atlas",items:[
-   {t:"Tasgul and Vandroth",d:"Some Depths end with a boss: Tasgul in the Lightless Void, Vandroth in the Dark Domain. Both drop Kulemak's Invitation."},
-   {t:"The Vessel of Kulemak",d:"The invitation opens the fight with the Vessel of Kulemak, the Abyss pinnacle boss. Every kill drops an Ancient bone and an Abyss unique."},
-   {t:"Atlas points",d:"Each pinnacle boss kill gives 3 points in that boss's own Atlas tree."}
-  ]}
- ]}
-};
+const GUIDES={abyss:{
+ "title": "Abyss",
+ "sections": [
+  {
+   "tab": "Start",
+   "items": [
+    {
+     "t": "What it is",
+     "p": [
+      "**Cracks** in the ground spawn monsters",
+      "Clear them and a **final wave** comes out of the pit",
+      "Chance of a **chest**"
+     ]
+    },
+    {
+     "t": "Where you find it",
+     "p": [
+      "Abysses turn up in your **maps**",
+      "An **Abyss tablet** adds some to a map you open"
+     ]
+    },
+    {
+     "t": "The quest",
+     "p": [
+      "The hub is the **Well of Souls** on the Atlas, east of the Ziggurat Refuge",
+      "Its quest gives the points for the **Abyss Atlas tree**"
+     ]
+    },
+    {
+     "t": "A good first mechanic",
+     "p": [
+      "Guides tell new players to **start with it**",
+      "The monsters drop general currency, plus **bones and omens**"
+     ]
+    }
+   ]
+  },
+  {
+   "tab": "How to run it",
+   "items": [
+    {
+     "t": "The Abyssal Depths",
+     "p": [
+      "After you clear an Abyss, an opening to the **Abyssal Depths** can appear",
+      "It holds more Abyss monsters",
+      "It ends in **chests**"
+     ]
+    },
+    {
+     "t": "Three factions",
+     "p": [
+      "**Kurgal, Ulaman and Amanamu**",
+      "**Ulaman** gives more currency chests",
+      "And more currency from kills"
+     ]
+    },
+    {
+     "t": "Amanamu rares",
+     "p": [
+      "An Amanamu rare can carry a **smoke cloud**",
+      "Kill it **outside the cloud** for the better omens",
+      "Like **Omen of Light** and **Omen of Abyssal Echoes**"
+     ],
+     "ic": "omen-of-light"
+    },
+    {
+     "t": "Rogue Exiles",
+     "p": [
+      "A **Rogue Exile** that spawns next to an Abyss comes back as a **Lichborn** version",
+      "It drops **Heart of the Well**"
+     ]
+    }
+   ]
+  },
+  {
+   "tab": "Farming",
+   "groups": [
+    {
+     "id": "farm-setup",
+     "label": "Setups",
+     "title": "Four setups",
+     "items": [
+      {
+       "t": "Pick one first",
+       "p": [
+        "Four setups: **troves, Ulaman currency chests, Amanamu omens, Depths with bosses**",
+        "Pick one **before you buy anything**",
+        "On a new character, start with **troves**"
+       ]
+      },
+      {
+       "t": "Troves",
+       "p": [
+        "Atlas: **From Below, Dark Depths, Sprawling Rupture**",
+        "Any tablet that **adds Abysses** works",
+        "Waystone: one you **clear reliably**",
+        "Asks little of your build"
+       ]
+      },
+      {
+       "t": "Ulaman currency chests",
+       "p": [
+        "Atlas: **Balance of Power on Ulaman** and **Strange Aversions**",
+        "Ulaman pits then roll **currency chests**",
+        "Tablets: ones that add Abysses or make pits **more likely to hold rewards**"
+       ]
+      },
+      {
+       "t": "Amanamu omens",
+       "p": [
+        "Atlas: **Balance of Power on Amanamu**, **Vile Treasures on Omens**, **Lord of the Pit** on the per-pit effectiveness option",
+        "That option makes the rares **tougher**, so take it once your build handles them",
+        "Pull each Void rare **out of its cloud** before you kill it",
+        "Omens drop **by chance** and scale with **item quantity**",
+        "Check your loot filter shows **Omen of Light** and **Omen of Abyssal Echoes**"
+       ],
+       "ic": "omen-of-abyssal-echoes"
+      },
+      {
+       "t": "Depths and bosses",
+       "p": [
+        "Atlas: **Close to the Surface**",
+        "Run the Depths for **high item level bases, Abyssal Eyes, Lineage Supports** or **Kulemak's Invitation**",
+        "The Waystone matters here: its modifiers **follow you down**"
+       ],
+       "ic": "kulemaks-invitation"
+      }
+     ]
+    },
+    {
+     "id": "farm-atlas",
+     "label": "Atlas",
+     "title": "Atlas points",
+     "items": [
+      {
+       "t": "Which points first",
+       "p": [
+        "First points: **Balance of Power** and **Vile Treasures**",
+        "They decide what the farm drops",
+        "Then add the **pit and monster nodes** for your setup",
+        "Choose the reward first, then the nodes that give you more chances to find it"
+       ]
+      },
+      {
+       "t": "Locked notables",
+       "p": [
+        "Some notables sit behind the **Abyssal Wounds** on the Atlas",
+        "Finish those objectives to open them"
+       ]
+      },
+      {
+       "t": "Atlas Master",
+       "p": [
+        "Tablet-heavy Abyss farms take a Master node that **raises tablet effect**",
+        "**Hilda's Ancient Inscriptions** or **Jado's Partial Translations**",
+        "The Masters list is on the **Path to Tier 15** tab"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "farm-waystone",
+     "label": "Waystone",
+     "title": "Waystone",
+     "items": [
+      {
+       "t": "Until Tier 15",
+       "p": [
+        "Run the **highest tier** you clear without dying",
+        "**Orbs of Alchemy** up to Tier 13",
+        "Keep your **Exalted Orbs** for Tier 14 and 15",
+        "Stop at **five modifiers** while your build is weak: six leave you a single portal"
+       ]
+      },
+      {
+       "t": "At Tier 15",
+       "p": [
+        "The farming setups run a **Tier 15** Waystone with **six modifiers**",
+        "**Corrupted** with a Vaal Orb",
+        "Roll it up to six modifiers, then corrupt it",
+        "Corrupting is a **gamble**: wait until your build clears Tier 15 comfortably"
+       ],
+       "ic": "vaal"
+      },
+      {
+       "t": "Modifiers to look for",
+       "p": [
+        "**Item rarity** first",
+        "Then **item quantity**, because Abyss omens scale with it",
+        "**Extra rare monsters** or **monster effectiveness** help once your build copes",
+        "With Close to the Surface these follow you into the Depths, so skip any you cannot clear down there"
+       ]
+      },
+      {
+       "t": "Abyssal Boss",
+       "p": [
+        "**Abysses lead to an Abyssal Boss** guarantees a boss at the end of the final pit",
+        "**Tasgul** in the Lightless Void or **Vandroth** in the Dark Domain",
+        "Use it when you want **Kulemak's Invitation**"
+       ],
+       "ic": "kulemaks-invitation"
+      }
+     ]
+    },
+    {
+     "id": "farm-tablet",
+     "label": "Tablet",
+     "title": "Tablet",
+     "items": [
+      {
+       "t": "Abyss tablet",
+       "p": [
+        "Adds Abysses to your map",
+        "**10 uses**"
+       ]
+      },
+      {
+       "t": "Start cheap",
+       "p": [
+        "Start with **one or two** good modifiers",
+        "Then spend more once you know how fast your build clears"
+       ]
+      },
+      {
+       "t": "Modifiers to look for",
+       "p": [
+        "**Item rarity** and **monster effectiveness** suit every setup",
+        "**More Abysses** help all of them",
+        "Chest setups: pits **more likely to hold rewards**",
+        "Depths setup: a higher chance for an Abyss to **lead to a Depths**",
+        "Omen setup: **additional random map modifiers** and **more rare monsters**"
+       ]
+      },
+      {
+       "t": "Unforeseen Consequences",
+       "p": [
+        "A **unique** tablet with **one use**",
+        "Adds **14 to 18** extra Abysses",
+        "Makes the map **overrun by the Abyssal**",
+        "That is a lot to clear, so run it only when your build handles Abysses fast"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "farm-map",
+     "label": "Map",
+     "title": "Which map",
+     "items": [
+      {
+       "t": "City maps",
+       "p": [
+        "They take a **fourth tablet**",
+        "So they carry the most Abyss modifiers",
+        "Any other map works too, with fewer tablets"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "farm-adv",
+     "label": "Advanced",
+     "title": "Advanced setup",
+     "items": [
+      {
+       "t": "Before you try it",
+       "p": [
+        "The **high-investment** omen and currency farm",
+        "Rated **Extreme** for difficulty and very high for cost",
+        "Needs a **finished Abyss Atlas tree** and strong gear",
+        "Around **100% item rarity**",
+        "Do the setups above first"
+       ]
+      },
+      {
+       "t": "Waystone",
+       "p": [
+        "**Tier 15**, rolled to six modifiers with **Exalted Orbs**, then corrupted with a **Vaal Orb**",
+        "Look for a high **monster rarity** roll",
+        "Do not use **Greater Exalted Orbs** to craft it"
+       ],
+       "ic": "vaal"
+      },
+      {
+       "t": "Tablets",
+       "p": [
+        "Run **Unforeseen Consequences** plus **three different** tablets",
+        "Its own roll does not matter",
+        "On the others: **Map has 2 Additional Random Modifiers** and **increased number of rare monsters**",
+        "Good extras, in order: **monster effectiveness, monster rarity, item rarity, pack size**",
+        "Never run **two of the same** tablet, and none of the others should be an Abyss tablet"
+       ]
+      },
+      {
+       "t": "Atlas and Master",
+       "p": [
+        "**Vile Treasures on Omens** and **Balance of Power on Amanamu**",
+        "Use **Hilda** as your Master",
+        "**Ancient Inscriptions** adds 8% tablet effect for each tablet type",
+        "**Breeding Season** adds rare monsters and more modifiers on them"
+       ]
+      },
+      {
+       "t": "Map",
+       "p": [
+        "**City maps**, for the fourth tablet slot",
+        "The fourth slot costs **25% tablet effect**, and Hilda's node wins most of that back",
+        "**Full-clear** each map so you find every Abyss",
+        "Kill **Amanamu's Void** rares outside their cloud"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tab": "Rewards",
+   "items": [
+    {
+     "t": "Currency",
+     "p": [
+      "Abyss monsters drop **general currency**"
+     ]
+    },
+    {
+     "t": "Bones",
+     "p": [
+      "A bone adds a **hidden Desecrated modifier** to an item",
+      "You reveal it at the **Well of Souls**"
+     ]
+    },
+    {
+     "t": "Omens",
+     "p": [
+      "Abyss **rares** drop omens"
+     ]
+    }
+   ],
+   "rewards": {
+    "title": "Priced items from Abyss",
+    "cats": [
+     "Abyss"
+    ],
+    "names": [
+     "Omen of Light",
+     "Omen of Abyssal Echoes",
+     "Omen of Sinistral Necromancy",
+     "Omen of Dextral Necromancy",
+     "Omen of Putrefaction",
+     "Omen of the Liege",
+     "Omen of the Blackblooded",
+     "Omen of the Sovereign",
+     "Kulemak's Invitation"
+    ]
+   }
+  },
+  {
+   "tab": "Boss and Atlas",
+   "items": [
+    {
+     "t": "Tasgul and Vandroth",
+     "p": [
+      "Some Depths end with a **boss**",
+      "**Tasgul** in the Lightless Void",
+      "**Vandroth** in the Dark Domain",
+      "Both drop **Kulemak's Invitation**"
+     ],
+     "ic": "kulemaks-invitation"
+    },
+    {
+     "t": "The Vessel of Kulemak",
+     "p": [
+      "The invitation opens the fight with the **Vessel of Kulemak**",
+      "The Abyss **pinnacle boss**",
+      "Every kill drops an **Ancient bone** and an **Abyss unique**"
+     ],
+     "ic": "ancient-rib"
+    },
+    {
+     "t": "Atlas points",
+     "p": [
+      "Each pinnacle boss kill gives **3 points**",
+      "In that boss's **own Atlas tree**"
+     ]
+    }
+   ]
+  }
+ ]
+}};
 function guideRewards(cats,spec){
   if(!cats)return [];
   const out={};
@@ -705,15 +1487,15 @@ function guideTable(spec){
   if(EG_CATS===undefined)return "";
   const rows=guideRewards(EG_CATS,spec);
   if(!rows.length)return `<div class="tip"><h3>${esc(spec.title)}</h3><p>No prices right now.</p></div>`;
-  return `<div class="tip"><h3>${esc(spec.title)}</h3><ul class="rw">`+rows.map(r=>`<li><span><b>${esc(r.name)}</b><small>${egN(r.vol)} Divine traded an hour</small></span><span class="pr">${egPrice(r.price)}</span></li>`).join("")+`</ul></div>`;
+  return `<div class="tip"><h3>${esc(spec.title)}</h3><ul class="rw">`+rows.map(r=>`<li>${egIc(r.id)}<span class="rn"><b>${esc(r.name)}</b><small>${egN(r.vol)} Divine traded an hour</small></span><span class="pr">${egPrice(r.price)}</span></li>`).join("")+`</ul></div>`;
 }
 function guidePage(){
   const g=GUIDES[state.guide];
   if(state.gsec>=g.sections.length) state.gsec=0;
   const sec=g.sections[state.gsec];
   const top=`<button type="button" class="back" data-back>Back to mechanics</button><div class="head"><h2 class="act">${esc(g.title)}</h2></div>`+secTabs(g.sections,state.gsec,"gsec");
-  if(sec.groups) return top+`<div class="bsticky"><div class="jump">${sec.groups.map(x=>`<button type="button" data-jump="${x.id}">${esc(x.label)}</button>`).join("")}</div></div>`+sec.groups.map(x=>`<h3 class="sec egh" id="sec-${x.id}">${esc(x.title)}</h3><ul class="tips">${x.items.map(tipHTML).join("")}</ul>`).join("");
-  return top+`<ul class="tips">${sec.items.map(tipHTML).join("")}</ul>`+(sec.rewards?`<div style="margin-top:14px">${guideTable(sec.rewards)}</div>`:"");
+  if(sec.groups) return top+`<div class="bsticky"><div class="jump">${sec.groups.map(x=>`<button type="button" data-jump="${x.id}">${esc(x.label)}</button>`).join("")}</div></div>`+sec.groups.map(x=>`<h3 class="sec egh" id="sec-${x.id}">${esc(x.title)}</h3><ul class="tips">${x.items.map(egTip).join("")}</ul>`+(x.rewards?`<div style="margin-top:14px">${guideTable(x.rewards)}</div>`:"")).join("");
+  return top+`<ul class="tips">${sec.items.map(egTip).join("")}</ul>`+(sec.rewards?`<div style="margin-top:14px">${guideTable(sec.rewards)}</div>`:"");
 }
 const TABS=[
  {id:"campaign",label:"Campaign",icon:'<path d="M5 20V5l7 3 7-3v15l-7-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'},
