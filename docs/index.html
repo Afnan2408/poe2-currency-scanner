@@ -509,6 +509,35 @@ ACT_SECTIONS["act-6"]=[
    {t:"Tavakai",d:"Mostly physical. Dream version of the Act 4 boss with new attacks."}
   ]}
 ];
+const ENDGAME_SECTIONS=[
+ {tab:"Path to Tier 15",items:[
+  {t:"Before your first map",d:"After the Beast in Act 6, travel to the Ziggurat Refuge and talk to Doryani for your free Waystone. Maps apply a -60% resistance penalty, so cap Fire, Cold and Lightning at 75% before you push tiers."},
+  {t:"Tier 1 to 5 (area level 65 to 69)",d:"Use plain or lightly modified Waystones: a Transmutation and an Augmentation are enough. Move up when you clear maps without dying. Run only as high as your build survives, because every death costs a portal."},
+  {t:"Tier 6 to 10 (area level 70 to 74)",d:"Roll Waystones with an Orb of Alchemy. Stop at five modifiers while your character is weak: six leave you a single portal."},
+  {t:"Tier 11 to 14 (area level 75 to 78)",d:"Add an Exalted Orb to Waystones from about Tier 14. Six special maps can be failed for good (Jade Isles, Sacred Reservoir, Derelict Mansion, Sealed Vault, Patriarch Halls, Matriarch Halls), so enter them with capped resistances and full flasks."},
+  {t:"Tier 15 (area level 79)",d:"Run the highest tier you can clear without dying, and keep a few spares of the tier below. Tier 16 comes only from corrupting a Tier 15 with a Vaal Orb. The result is random, so do not use your last one."},
+  {t:"How to climb",d:"Powerful map bosses drop a Waystone one tier higher, so save your best Waystone for maps that have one. An Overseer tablet makes the boss of any map powerful."},
+  {t:"How to keep Waystones in stock",d:"Three Waystones of one tier make one of the next tier at the Forgemaster's Bench. Doryani sells Waystones one tier below your highest cleared map for gold, and restocks when you level up."}
+ ]},
+ {tab:"Which mechanic first",items:null}
+];
+const MECHANICS=[
+ {id:"abyss",name:"Abyss",cat:"Abyss",diff:"easy",diffNote:"One of the easiest to start with on a fresh character.",from:"Start here, after the Fortress.",drops:""},
+ {id:"expedition",name:"Expedition",cat:"Expedition",diff:"disputed",diffNote:"One guide calls it easy to start with, another rates it medium.",from:"After Abyss.",drops:""},
+ {id:"ritual",name:"Ritual",cat:"Ritual",diff:"disputed",diffNote:"One guide calls it easy to start with, another rates it hard.",from:"After Abyss.",drops:""},
+ {id:"breach",name:"Breach",cat:"Breach",diff:"hard",diffNote:"Hits harder. Better once your build has real damage.",from:"When your damage is solid.",drops:""},
+ {id:"delirium",name:"Delirium",cat:"Delirium",diff:"hard",diffNote:"Hits harder. Better once your build has real damage.",from:"When your damage is solid.",drops:""}
+];
+const DIFF_LABEL={easy:"Easy",medium:"Medium",disputed:"Sources disagree",hard:"Hard"};
+function mechanicCard(m){
+  return `<li class="tip"><h3>${esc(m.name)}</h3><p><b>${DIFF_LABEL[m.diff]}.</b> ${esc(m.diffNote)} ${esc(m.from)}${m.drops?" "+esc(m.drops):""}</p></li>`;
+}
+function endgame(){
+  if(state.sec>=ENDGAME_SECTIONS.length) state.sec=0;
+  const sec=ENDGAME_SECTIONS[state.sec];
+  const list=sec.items?sec.items.map(tipHTML).join(""):MECHANICS.map(mechanicCard).join("");
+  return `<div class="head"><h2 class="act">Endgame</h2></div>`+secTabs(ENDGAME_SECTIONS)+`<ul class="tips">${list}</ul>`;
+}
 const TABS=[
  {id:"campaign",label:"Campaign",icon:'<path d="M5 20V5l7 3 7-3v15l-7-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'},
  {id:"scanner",label:"Scanner",icon:'<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v10M9.5 9.5c0-1 1-1.6 2.5-1.6s2.5.6 2.5 1.6-1 1.4-2.5 1.8-2.5.8-2.5 1.8 1 1.6 2.5 1.6 2.5-.6 2.5-1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>'},
@@ -738,8 +767,7 @@ function scanner(){
 })();
 function other(t){
   if(t==="scanner") return scanner();
-  const m={endgame:["Endgame","Atlas, Conquerors of Wraeclast league steps and boss notes will live here.","Nothing added yet."]}[t];
-  return `<div class="head"><h2 class="act">${m[0]}</h2></div><p class="lede">${m[1]}</p><div class="hold"><h3>Nothing here yet</h3><p>${m[2]}</p></div>`;
+  return endgame();
 }
 function render(){
   document.getElementById("main").innerHTML= state.tab==="campaign"?campaign():other(state.tab);
