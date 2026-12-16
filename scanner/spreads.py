@@ -447,7 +447,7 @@ def main():
     have_items = False
     if os.path.exists(sp):
         try:
-            have_items = json.load(open(sp, encoding="utf-8")).get("v") == 6
+            have_items = json.load(open(sp, encoding="utf-8")).get("v") == 7
         except ValueError:
             pass
     if fetched == 0 and have_items:
@@ -484,7 +484,7 @@ def main():
     except Exception as e:  # noqa: BLE001
         print("icons skipped:", e)
     result = {"generatedAt": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-              "league": league, "lastHour": last, "unmapped": unmapped, "ambiguous": ambiguous, "pairs": out_pairs, "items": ditems, "watch": watch, "base": base, "prices": prices, "icons": icons, "v": 6}
+              "league": league, "lastHour": last, "unmapped": unmapped, "ambiguous": ambiguous, "pairs": out_pairs, "items": ditems, "watch": watch, "base": base, "prices": prices, "icons": icons, "v": 7}
     with open(os.path.join(DATA, "spreads.json"), "w", encoding="utf-8") as f:
         json.dump(result, f, separators=(",", ":"))
     with open(path, "w", encoding="utf-8") as f:
