@@ -577,19 +577,19 @@ const GUIDES={
   {tab:"Start",items:[
    {t:"What it is",d:"Abyss shows up as cracks in the ground that spawn monsters. Clear them and a final wave comes out of the pit, with a chance of a chest."},
    {t:"Where you find it",d:"Abysses turn up in your maps. An Abyss tablet adds some to a map you open."},
-   {t:"The quest",d:"The hub is the Well of Souls on the Atlas, east of the Ziggurat Refuge. Its quest opens the Abyss Atlas tree."},
-   {t:"Why start here",d:"Guides rank it among the best mechanics to start with. The monsters drop general currency, plus bones and omens."}
+   {t:"The quest",d:"The hub is the Well of Souls on the Atlas, east of the Ziggurat Refuge. Its quest gives the points for the Abyss Atlas tree."},
+   {t:"A good first mechanic",d:"Guides tell new players to start with it. The monsters drop general currency, plus bones and omens."}
   ]},
   {tab:"How to run it",items:[
    {t:"The Abyssal Depths",d:"After you clear an Abyss, an opening to the Abyssal Depths can appear. It holds more Abyss monsters and ends in chests."},
-   {t:"Pick a faction",d:"There are three: Kurgal, Ulaman and Amanamu. Ulaman gives more currency chests and more currency from kills."},
+   {t:"Three factions",d:"Kurgal, Ulaman and Amanamu. Ulaman gives more currency chests and more currency from kills."},
    {t:"Amanamu rares",d:"An Amanamu rare can carry a smoke cloud. Kill it outside the cloud for the better omens, like Omen of Light and Omen of Abyssal Echoes."},
    {t:"Rogue Exiles",d:"A Rogue Exile that spawns next to an Abyss comes back as a Lichborn version and drops Heart of the Well."}
   ]},
   {tab:"Rewards",items:[
    {t:"Currency",d:"Abyss monsters drop general currency."},
    {t:"Bones",d:"A bone adds a hidden Desecrated modifier to an item. You reveal it at the Well of Souls."},
-   {t:"Omens",d:"Abyss rares drop omens, which steer what a desecration gives you."}
+   {t:"Omens",d:"Abyss rares drop omens."}
   ],rewards:{title:"Priced items from Abyss",cats:["Abyss"],names:["Omen of Light","Omen of Abyssal Echoes","Omen of Sinistral Necromancy","Omen of Dextral Necromancy","Omen of Putrefaction","Omen of the Liege","Omen of the Blackblooded","Omen of the Sovereign","Kulemak's Invitation"]}},
   {tab:"Boss and Atlas",items:[
    {t:"Tasgul and Vandroth",d:"Some Depths end with a boss: Tasgul in the Lightless Void, Vandroth in the Dark Domain. Both drop Kulemak's Invitation."},
@@ -614,13 +614,13 @@ function guideTable(spec){
   if(EG_CATS===undefined)return "";
   const rows=guideRewards(EG_CATS,spec);
   if(!rows.length)return `<div class="tip"><h3>${esc(spec.title)}</h3><p>No prices right now.</p></div>`;
-  return `<div class="tip"><h3>${esc(spec.title)}</h3><ul class="rw">`+rows.map(r=>`<li><span><b>${esc(r.name)}</b><small>${egN(r.vol)} Divine an hour traded</small></span><span class="pr">${egPrice(r.price)}</span></li>`).join("")+`</ul></div>`;
+  return `<div class="tip"><h3>${esc(spec.title)}</h3><ul class="rw">`+rows.map(r=>`<li><span><b>${esc(r.name)}</b><small>${egN(r.vol)} Divine traded an hour</small></span><span class="pr">${egPrice(r.price)}</span></li>`).join("")+`</ul></div>`;
 }
 function guidePage(){
   const g=GUIDES[state.guide];
   if(state.gsec>=g.sections.length) state.gsec=0;
   const sec=g.sections[state.gsec];
-  return `<button type="button" class="back" data-back>Back to Which mechanic first</button><div class="head"><h2 class="act">${esc(g.title)}</h2></div>`+secTabs(g.sections,state.gsec,"gsec")+`<ul class="tips">${sec.items.map(tipHTML).join("")}</ul>`+(sec.rewards?`<div style="margin-top:14px">${guideTable(sec.rewards)}</div>`:"");
+  return `<button type="button" class="back" data-back>Back to mechanics</button><div class="head"><h2 class="act">${esc(g.title)}</h2></div>`+secTabs(g.sections,state.gsec,"gsec")+`<ul class="tips">${sec.items.map(tipHTML).join("")}</ul>`+(sec.rewards?`<div style="margin-top:14px">${guideTable(sec.rewards)}</div>`:"");
 }
 const TABS=[
  {id:"campaign",label:"Campaign",icon:'<path d="M5 20V5l7 3 7-3v15l-7-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'},
