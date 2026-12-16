@@ -554,7 +554,7 @@ async function loadEndgamePrices(){
 const egN=n=>Math.round(n).toLocaleString("en"), egP=p=>p>=10?p.toFixed(1):p>=1?p.toFixed(2):p.toPrecision(2);
 function mechanicCard(m){
   let r="";
-  if(EG_CATS!==undefined) r=m.stats?` Traded: ${egN(m.stats.total)} Divine an hour. Most traded drop: ${esc(m.stats.top.name)} at ${egP(m.stats.top.price)} Divine.`:" No price.";
+  if(EG_CATS!==undefined) r=m.stats?` Traded: ${egN(m.stats.total)} Divine an hour. Most traded in its category: ${esc(m.stats.top.name)} at ${egP(m.stats.top.price)} Divine.`:" No price.";
   return `<li class="tip"><h3>${esc(m.name)}</h3><p><b>${DIFF_LABEL[m.diff]}.</b> ${[m.diffNote,m.from,m.drops].filter(Boolean).map(esc).join(" ")}${r}</p></li>`;
 }
 function endgame(){
