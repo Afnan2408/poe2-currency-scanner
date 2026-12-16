@@ -97,8 +97,9 @@ h2.act{font:italic 400 34px/1.1 var(--display);margin:0;text-wrap:balance}
 .fade::after{content:"";position:absolute;right:-16px;top:0;bottom:14px;width:28px;pointer-events:none;background:linear-gradient(90deg,transparent,var(--bg))}
 .bsticky{position:sticky;top:0;z-index:5;background:var(--bg);margin:0 -16px 10px;padding:6px 16px 8px;border-bottom:1px solid var(--line)}
 .bsticky .subtabs{margin:0 -16px 6px}
-.jump{display:flex;gap:6px}
-.jump button{flex:1;min-height:40px;border-radius:2px;background:transparent;border:1px solid var(--line);color:var(--muted);font:700 16px var(--body);cursor:pointer}
+.jump{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.jump::-webkit-scrollbar{display:none}
+.jump button{flex:1 0 auto;padding:0 12px;min-height:40px;border-radius:2px;background:transparent;border:1px solid var(--line);color:var(--muted);font:700 16px var(--body);cursor:pointer}
 .attr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 4px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:2px;color:var(--muted);font-size:16px}
 .attr b{padding:1px 8px;border:1px solid var(--line);border-radius:2px;color:var(--text)}
 .sech{font:700 15px var(--body);color:var(--gold);margin:22px 0 8px;letter-spacing:.04em;scroll-margin-top:116px}
@@ -629,6 +630,13 @@ const GUIDES={
    ]},
    {id:"farm-map",label:"Map",title:"Which map",items:[
     {t:"City maps",d:"City maps take a fourth tablet, so they carry the most Abyss modifiers. Any other map works too, with fewer tablets."}
+   ]},
+   {id:"farm-adv",label:"Advanced",title:"Advanced setup",items:[
+    {t:"Before you try it",d:"This is the high-investment omen and currency farm. It is rated Extreme for difficulty and very high for cost, and it needs a finished Abyss Atlas tree and strong gear, with around 100% item rarity. Do the setups above first."},
+    {t:"Waystone",d:"Tier 15, rolled to six modifiers with Exalted Orbs and then corrupted with a Vaal Orb. Look for a high monster rarity roll. Do not use Greater Exalted Orbs to craft it."},
+    {t:"Tablets",d:"Run Unforeseen Consequences plus three different tablets. Its own roll does not matter. Put Map has 2 Additional Random Modifiers and increased number of rare monsters on the others. Good extras, in order: monster effectiveness, monster rarity, item rarity, pack size. Never run two of the same tablet, and none of the others should be an Abyss tablet."},
+    {t:"Atlas and Master",d:"Take Vile Treasures on Omens and Balance of Power on Amanamu. Use Hilda as your Master: Ancient Inscriptions adds 8% tablet effect for each tablet type, and Breeding Season adds rare monsters and more modifiers on them."},
+    {t:"Map",d:"City maps, because they give the fourth tablet slot. The fourth slot costs 25% tablet effect, and Hilda's node wins most of that back. Full-clear each map so you find every Abyss, and kill Amanamu's Void rares outside their cloud."}
    ]}
   ]},
   {tab:"Rewards",items:[
