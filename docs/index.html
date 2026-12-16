@@ -3818,6 +3818,7 @@ function scanner(){
       let best=null;
       for(const b of ms)for(const s of ms){
         if(b===s)continue;
+        if(b!==h&&s!==h)continue;   // at most 3 trades: a 4th step costs extra gold, so one side stays in the home currency
         if(r.dg&&!(r.ex&&r.ex[b]&&r.ex[s]))continue;
         const s1=hop(h,b,A); if(!s1)continue;
         const rb=r.dg?r.ex[b][0]:r.mk[b][0]*C.pd[b], rs=r.dg?r.ex[s][1]:r.mk[s][0]*C.pd[s];   // digest items: pay the worse buy price, receive the worse sell price if(!(rb>0&&rs>0))continue;
