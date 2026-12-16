@@ -3853,7 +3853,8 @@ function scanner(){
       let best=null;
       for(const b of ms)for(const s of ms){
         if(b===s)continue;
-        if(b!==h&&s!==h)continue;   // at most 3 trades: a 4th step costs extra gold, so one side stays in the home currency
+        if(h==="divine"){ if(b!==h&&s!==h)continue }   // at most 3 trades: a 4th step costs extra gold, so one side stays in the home currency
+        else if(b!==h||s!=="divine")continue;           // holding Chaos or Exalted: buy the item with it, sell the item for Divine, sell the Divine back
         if(!(r.ex&&r.ex[b]&&r.ex[s]&&r.ps&&r.ps.includes(b+">"+s)))continue;   // only gaps that held in most of the last 6 hours
         const s1=hop(h,b,A); if(!s1)continue;
         const rb=r.ex[b][0], rs=r.ex[s][1];   // pay the worse buy price, receive the worse sell price
@@ -3906,7 +3907,7 @@ function scanner(){
     };
     const gap=o=>`<div class="sc-gr">${ico(o.r.id)}<div><span class="nm">${e2(o.r.name)}</span><p>Buy <b>${fw(o.n)}</b> for <b>${fw(o.pay)}</b> ${N}. Sell them for <b>${fw(o.got)}</b> ${MK[o.s]}, worth about <b>${fw(o.worth)}</b> ${N} at the average Divine price.</p><p class="sm">${o.cap<A?"Fits about "+fw(o.cap)+" "+N+" an hour. ":""}${num(o.v)} Div / hr. Test with a small amount first.</p></div><b class="gp">${pct(o.m,true)}</b></div>`;
     const ord=o=>`<div class="sc-gr">${ico(o.w.id)}<div><span class="nm">${e2(o.w.name)}</span><p>Buy order: <b>${fw(o.pay)}</b> ${N} for <b>${fw(o.n)}</b> ${e2(o.w.name)}. Sell order: <b>${fw(o.n)}</b> ${e2(o.w.name)} for <b>${fw(o.got)}</b> ${N}.</p><p class="sm">${fw(o.w.vol)} traded an hour. ${fastOn()?"The hourly average was at or below your buy price and at or above your sell price in at least 3 of the last "+o.w.seen+" hours":"Hourly average price ranged "+num(o.lo)+" to "+num(o.hi)+" "+N+" each over "+o.w.seen+" hours"}. ${o.cap<A?"Fits about "+fw(o.cap)+" "+N+" an hour. ":""}${fastOn()?"Thin margin, busy market. Both prices were reached repeatedly, so it should fill sooner, but the price can still move.":"Takes hours to fill and the price can move."}</p></div><b class="gp">${pct(o.m,true)}</b></div>`;
-    el.innerHTML=`<h4 class="sc-sub">Buy an item, sell it for another currency</h4>`+(gaps.length?gaps.map(card).join(""):`<p class="sc-age">No item gap starts from your ${fw(A)} ${N} right now.</p>`)
+    el.innerHTML=`<h4 class="sc-sub">${H.c==="divine"?"Buy an item, sell it for another currency":"Buy an item, sell it for Divine, sell the Divine back"}</h4>`+(gaps.length?gaps.map(card).join(""):`<p class="sc-age">No item gap starts from your ${fw(A)} ${N} right now.</p>`)
       +`<h4 class="sc-sub">Between Divine, Exalted and Chaos</h4>`+gxLines(C)+(base.length?base.map(card).join(""):`<p class="sc-age">No trade grows your ${fw(A)} ${N} right now.</p>`)
       +`<h4 class="sc-sub">Flips</h4><label class="sc-fast"><input id="sc-hf" type="checkbox"${fastOn()?" checked":""}><span>Fast fills only <small>busy markets, prices reached often</small></span></label>`+(ords.length?ords.map(ord).join("")+`<p class="sc-age">These come from hourly average prices, not the live book. Check the exchange in game before you place them.</p>`:`<p class="sc-age">No price swing worth an order for your ${fw(A)} ${N} right now.${fastOn()?" Turn off Fast fills to see slower orders with bigger margins.":""}</p>`)+age;
     const hf=g("sc-hf"); if(hf)hf.onchange=e=>{H.f=e.target.checked;saveH();plan()};
