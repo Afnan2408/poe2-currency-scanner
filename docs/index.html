@@ -204,6 +204,7 @@ li.tip[id]{scroll-margin-top:64px}
 .sc-fl span{display:block;font-size:14px;color:var(--muted)}
 .sc-fl select{width:100%;min-height:32px;background:transparent;color:var(--text);border:0;font:700 17px var(--body);padding:0}
 .sc-fl select:focus-visible{outline:2px solid var(--lapis);outline-offset:3px}
+.sc-gx{list-style:none;margin:0 0 6px;padding:0}.sc-gx li{padding:3px 0}.sc-gx span{color:var(--muted)}
 .sc-tri{border:1px solid var(--gold);border-radius:2px;padding:10px 12px;margin:0 0 14px;background:var(--surface)}
 .sc-tri.thin{border-color:var(--line)}
 .sc-tri .k{font-size:15px;color:var(--muted)}
@@ -3792,8 +3793,15 @@ function scanner(){
   const BASES=["divine","exalted","chaos"];
   let H={c:"exalted",a:""}; try{Object.assign(H,JSON.parse(localStorage.getItem("sc-h")||"{}"))}catch(e){}
   const saveH=()=>{try{localStorage.setItem("sc-h",JSON.stringify(H))}catch(e){}};
+  // Divine/Exalted/Chaos rates from GGG's hourly digest (exact volume averages), or null to use poe.ninja
+  function gxOf(){
+    if(!(SP&&SP.base&&SP.league===D.league&&SP.lastHour&&Date.now()/1000-(SP.lastHour+3600)<10800))return null;
+    const b=SP.base; return b["chaos|divine"]&&b["chaos|exalted"]&&b["divine|exalted"]?b:null;
+  }
+  const gxKey=(x,y)=>x<y?x+"|"+y:y+"|"+x;
   function conv(X,Y,C){
     if(X===Y)return{q:1,v:Infinity};
+    const gg=C.gx&&C.gx[gxKey(X,Y)]; if(gg)return{q:X<Y?1/gg.r:gg.r,v:gg.vol};
     const a=C.bi[X]&&C.bi[X].mk[Y]; if(a)return{q:a[0]*C.pd[Y],v:a[1]};
     const b=C.bi[Y]&&C.bi[Y].mk[X]; if(b&&b[0]>0)return{q:1/(b[0]*C.pd[X]),v:b[1]};
     return null;
@@ -3811,6 +3819,10 @@ function scanner(){
     for(const [a,b] of [[oth[0],oth[1]],[oth[1],oth[0]]]){
       const s1=hop(h,a,A); if(!s1)continue; const s2=hop(a,b,s1.got); if(!s2)continue; const s3=hop(b,h,s2.got); if(!s3)continue;
       const end=(A-s1.used)+s3.got, vol=Math.min(s1.v,s2.v,s3.v);
+      if(C.gx){   // a loop only counts if it beats the largest hourly swing on any of its three pairs
+        const rg=Math.max(...[[h,a],[a,b],[b,h]].map(([x,y])=>{const q=C.gx[gxKey(x,y)];return q?q.hi/q.lo-1:0}));
+        if(end/A-1<=rg)continue;
+      }
       out.push({id:"loop-"+a+b,ret:end/A,cap:0.1*vol/vh,end,steps:[[h,s1.used,a,s1.got],[a,s2.used,b,s2.got],[b,s3.used,h,s3.got]]});
     }
     for(const r of XI){
@@ -3835,6 +3847,15 @@ function scanner(){
     return out;
   }
   function itName(id){if(!IT)return null;for(const k in IT.cats){const r=IT.cats[k].find(x=>x.id===id);if(r)return r.name}return null}
+  function gxLines(C){
+    if(!C.gx)return "";
+    const f=x=>x>=100?Math.round(x).toLocaleString():x>=10?x.toFixed(1):x.toFixed(2), nm={divine:"Divine",exalted:"Exalted",chaos:"Chaos"};
+    const row=(x,y)=>{const q=C.gx[gxKey(x,y)], inv=x<y;   // show "1 x = ? y"
+      const m=inv?1/q.r:q.r, a=inv?1/q.hi:q.lo, b=inv?1/q.lo:q.hi;
+      return `<li>1 ${nm[x]} = <b>${f(m)}</b> ${nm[y]} <span>(${f(a)} to ${f(b)})</span></li>`};
+    const t=new Date((SP.lastHour+3600)*1000).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"});
+    return `<ul class="sc-gx">${row("divine","exalted")}${row("divine","chaos")}${row("chaos","exalted")}</ul><p class="sc-age">GGG hourly averages for the hour ending ${t}, with the range over the last 6 hours. The live offer can sit outside this range.</p>`;
+  }
   function both(){plan()}
   function stepHTML(i,fi,fa,ti,ta,item){
     const nm=id=>item&&id===item.id?item.name:MK[id];const f=(id,a)=>Math.round(a).toLocaleString();
@@ -3844,7 +3865,7 @@ function scanner(){
     const el=g("sc-plan"); if(!el||!D)return;
     const A=Math.floor(parseFloat(String(H.a).replace(/,/g,""))); const ageM=(Date.now()-new Date(D.generatedAt))/60000;
     if(!(A>0)){el.innerHTML=`<p class="sc-age">Enter how many you hold and the best trades appear here.</p>`;return}
-    const C={pd:{divine:1,exalted:D.rates.exalted,chaos:D.rates.chaos},bi:{}}; D.items.forEach(r=>{if(r.id==="exalted"||r.id==="chaos")C.bi[r.id]=r});
+    const C={pd:{divine:1,exalted:D.rates.exalted,chaos:D.rates.chaos},bi:{},gx:gxOf()}; D.items.forEach(r=>{if(r.id==="exalted"||r.id==="chaos")C.bi[r.id]=r});
     const dgOk=SP&&SP.items&&SP.league===D.league; const dgIds=new Set(dgOk?SP.items.map(r=>r.id):[]), seen=new Set(D.items.map(r=>r.id)); XI=D.items.concat(dgOk?SP.items.map(r=>Object.assign({dg:true},r)):[],(DT?DT.items:[]).filter(r=>!dgIds.has(r.id)&&!seen.has(r.id)));
     const rs=routes(H.c,A,C).filter(o=>o.ret>1&&o.cap>0&&isFinite(o.ret));
     rs.sort((x,y)=>((x.ret>1.15)-(y.ret>1.15))||(Math.min(A,y.cap)*(y.ret-1)-Math.min(A,x.cap)*(x.ret-1)));
@@ -3860,7 +3881,7 @@ function scanner(){
     const gap=o=>`<div class="sc-gr">${ico(o.r.id)}<div><span class="nm">${e2(o.r.name)}</span><p>Buy <b>${fw(o.n)}</b> for <b>${fw(o.pay)}</b> ${N}. Sell them for <b>${fw(o.got)}</b> ${MK[o.s]}, worth about <b>${fw(o.worth)}</b> ${N} at the average Divine price.</p><p class="sm">${o.cap<A?"Fits about "+fw(o.cap)+" "+N+" an hour. ":""}${num(o.v)} Div / hr. Test with a small amount first.</p></div><b class="gp">${pct(o.m,true)}</b></div>`;
     const ord=o=>`<div class="sc-gr">${ico(o.w.id)}<div><span class="nm">${e2(o.w.name)}</span><p>Buy order: <b>${fw(o.pay)}</b> ${N} for <b>${fw(o.n)}</b> ${e2(o.w.name)}. Sell order: <b>${fw(o.n)}</b> ${e2(o.w.name)} for <b>${fw(o.got)}</b> ${N}.</p><p class="sm">${fw(o.w.vol)} traded an hour. Hourly average price ranged ${num(o.w.lo)} to ${num(o.w.hi)} ${N} each over ${o.w.seen} hours. ${o.cap<A?"Fits about "+fw(o.cap)+" "+N+" an hour. ":""}Takes hours to fill and the price can move.</p></div><b class="gp">${pct(o.m,true)}</b></div>`;
     el.innerHTML=`<h4 class="sc-sub">Buy an item, sell it for another currency</h4>`+(gaps.length?gaps.map(card).join(""):`<p class="sc-age">No item gap starts from your ${fw(A)} ${N} right now.</p>`)
-      +(base.length?`<h4 class="sc-sub">Between Divine, Exalted and Chaos</h4>`+base.map(card).join(""):`<h4 class="sc-sub">Between Divine, Exalted and Chaos</h4><p class="sc-age">No trade grows your ${fw(A)} ${N} right now.</p>`)
+      +`<h4 class="sc-sub">Between Divine, Exalted and Chaos</h4>`+gxLines(C)+(base.length?base.map(card).join(""):`<p class="sc-age">No trade grows your ${fw(A)} ${N} right now.</p>`)
       +`<h4 class="sc-sub">Orders to check in game</h4>`+(ords.length?ords.map(ord).join("")+`<p class="sc-age">These come from hourly average prices, not the live book. Check the exchange in game before you place them.</p>`:`<p class="sc-age">No price swing worth an order for your ${fw(A)} ${N} right now.</p>`)+age;
   }
   function draw(){
@@ -3870,9 +3891,13 @@ function scanner(){
     if(F.c!=="Currency"&&IT&&IT.cats&&IT.cats[F.c]){ drawItems(); return }
     const items=D.items.filter(r=>r.id!=="exalted"&&r.id!=="chaos"&&r.gap!=null&&r.effVol>=F.v&&r.gap*100>=F.g);
     const key={gap:r=>-r.gap,vol:r=>-r.effVol,chg:r=>-(r.chg7==null?-9:r.chg7)}[F.s]; items.sort((a,b)=>key(a)-key(b));
-    const t=D.triangle;
+    let t=D.triangle; const gx=gxOf(); let gate=false;
+    if(gx){   // same loop, priced from GGG's hourly averages and shown only when it beats the price swings
+      const f=gx["chaos|exalted"].r/(gx["divine|exalted"].r*gx["chaos|divine"].r), rg=Math.max(...Object.values(gx).map(q=>q.hi/q.lo-1)), up=f>=1, gain=up?f-1:1/f-1;
+      t={route:up?"Divine > Exalted > Chaos > Divine":"Divine > Chaos > Exalted > Divine",gain,effVol:Math.min(...Object.values(gx).map(q=>q.vol))}; gate=gain<=rg;
+    }
     if(t){const ids=t.route.split(" > ").map(x=>x.toLowerCase()),thin=t.effVol<F.v;
-      g("sc-tri").innerHTML=`<div class="sc-tri${thin?" thin":""}"><div class="k">Base currencies loop${thin?" (thin market)":""}</div><div class="sc-loop"><span class="sc-chain">${ids.map((c,i)=>(i?"<i>›</i>":"")+ico(c,30)).join("")}</span><span class="sc-gain">${pct(t.gain,true)}</span></div><div class="k">Thinnest leg trades ${num(t.effVol)} Div / hr</div></div>`;
+      g("sc-tri").innerHTML=`<div class="sc-tri${thin?" thin":""}"><div class="k">Base currencies loop${thin?" (thin market)":""}</div><div class="sc-loop"><span class="sc-chain">${ids.map((c,i)=>(i?"<i>›</i>":"")+ico(c,30)).join("")}</span><span class="sc-gain">${gate?"within swings":pct(t.gain,true)}</span></div><div class="k">${gate?"No gain beyond the hourly price swings. ":""}Thinnest leg trades ${num(t.effVol)} Div / hr</div></div>`;
     } else g("sc-tri").innerHTML="";
     g("sc-cnt").textContent=items.length+(items.length===1?" signal matches":" signals match")+" your filters";
     g("sc-list").innerHTML=items.length?items.map(rowHTML).join(""):`<div class="sc-empty"><b>No signals match</b>Lower the minimum volume or gap to see more.<br><button type="button" id="sc-rs">Reset filters</button></div>`;
