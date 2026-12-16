@@ -529,13 +529,37 @@ const MECHANICS=[
  {id:"delirium",name:"Delirium",cat:"Delirium",diff:"hard",diffNote:"Hits harder. Better once your build has real damage.",from:"When your damage is solid.",drops:""}
 ];
 const DIFF_LABEL={easy:"Easy",medium:"Medium",disputed:"Sources disagree",hard:"Hard"};
+let EG_CATS;
+function rewardStats(cats,cat){
+  const r=cats&&cats[cat]; if(!r||!r.length)return null;
+  let total=0, top=r[0]; for(const x of r){total+=x.vol; if(x.vol>top.vol)top=x}
+  return {total,top:{name:top.name,price:top.price,vol:top.vol}};
+}
+function orderMechanics(list){
+  const rank={easy:0,medium:1,disputed:2,hard:3};
+  return list.map((m,i)=>({m,i})).sort((a,b)=>{
+    const d=rank[a.m.diff]-rank[b.m.diff]; if(d)return d;
+    const x=a.m.stats?a.m.stats.total:-1, y=b.m.stats?b.m.stats.total:-1; return (y-x)||(a.i-b.i);
+  }).map(o=>o.m);
+}
+async function loadEndgamePrices(){
+  try{
+    const q="?t="+Math.floor(Date.now()/600000);
+    const [a,b]=await Promise.all([fetch("data/latest.json"+q).then(r=>r.ok?r.json():null),fetch("data/items.json"+q).then(r=>r.ok?r.json():null)]);
+    return a&&b&&a.league===b.league&&b.cats?b.cats:null;
+  }catch(e){return null}
+}
+const egN=n=>Math.round(n).toLocaleString("en"), egP=p=>p>=10?p.toFixed(1):p>=1?p.toFixed(2):p.toPrecision(2);
 function mechanicCard(m){
-  return `<li class="tip"><h3>${esc(m.name)}</h3><p><b>${DIFF_LABEL[m.diff]}.</b> ${esc(m.diffNote)} ${esc(m.from)}${m.drops?" "+esc(m.drops):""}</p></li>`;
+  let r="";
+  if(EG_CATS!==undefined) r=m.stats?` Traded: ${egN(m.stats.total)} Divine an hour. Most traded drop: ${esc(m.stats.top.name)} at ${egP(m.stats.top.price)} Divine.`:" No price.";
+  return `<li class="tip"><h3>${esc(m.name)}</h3><p><b>${DIFF_LABEL[m.diff]}.</b> ${esc(m.diffNote)} ${esc(m.from)}${m.drops?" "+esc(m.drops):""}${r}</p></li>`;
 }
 function endgame(){
   if(state.sec>=ENDGAME_SECTIONS.length) state.sec=0;
+  if(EG_CATS===undefined&&!endgame.busy){endgame.busy=true; loadEndgamePrices().then(c=>{EG_CATS=c; endgame.busy=false; if(state.tab==="endgame")render()})}
   const sec=ENDGAME_SECTIONS[state.sec];
-  const list=sec.items?sec.items.map(tipHTML).join(""):MECHANICS.map(mechanicCard).join("");
+  const list=sec.items?sec.items.map(tipHTML).join(""):orderMechanics(MECHANICS.map(m=>Object.assign({},m,{stats:rewardStats(EG_CATS,m.cat)}))).map(mechanicCard).join("");
   return `<div class="head"><h2 class="act">Endgame</h2></div>`+secTabs(ENDGAME_SECTIONS)+`<ul class="tips">${list}</ul>`;
 }
 const TABS=[
