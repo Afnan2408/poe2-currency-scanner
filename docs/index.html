@@ -3761,7 +3761,7 @@ function scanner(){
   <p class="sc-note">Gaps use average market prices, so they are signals, not guaranteed profit.</p>`;
 }
 (function(){
-  const MK={divine:"Divine",exalted:"Exalted",chaos:"Chaos"}, VOLS=[0,1,2,5,10,25,50,100], GAPS=[0,5,10,25,50,100], SORTS={gap:"Gap",vol:"Volume",chg:"7 day change"};
+  const MK={divine:"Divine",exalted:"Exalted",chaos:"Chaos"}, VOLS=[0,1,2,5,10,25,50,100], GAPS=[0,5,10,25,50,100], SORTS={gap:"Gap",vol:"Volume"};
   let F={v:5,g:10,s:"gap",c:"Currency"}; try{Object.assign(F,JSON.parse(localStorage.getItem("sc-f")||"{}"))}catch(e){}
   let D=null,S=null,SP=null,IT=null,DT=null,open=null,last=0;
   const g=id=>document.getElementById(id), e2=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -3784,11 +3784,25 @@ function scanner(){
     g("sc-fv").onchange=e=>{F.v=+e.target.value;save();draw()}; g("sc-fg").onchange=e=>{F.g=+e.target.value;save();draw()}; g("sc-fs").onchange=e=>{F.s=e.target.value;save();draw()};
     g("sc-list").onclick=e=>{const row=e.target.closest(".sc-row");if(!row||!e.target.closest("button"))return;open=open===row.dataset.id?null:row.dataset.id;draw();const b=document.querySelector(`.sc-row[data-id="${CSS.escape(row.dataset.id)}"]>button`);if(b)b.focus()};
   }
+  // Market gaps from GGG's hourly digest: pay the highest hourly average in the last 6 hours, receive the lowest
+  function ggRows(){
+    if(!(SP&&SP.items&&SP.league===D.league))return [];
+    const gx=gxOf(), pdv=c=>c==="divine"?1:gx?(c==="exalted"?1/gx["divine|exalted"].r:gx["chaos|divine"].r):D.rates[c], out=[];
+    for(const r of SP.items){
+      const ks=Object.keys(r.ex||{}).filter(c=>r.mk[c]); let best=null;
+      for(const b of ks)for(const s2 of ks){
+        if(b===s2)continue; const rb=r.ex[b][0]/pdv(b), rs=r.ex[s2][1]/pdv(s2); if(!(rb>0&&rs>0))continue;
+        const gap=rs/rb-1; if(!best||gap>best.gap)best={buy:b,sell:s2,gap,effVol:Math.min(r.mk[b][1],r.mk[s2][1])};
+      }
+      if(best)out.push(Object.assign({},r,best,{pdv:Object.fromEntries(ks.map(c=>[c,pdv(c)]))}));
+    }
+    return out;
+  }
   function rowHTML(r){
-    const m=Object.entries(r.mk).sort((a,b)=>a[1][0]-b[1][0]), chg=r.chg7==null?"":" · 7 d "+pct(r.chg7,true);
-    const tb=m.map(([c,[p,v]])=>`<tr><td>${ico(c,22)}<span class="${c==r.buy?"lo":c==r.sell?"hi":""}">${MK[c]}${c==r.buy?" (cheapest)":c==r.sell?" (dearest)":""}</span></td><td>${num(p)}</td><td>${num(v)}</td></tr>`).join("");
-    return `<div class="sc-row${open===r.id?" on":""}" data-id="${e2(r.id)}"><button type="button" aria-expanded="${open===r.id}">${ico(r.id)}<span><b>${e2(r.name)}</b><small>Buy with ${MK[r.buy]}, sell for ${MK[r.sell]}</small><small>${num(r.effVol)} Div / hr${chg}</small></span><span class="sc-gp">${pct(r.gap,true)}</span></button>
-    <div class="sc-det"><table><tr><th>Market</th><th>Price in Divine</th><th>Div / hr</th></tr>${tb}</table><p>Gap is the dearest market price over the cheapest. Volume shown is the thinner of those two markets.</p></div></div>`;
+    const m=Object.keys(r.ex).filter(c=>r.mk[c]).sort((a,b)=>r.ex[a][0]/r.pdv[a]-r.ex[b][0]/r.pdv[b]);
+    const tb=m.map(c=>`<tr><td>${ico(c,22)}<span class="${c==r.buy?"lo":c==r.sell?"hi":""}">${MK[c]}${c==r.buy?" (buy here)":c==r.sell?" (sell here)":""}</span></td><td>${num(r.ex[c][0]/r.pdv[c])}</td><td>${num(r.ex[c][1]/r.pdv[c])}</td><td>${num(r.mk[c][1])}</td></tr>`).join("");
+    return `<div class="sc-row${open===r.id?" on":""}" data-id="${e2(r.id)}"><button type="button" aria-expanded="${open===r.id}">${ico(r.id)}<span><b>${e2(r.name)}</b><small>Buy with ${MK[r.buy]}, sell for ${MK[r.sell]}</small><small>${num(r.effVol)} Div / hr</small></span><span class="sc-gp">${pct(r.gap,true)}</span></button>
+    <div class="sc-det"><table><tr><th>Market</th><th>Pay (Divine)</th><th>Receive (Divine)</th><th>Div / hr</th></tr>${tb}</table><p>From GGG hourly averages. You pay the highest average of the last 6 hours and receive the lowest. Volume shown is the thinner of the two markets.</p></div></div>`;
   }
   const BASES=["divine","exalted","chaos"];
   let H={c:"exalted",a:""}; try{Object.assign(H,JSON.parse(localStorage.getItem("sc-h")||"{}"))}catch(e){}
@@ -3889,8 +3903,8 @@ function scanner(){
     if(!D)return;
     both();
     if(F.c!=="Currency"&&IT&&IT.cats&&IT.cats[F.c]){ drawItems(); return }
-    const items=D.items.filter(r=>r.id!=="exalted"&&r.id!=="chaos"&&r.gap!=null&&r.effVol>=F.v&&r.gap*100>=F.g);
-    const key={gap:r=>-r.gap,vol:r=>-r.effVol,chg:r=>-(r.chg7==null?-9:r.chg7)}[F.s]; items.sort((a,b)=>key(a)-key(b));
+    const items=ggRows().filter(r=>r.gap>0&&r.effVol>=F.v&&r.gap*100>=F.g);
+    const key={gap:r=>-r.gap,vol:r=>-r.effVol}[F.s]; items.sort((a,b)=>key(a)-key(b));
     let t=D.triangle; const gx=gxOf(); let gate=false;
     if(gx){   // same loop, priced from GGG's hourly averages and shown only when it beats the price swings
       const f=gx["chaos|exalted"].r/(gx["divine|exalted"].r*gx["chaos|divine"].r), rg=Math.max(...Object.values(gx).map(q=>q.hi/q.lo-1)), up=f>=1, gain=up?f-1:1/f-1;
@@ -3900,7 +3914,7 @@ function scanner(){
       g("sc-tri").innerHTML=`<div class="sc-tri${thin?" thin":""}"><div class="k">Base currencies loop${thin?" (thin market)":""}</div><div class="sc-loop"><span class="sc-chain">${ids.map((c,i)=>(i?"<i>›</i>":"")+ico(c,30)).join("")}</span><span class="sc-gain">${gate?"within swings":pct(t.gain,true)}</span></div><div class="k">${gate?"No gain beyond the hourly price swings. ":""}Thinnest leg trades ${num(t.effVol)} Div / hr</div></div>`;
     } else g("sc-tri").innerHTML="";
     g("sc-cnt").textContent=items.length+(items.length===1?" signal matches":" signals match")+" your filters";
-    g("sc-list").innerHTML=items.length?items.map(rowHTML).join(""):`<div class="sc-empty"><b>No signals match</b>Lower the minimum volume or gap to see more.<br><button type="button" id="sc-rs">Reset filters</button></div>`;
+    g("sc-list").innerHTML=items.length?items.map(rowHTML).join(""):`<div class="sc-empty"><b>No signals match</b>${SP&&SP.items&&SP.league===D.league?"Lower the minimum volume or gap to see more.":"GGG prices are not available right now."}<br><button type="button" id="sc-rs">Reset filters</button></div>`;
     const rs=g("sc-rs"); if(rs) rs.onclick=()=>{F={v:5,g:10,s:"gap"};save();setup();draw()};
   }
   function orderRows(A){
@@ -3934,8 +3948,8 @@ function scanner(){
     const rows=IT.cats[F.c].filter(r=>r.vol>=F.v);
     const key={vol:r=>-r.vol,chg:r=>-(r.chg7==null?-9:r.chg7),price:r=>-r.price}[F.s]; rows.sort((a,b)=>key(a)-key(b));
     const price=p=>{const x=p*D.rates.exalted; if(p>=0.1)return num(p)+" Divine"; if(x>=0.5)return num(x)+" Exalted"; return num(p*D.rates.chaos)+" Chaos"};
-    const dm={}; (DT?DT.items:[]).forEach(r=>{dm[r.id]=r.mk});
-    const gap=r=>{const m=dm[r.id]; if(!m)return ""; const k=Object.keys(m).filter(x=>MK[x]&&m[x][0]>0); if(k.length<2)return ""; k.sort((x,y)=>m[x][0]-m[y][0]); const lo=k[0],hi=k[k.length-1], pc=m[hi][0]/m[lo][0]-1; if(pc<0.03||pc>0.15)return ""; return `<small class="gl">Buy with ${MK[lo]}, sell for ${MK[hi]} <b>${pct(pc,true)}</b></small>`};
+    const gm={}; ggRows().forEach(x=>{gm[x.id]=x});
+    const gap=r=>{const x=gm[r.id]; if(!x||x.gap<0.03)return ""; return `<small class="gl">Buy with ${MK[x.buy]}, sell for ${MK[x.sell]} <b>${pct(x.gap,true)}</b></small>`};
     g("sc-tri").innerHTML="";
     g("sc-cnt").textContent=rows.length+(rows.length===1?" item matches":" items match")+" your filters";
     g("sc-list").innerHTML=rows.length?rows.map(r=>`<div class="sc-row it">${ico(r.id)}<span><b>${e2(r.name)}</b><small>${num(r.vol)} Div / hr${r.chg7==null?"":" · 7 d "+pct(r.chg7,true)}</small>${gap(r)}</span><span class="sc-gp">${price(r.price)}</span></div>`).join(""):`<div class="sc-empty"><b>No items match</b>Lower the minimum volume to see more.</div>`;
