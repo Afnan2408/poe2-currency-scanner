@@ -3866,7 +3866,7 @@ function scanner(){
     const A=Math.floor(parseFloat(String(H.a).replace(/,/g,""))); const ageM=(Date.now()-new Date(D.generatedAt))/60000;
     if(!(A>0)){el.innerHTML=`<p class="sc-age">Enter how many you hold and the best trades appear here.</p>`;return}
     const C={pd:{divine:1,exalted:D.rates.exalted,chaos:D.rates.chaos},bi:{},gx:gxOf()}; D.items.forEach(r=>{if(r.id==="exalted"||r.id==="chaos")C.bi[r.id]=r});
-    const dgOk=SP&&SP.items&&SP.league===D.league; const dgIds=new Set(dgOk?SP.items.map(r=>r.id):[]), seen=new Set(D.items.map(r=>r.id)); XI=D.items.concat(dgOk?SP.items.map(r=>Object.assign({dg:true},r)):[],(DT?DT.items:[]).filter(r=>!dgIds.has(r.id)&&!seen.has(r.id)));
+    const dgOk=SP&&SP.items&&SP.league===D.league; const dgIds=new Set(dgOk?SP.items.map(r=>r.id):[]), seen=new Set(D.items.map(r=>r.id)); XI=dgOk?SP.items.map(r=>Object.assign({dg:true},r)):[];   // route cards use only items with GGG buy and sell prices; poe.ninja averages carry no spread
     const rs=routes(H.c,A,C).filter(o=>o.ret>1&&o.cap>0&&isFinite(o.ret));
     rs.sort((x,y)=>((x.ret>1.15)-(y.ret>1.15))||(Math.min(A,y.cap)*(y.ret-1)-Math.min(A,x.cap)*(x.ret-1)));
     const base=rs.filter(o=>!o.r).slice(0,2), gaps=rs.filter(o=>o.r).slice(0,5), ords=orderRows(A).slice(0,5), N=MK[H.c], fw=x=>Math.round(x).toLocaleString();
