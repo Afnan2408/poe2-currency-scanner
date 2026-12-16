@@ -523,9 +523,9 @@ const ENDGAME_SECTIONS=[
  {tab:"Which mechanic first",items:null}
 ];
 const MECHANICS=[
- {id:"abyss",name:"Abyss",cat:"Abyss",diff:"easy",diffNote:"Easy to start with, and one of the best to prioritize early.",from:"Start here, after the Fortress.",drops:""},
- {id:"expedition",name:"Expedition",cat:"Expedition",diff:"easy",diffNote:"Easy to start with. It has no passive tree to unlock, so you can farm it right away.",from:"Next after Abyss.",drops:""},
- {id:"ritual",name:"Ritual",cat:"Ritual",diff:"easy",diffNote:"Easy to start with on a fresh character.",from:"Next after Abyss.",drops:""},
+ {id:"abyss",name:"Abyss",cat:"Abyss",diff:"easy",diffNote:"Easy to start with, and one of the best to prioritize early.",from:"Guides say to prioritize it early.",drops:""},
+ {id:"expedition",name:"Expedition",cat:"Expedition",diff:"easy",diffNote:"Easy to start with. It has no passive tree to unlock, so you can farm it right away.",from:"",drops:""},
+ {id:"ritual",name:"Ritual",cat:"Ritual",diff:"easy",diffNote:"Easy to start with on a fresh character.",from:"",drops:""},
  {id:"breach",name:"Breach",cat:"Breach",diff:"disputed",diffNote:"One guide says it hits harder and suits a build with real damage. Another calls it good early, for belts, rings and amulets.",from:"Try it after Abyss if your build can take it.",drops:""},
  {id:"delirium",name:"Delirium",cat:"Delirium",diff:"hard",diffNote:"Raises map difficulty and hits harder. Better once your build has real damage.",from:"When your damage is solid.",drops:""}
 ];
@@ -554,7 +554,7 @@ const egN=n=>Math.round(n).toLocaleString("en"), egP=p=>p>=10?p.toFixed(1):p>=1?
 function mechanicCard(m){
   let r="";
   if(EG_CATS!==undefined) r=m.stats?` Traded: ${egN(m.stats.total)} Divine an hour. Most traded drop: ${esc(m.stats.top.name)} at ${egP(m.stats.top.price)} Divine.`:" No price.";
-  return `<li class="tip"><h3>${esc(m.name)}</h3><p><b>${DIFF_LABEL[m.diff]}.</b> ${esc(m.diffNote)} ${esc(m.from)}${m.drops?" "+esc(m.drops):""}${r}</p></li>`;
+  return `<li class="tip"><h3>${esc(m.name)}</h3><p><b>${DIFF_LABEL[m.diff]}.</b> ${[m.diffNote,m.from,m.drops].filter(Boolean).map(esc).join(" ")}${r}</p></li>`;
 }
 function endgame(){
   if(state.sec>=ENDGAME_SECTIONS.length) state.sec=0;
