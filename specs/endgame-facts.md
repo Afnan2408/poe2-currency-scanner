@@ -25,7 +25,7 @@ poe-vault's endgame-activities page has NO difficulty ratings and is partly pre-
 | Mechanic | Evidence | Verdict |
 |---|---|---|
 | Abyss | OL: easy to start with. MB: "one of the best mechanics to prioritize early" (raw currency) | keep: easy, start first |
-| Expedition | OL: easy to start with. MB: no passive tree, can be farmed with high efficiency right away; map chests drop several waystones (MB only, not on page) | keep: easy |
+| Expedition | OL: easy to start with. MB: farmed with high efficiency early (the 'no passive tree' claim is MB only and OL says Expedition points come from bosses, so it is not on the page) | keep: easy |
 | Ritual | OL: easy to start with. MB: recommends starting with Ritual when unlocking the remaining trees, but notes it won't improve the character early | keep: easy |
 | Breach | OL: hits harder, better once build has real damage. MB: "good early on", especially belts; recommended right after Abyss | disputed |
 | Delirium | OL: hits harder, better with real damage. MB: raises map difficulty; Vaal Temple is "easier than Delirium" | keep: hard |
@@ -40,3 +40,6 @@ Ladder has keep facts for four bands (1-5, 6-10, 11-14, 15) plus climbing, craft
 - GG https://games.gg/path-of-exile-2/guides/path-of-exile-2-endgame-guide/
 - PV https://www.poe-vault.com/poe2/guides/endgame-activities (read: no difficulty ratings, not used)
 - MB https://mobalytics.gg/poe-2/guides/endgame-progression-asmodeus
+
+## Order and ratings (advisor review 2026-12-16)
+Order: Abyss first (OL lists it first; MB: prioritize early) and Delirium last (both say harder) are the only sourced positions; the middle three have no agreed order and sort by band then traded volume. Difficulty labels (Easy, Hard, disputed) rest on Output Lag; Mobalytics gives a start order, not ratings.
