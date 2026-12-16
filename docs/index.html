@@ -3695,8 +3695,8 @@ function egTotal(rc,rows){
   const ex=rc.ex/r.exalted; lo+=ex; hi+=ex;
   let bl=0,bh=0; if(rc.base){bl=rc.base[0]/r.exalted; bh=rc.base[1]/r.exalted; lo+=bl; hi+=bh;}
   const f=n=>n>=100?Math.round(n).toLocaleString("en"):n>=10?n.toFixed(1):n>=1?n.toFixed(2):n.toPrecision(2);
-  const line=(k,u)=>{const a=lo*k,b=hi*k; return `<li><b>${a===b||f(a)===f(b)?f(a):f(a)+" to "+f(b)}</b> ${u}</li>`};
-  const inc=rc.items.map(i=>esc(i.n)).concat(rc.ex?[rc.ex+" Exalted Orbs"]:[],rc.base?["a base at "+rc.base[0]+" to "+rc.base[1]+" Exalted"]:[]).join(", ");
+  const line=(k,u)=>{const a=lo*k,b=hi*k; return `<li><b>${a===b||f(a)===f(b)?f(a):f(a)+"-"+f(b)}</b> ${u}</li>`};
+  const inc=rc.items.map(i=>esc(i.n)).concat(rc.ex?[rc.ex+" Exalted Orbs"]:[],rc.base?["a base at "+rc.base[0]+"-"+rc.base[1]+" Exalted"]:[]).join(", ");
   return `<div class="tip tot"><h3>Total for this craft</h3><ul class="pts">${line(r.exalted,"Exalted")}${line(r.chaos,"Chaos")}${line(1,"Divine")}</ul><p class="inc">Includes ${inc}.${rc.base?"":" The base is not included."}</p></div>`;
 }
 function guidePage(){
