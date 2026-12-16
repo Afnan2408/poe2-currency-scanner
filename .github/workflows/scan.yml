@@ -30,12 +30,6 @@ jobs:
         env:
           SKIP_IF_FRESH_MIN: ${{ github.event_name == 'schedule' && '50' || '' }}
         run: python3 scanner/items.py
-      - name: Fetch prices in each market for other items
-        continue-on-error: true
-        timeout-minutes: 12
-        env:
-          SKIP_IF_FRESH_MIN: ${{ github.event_name == 'schedule' && '50' || '' }}
-        run: python3 scanner/details.py
       - name: Read official exchange digests
         continue-on-error: true
         run: python3 scanner/spreads.py

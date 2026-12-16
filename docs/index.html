@@ -3769,7 +3769,7 @@ function scanner(){
 (function(){
   const MK={divine:"Divine",exalted:"Exalted",chaos:"Chaos"}, VOLS=[0,1,2,5,10,25,50,100], GAPS=[0,5,10,25,50,100], SORTS={gap:"Gap",vol:"Volume"};
   let F={v:5,g:0,s:"gap",c:"Currency"}; try{Object.assign(F,JSON.parse(localStorage.getItem("sc-f")||"{}"))}catch(e){}
-  let D=null,S=null,SP=null,IT=null,DT=null,open=null,last=0;
+  let D=null,S=null,SP=null,IT=null,open=null,last=0;
   const g=id=>document.getElementById(id), e2=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const ico=(id,sz)=>`<img ${sz?"":'class="ic" '}src="assets/icons/${e2(id)}.${(D&&D.icons&&D.icons[id])||"png"}" alt="" width="${sz||44}" height="${sz||44}" onerror="if(!this.dataset.w){this.dataset.w=1;this.src=this.src.replace(/\.(png|webp)$/,e=>e==='.png'?'.webp':'.png')}else{this.style.visibility='hidden'}">`;
   function num(x){if(x==null)return"-";const a=Math.abs(x);return a>=100?Math.round(x).toLocaleString():a>=10?x.toFixed(1):a>=1?x.toFixed(2):a>=0.01?x.toFixed(3):x.toPrecision(2)}
@@ -3964,8 +3964,8 @@ function scanner(){
     last=Date.now();
     try{
       const q="?t="+Math.floor(Date.now()/600000);
-      const [a,b,c,d,e]=await Promise.all([fetch("data/latest.json"+q).then(r=>{if(!r.ok)throw 0;return r.json()}),fetch("data/status.json"+q).then(r=>r.ok?r.json():null).catch(()=>null),fetch("data/spreads.json"+q).then(r=>r.ok?r.json():null).catch(()=>null),fetch("data/items.json"+q).then(r=>r.ok?r.json():null).catch(()=>null),fetch("data/details.json"+q).then(r=>r.ok?r.json():null).catch(()=>null)]);
-      D=a;S=b;SP=c;IT=d&&d.league===a.league?d:null; DT=e&&e.league===a.league?e:null; D.icons=Object.assign({},IT&&IT.icons,SP&&SP.icons,DT&&DT.icons,D.icons);
+      const [a,b,c,d]=await Promise.all([fetch("data/latest.json"+q).then(r=>{if(!r.ok)throw 0;return r.json()}),fetch("data/status.json"+q).then(r=>r.ok?r.json():null).catch(()=>null),fetch("data/spreads.json"+q).then(r=>r.ok?r.json():null).catch(()=>null),fetch("data/items.json"+q).then(r=>r.ok?r.json():null).catch(()=>null)]);
+      D=a;S=b;SP=c;IT=d&&d.league===a.league?d:null; D.icons=Object.assign({},IT&&IT.icons,SP&&SP.icons,D.icons);
       setup();head();draw();
     }catch(e){ if(g("sc-meta")){g("sc-meta").textContent="";g("sc-bn").innerHTML=`<div class="sc-bn">Couldn't load prices. Check your connection and reload.</div>`} }
   }
