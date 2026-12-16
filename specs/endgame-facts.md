@@ -16,29 +16,27 @@ Sources: OL = Output Lag 1.0 guide (updated 15 Dec 2026); CC = Conquest Capped 1
 | Six special maps can be failed for good (Jade Isles, Sacred Reservoir, Derelict Mansion, Sealed Vault, Patriarch Halls, Matriarch Halls) | OL, GG | keep |
 | Roll Waystones: Transmutation and Augmentation on Tier 1-5, Alchemy from Tier 6, Exalted from about Tier 14; stop at 5 modifiers while weak | OL, CC | keep |
 | Only run as high as the build survives; deaths cost Waystones | CC, GG | keep |
-| Overseer tablet makes a map's boss powerful | CC, MB (summary) | keep (weaker) |
+| Overseer tablet makes a map's boss powerful; use on map nodes without a powerful boss to climb tiers faster | CC, MB (page read) | keep |
 | Tier 15 is the minimum for Patriarch and Matriarch Halls | OL only | drop |
 | What changes at Tier 15 beyond area level 79 | none | not found, left out |
 
-## Mechanic facts
-| Mechanic | Difficulty | Sources | Verdict |
-|---|---|---|---|
-| Abyss | Easy to start with | OL, MB (summary) | keep: easy |
-| Expedition | OL easy; PV medium | OL, PV | disputed |
-| Ritual | OL easy; PV hard | OL, PV | disputed |
-| Breach | Hard, better once build has real damage | OL, PV | keep: hard |
-| Delirium | Hard, better once build has real damage | OL, PV | keep: hard |
-| Start one mechanic at a time, after the Fortress | OL, CC | keep |
-| Hubs: Abyss Well of Souls; Breach Monastery of the Keepers; Delirium Withered Willow; Ritual Caer Tarth; Expedition Ruins of Kingsmarch | OL, CC | keep |
-
-Drops (for the page's "not priced" line): Breach gives rings, amulets, belts (single source, drop). Priced drops come live from poe.ninja categories.
+## Mechanic facts (revised after reading poe-vault and Mobalytics in full)
+poe-vault's endgame-activities page has NO difficulty ratings and is partly pre-1.0 (Act 4 and Interludes); the earlier "Breach, Ritual, Delirium hard, Expedition medium" summary did not come from it and is dropped. Mobalytics (Asmodeus, updated 10 Dec 2026) gives a start order, not ratings.
+| Mechanic | Evidence | Verdict |
+|---|---|---|
+| Abyss | OL: easy to start with. MB: "one of the best mechanics to prioritize early" (raw currency) | keep: easy, start first |
+| Expedition | OL: easy to start with. MB: no passive tree, can be farmed with high efficiency right away; map chests drop several waystones (MB only, not on page) | keep: easy |
+| Ritual | OL: easy to start with. MB: recommends starting with Ritual when unlocking the remaining trees, but notes it won't improve the character early | keep: easy |
+| Breach | OL: hits harder, better once build has real damage. MB: "good early on", especially belts; recommended right after Abyss | disputed |
+| Delirium | OL: hits harder, better with real damage. MB: raises map difficulty; Vaal Temple is "easier than Delirium" | keep: hard |
+| Hubs: Abyss Well of Souls; Breach Monastery of the Keepers; Delirium Withered Willow; Ritual Caer Tarth; Expedition Ruins of Kingsmarch | OL, CC | keep (not on page) |
 
 ## Gate result
-Ladder has keep facts for four bands (1-5, 6-10, 11-14, 15) plus climbing, crafting, safety and failable maps. Gate passed. Difficulty: one Easy (Abyss), two disputed, two Hard.
+Ladder has keep facts for four bands (1-5, 6-10, 11-14, 15) plus climbing, crafting, safety and failable maps. Gate passed. Difficulty: three Easy, one disputed (Breach), one Hard (Delirium).
 
 ## Sources
 - OL https://outputlag.com/guides/path-of-exile-2-1-0-endgame-atlas-guide-waystones/
 - CC https://conquestcapped.com/guides/path-of-exile-2/endgame/
 - GG https://games.gg/path-of-exile-2/guides/path-of-exile-2-endgame-guide/
-- PV https://www.poe-vault.com/poe2/guides/endgame-activities
+- PV https://www.poe-vault.com/poe2/guides/endgame-activities (read: no difficulty ratings, not used)
 - MB https://mobalytics.gg/poe-2/guides/endgame-progression-asmodeus
