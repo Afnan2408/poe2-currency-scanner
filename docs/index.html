@@ -298,7 +298,7 @@ const GENERAL=[
  {k:"confirmed",t:"The campaign has six acts",d:"Acts 5 and 6 add 24 areas, 18 unique bosses and over 20 champion rare fights.",s:["notes"]},
  {k:"confirmed",t:"Interludes are gone",d:"Their content moved elsewhere. Any guide that sends you through Interludes is out of date.",s:["notes"]},
  {k:"confirmed",t:"A wrong gem pick can be undone",d:"The Hooded One reshapes a skill or support gem for gold into an uncut gem of the same type and level.",s:["notes"]},
- {k:"confirmed",t:"Interrupted skills keep their cooldown",d:"Cooldowns now start when the skill's effect begins, so getting hit mid-cast no longer wastes it.",s:["notes"]},
+ {k:"confirmed",t:"Interrupted skills do not go on cooldown",d:"Most cooldowns now start when the skill's effect begins, so being interrupted no longer wastes them.",s:["notes"]},
  {k:"common",t:"Do not full-clear zones",d:"Follow the route to the next objective and kill what is in the way. Clear more only when you are underleveled.",s:["cfn","musa"]},
  {k:"common",t:"Take every permanent-reward quest",d:"Some quests give lasting character bonuses. Skipping them makes the later acts harder.",s:["cfn","mtmmo"]},
  {k:"common",t:"Upgrade your weapon early",d:"It is the biggest damage multiplier in the campaign.",s:["cfn","mtmmo"]},
@@ -318,13 +318,13 @@ const CURRENCY=[
  {t:"Keep every uncut gem",d:"Quest rewards are mostly uncut gems. You choose what to cut, so pick the skill or support you need."},
  {t:"Disenchant rares, sell magic items",d:"Take rares to Una for Regal shards (10 make a Regal Orb). Sell blue items for gold. Identify items before you sell them. White gear is not worth picking up."},
  {t:"Keep a gold reserve",d:"The Hooded One reshapes gems and refunds passive points for gold, so a wrong pick costs gold, not a new character."},
- {t:"Check prices at launch",d:"Currency values in guides come from earlier patches. 1.0 starts a fresh economy."}
+ {t:"Check current prices",d:"Prices from before 1.0 are out of date. Look up the current price before you trade."}
 ];
 const ACT_SECTIONS={
  "act-2":[
   {tab:"Rewards",items:[
-   {t:"Kabala, Constrictor Queen",d:"Optional boss in Keth, in a marked pit with a checkpoint. Drops a Book of Specialisation for +2 passive points and +2 weapon swap passive points."},
-   {t:"The Fallen Dekhara",d:"A corpse in Deshar. Take the quest item to the town NPC for +2 passive points and +2 weapon swap points."},
+   {t:"Kabala, Constrictor Queen",d:"Optional boss in Keth, in a marked pit with a checkpoint. Drops a Book of Specialisation for 2 weapon set passive points."},
+   {t:"The Fallen Dekhara",d:"A corpse in Deshar. Take the Final Letter to Shambrin in town for 2 weapon set passive points."},
    {t:"Sisters of Garukhan Shrine",d:"The Spires of Deshar. A permanent +10% Lightning Resistance. Take it before Jamanra."},
    {t:"Relics for the Titans",d:"Sun Clan Relic drops in the Bone Pits, Kabala Clan Relic in Keth. Place both at the altar in the Valley of the Titans. Choose 30% more charm charges or 30% longer charm duration. Both give +1 charm slot."},
    {t:"The Ancient Passage",d:"In Traitor's Passage. A boss fight, then the door to the Trial of the Sekhemas for your Ascendancy."}
@@ -336,7 +336,7 @@ const ACT_SECTIONS={
    {t:"Keth",d:"Kill monsters for the Kabala Clan Relic. The Abandoned Shrine has a rare chest with a guaranteed magic amulet."},
    {t:"The Lost City",d:"The richest zone in the act. The Golden Chest gives an uncut spirit gem. The Gilded Beetle drops a random jewel."},
    {t:"Buried Shrines",d:"Elemental Offerings: choose one resistance ring. The Guarded Sarcophagus drops an uncut gem."},
-   {t:"Valley of the Titans",d:"Flip the switches at the Titans to open the grotto. Titan's Sword gives a random rune."},
+   {t:"Valley of the Titans",d:"Flip the switches at the Titans to open the Titan Grotto. Inside the grotto, Titan's Sword gives a random rune."},
    {t:"Deshar and the Path of Mourning",d:"Watchful Twins guard a Djinn Barya, a key for one Trial of the Sekhemas. Shifting Vases give an uncut support gem."}
   ]},
   {tab:"Currency",items:[
@@ -348,7 +348,7 @@ const ACT_SECTIONS={
    {t:"Rare chests",d:"Zones reset, so random loot can be rerolled. Guaranteed rewards are one time only."}
   ]},
   {tab:"Final boss",items:[
-   {t:"Jamanra, the Abomination",d:"Dreadnaught Vanguard, at the end of the zone. Physical, lightning and fire damage. Not the same as Jamanra, the Risen King, who is earlier."},
+   {t:"Jamanra, the Abomination",d:"The Dreadnought, at the end of the zone. Physical, lightning and fire damage. Not the same as Jamanra, the Risen King, who is earlier."},
    {t:"Lightning resistance first",d:"Most attacks are lightning. Take the +10% shrine in the Spires of Deshar and a lightning resistance ring from the Offerings."},
    {t:"Fire resistance too",d:"His early projectiles can kill you before lightning matters. Cold is his listed weakness."},
    {t:"Gear and setup",d:"Bring a single target skill, an area skill for adds, and a crowd control skill. Swap in physical mitigation and life recovery gear."},
@@ -358,8 +358,8 @@ const ACT_SECTIONS={
  ],
  "act-3":[
   {tab:"Rewards",items:[
-   {t:"Silverfist",d:"Jungle Ruins. Dodge roll training and +2 passive and weapon swap points. The fight is dangerous, so be ready."},
-   {t:"Blood Sacrifice",d:"Aggorat. +2 passive and weapon swap points."},
+   {t:"Silverfist",d:"Jungle Ruins. Gives 2 weapon set passive points. The fight is dangerous, so be ready to dodge roll."},
+   {t:"Blood Sacrifice",d:"Aggorat. Place a Sacrificial Heart at the altar for 2 weapon set passive points. Vaal Goliaths in Utzaal and Aggorat drop the heart."},
    {t:"Ignagduk, the Bog Witch",d:"Azak Bog. +30 Spirit and an uncut spirit gem. Do not miss her."},
    {t:"Blackjaw, the Remnant",d:"Jiquani's Machinarium. A permanent +10% Fire Resistance."},
    {t:"Venom Draught",d:"Take the Corpse-snake Venom from the Venom Crypts to Servi. Choose 25% stun threshold, 30% elemental ailment threshold or 25% mana regeneration. You can change the choice later on the Passive Skill screen."},
@@ -367,12 +367,13 @@ const ACT_SECTIONS={
   ]},
   {tab:"Zones",items:[
    {t:"Sandswept Marsh",d:"Orok Campfire gives a Lesser Jeweller's Orb. Rootdredge drops a level 9 uncut skill gem. The Hanging Tree gives a random ring."},
-   {t:"Jungle Ruins",d:"Jungle Grave: choose a rare belt. Gwendolyn Albright sells better armour and has a chest with rare gloves."},
+   {t:"Jungle Ruins",d:"Gwendolyn Albright sells better armour and has a chest with rare gloves."},
    {t:"Infested Barrens",d:"Troubled Camp has a chest with guaranteed rare boots. Check them for movement speed. Sebastian Carroway sells weapons."},
-   {t:"Azak Bog",d:"Complete the Flameskin Ritual by lighting the fires. It gives temporary fire resistance and item rarity for Ignagduk."},
    {t:"Chimeral Wetlands",d:"Toxic Bloom is a rare monster with a guaranteed magic amulet. Check it."},
    {t:"Jiquani's Sanctum",d:"The Corruption Altar corrupts an item like a Vaal Orb. Only use it on an item you are happy to risk."},
-   {t:"The Molten Vault",d:"Mektul, the Forgemaster, unlocks the Reforging Bench. He is very resistant to fire and physical, and the area floods with molten metal after about 4 minutes."},
+   {t:"The Matlan Waterways",d:"Grave Findings, near the Azak Bog entrance: summon Servi and choose a rare belt."},
+   {t:"Azak Bog",d:"Reached from the Matlan Waterways. Complete the Flameskin Ritual by lighting the fires. It gives temporary fire resistance and item rarity for Ignagduk."},
+   {t:"The Molten Vault",d:"Kill Mektul, the Forgemaster, and take his hammer to Oswald in town to unlock the Forgemaster's Bench. He is very resistant to fire and physical, and the area floods with molten metal after about 4 minutes."},
    {t:"Apex of Filth",d:"The Gentle Crone sells better jewellery and spellcaster gear. Three fungi at the Cauldron give quality life and mana flasks."}
   ]},
   {tab:"Currency",items:[
@@ -394,22 +395,25 @@ const ACT_SECTIONS={
   {tab:"Rewards",items:[
    {t:"Journey's End",d:"Free Freya Hartlin for Tujen, then defeat Omniphobia. Tujen gives +2 weapon set passive points and a level 13 uncut skill gem."},
    {t:"Trial of the Ancestors",d:"Beat Yama in the Halls of the Dead. Navali gives +2 weapon set passive points."},
-   {t:"Silent Halls",d:"Halls of the Dead, hidden behind a checkpoint. A permanent +5% maximum mana."},
+   {t:"Silent Halls",d:"Eye of Hinekora, before the Halls of the Dead. Pay your respects at Navali's Rest for a permanent 5% increased maximum mana."},
+   {t:"Tribal Medicine",d:"Kill the Great White One in the Shark Pit on Whakapanu Island and give its Shark Fin to Kaimana, in Ngakanu or later in Kingsmarch. Choose Kaom's Lesson (30% increased armour, evasion and energy shield) or Rakiata's Lesson (15% of armour also applies to elemental damage, deflection rating equal to 12% of evasion, 12% faster start of energy shield recharge)."},
    {t:"Tattoos from the tests",d:"Each test gives a choice of +5 attribute or +5% resistance. Permanent, so pick the resistance you lack."},
-   {t:"Goddess of Justice",d:"Abandoned Prison chapel. Choose 30% more life recovery or 30% more mana recovery from flasks. You can change it later."}
+   {t:"Goddess of Justice",d:"Abandoned Prison chapel, opened with the Chapel Key. Choose 30% increased life recovery or 30% increased mana recovery from flasks. You can change it later."}
   ]},
   {tab:"Zones",items:[
-   {t:"Order",d:"Act IV is not linear. Do the zones in whatever order you like. Kingsmarch is the first town."},
-   {t:"Isle of Kin",d:"Voltaxic Spire gives Sulphite Infusion: movement speed, resistances and damage until you leave. The Blind Beast is optional. Volcanic Warrens has Krutog."},
-   {t:"Kedge Bay and Journey's End",d:"Look for the Weapon Pieces. Free Freya Hartlin and expect a boss turn."},
-   {t:"Abandoned Prison",d:"The Prisoner heals at 50%, 25% and 10% health. He is immune while staggered, so wait."},
-   {t:"Ngakanu",d:"Crabshell Cavern, Shark Pit and the Singing Caverns have optional rare monsters that drop gems. A Beckoning Clam gives a rare amulet."},
-   {t:"Shrike Island",d:"Scourge of the Skies. Free Matiki to unlock the Eye of Hinekora."},
+   {t:"Order",d:"Do the first islands in any order. Weapon Pieces are in the Volcanic Warrens, Singing Caverns, Solitary Confinement and Shrike Island. After that the order is fixed: Arastas, The Excavation, Ngakanu, Heart of the Tribe. Kingsmarch is the town."},
+   {t:"Isle of Kin",d:"Voltaxic Spire gives Sulphite Infusion: movement speed, resistances and damage until you leave. The Blind Beast is optional. Kill Krutog in the Volcanic Warrens and free Matiki there to unlock the Eye of Hinekora."},
+   {t:"Kedge Bay and Journey's End",d:"No Weapon Piece here, but do it for the points. Kill Captain Hartlin, take the Verisium to Dannig in Kingsmarch, then use his spikes to free Freya Hartlin. She turns into Omniphobia. Speak to Tujen after the fight."},
+   {t:"Abandoned Prison",d:"The Prisoner is in Solitary Confinement, below the prison. When he staggers and starts to heal, shoot him with a ballista at the edge of the arena. Do not wait, or he regains health. He gets new attacks after each bolt."},
+   {t:"Whakapanu Island",d:"The Shark Pit has the Great White One and Crabshell Cavern has the Dread Crab, both optional. The Singing Caverns have Diamora, a Weapon Piece and the Beckoning Clam."},
+   {t:"Arastas and The Excavation",d:"Level 52. Break the forcefield, survive the ambush and kill Torvian to reach The Excavation. Kill Benedictus there, then sail to Ngakanu."},
+   {t:"Ngakanu",d:"Final island. Go through the village to the Heart of the Tribe, where Tavakai waits. Kaimana is here for the Shark Fin."},
+   {t:"Shrike Island",d:"Kill the Scourge of the Skies for a Weapon Piece."},
    {t:"Halls of the Dead",d:"Yama, the White. Physical and chaos. He stops time and sends clones, so get move speed boots."}
   ]},
   {tab:"Currency",items:[
    {t:"Uncut gems",d:"Beast Pen and Crabshell Cavern drop level 4 uncut support gems. Omniphobia gives a level 13 skill gem."},
-   {t:"Rare amulet",d:"The Beckoning Clam in the Singing Caverns gives a rare pearlescent amulet. Defeat the ambush first."},
+   {t:"Rare amulet",d:"The Beckoning Clam in the Singing Caverns gives a Humming Pearl. Defeat the ambush first, then trade the pearl to Rog in Kingsmarch for a rare Pearlescent Amulet."},
    {t:"Volcanic Nest",d:"Two rare volcanic golems in the Volcanic Warrens. Each drops a rare item."},
    {t:"Rog",d:"Kingsmarch vendor. Disenchants magic and rare items into Transmutation or Regal shards."},
   ]},
@@ -454,7 +458,7 @@ const ACT_SECTIONS={
   {tab:"Currency",items:[
    {t:"Blacksmith's Chest",d:"Ogham Village, near Renly's Smithing Tools. Guaranteed Artificer's Orb and Blank Rune. Trade the rune to Renly for a Lesser Desert, Glacial, Storm or Iron Rune."},
    {t:"Socket a Lesser elemental rune",d:"Put it in your weapon for extra damage. Pick up every rune you find."},
-   {t:"Uncut gems from secrets",d:"Each drops an uncut support gem: Haunted Treasure in the Tomb of the Consort, the Dryadic Ritual in the Hunting Grounds, and the Gallows on the Manor Ramparts."},
+   {t:"Uncut gems from secrets",d:"Each drops an uncut support gem: Embattled Trove in the Tomb of the Consort, the Dryadic Ritual in the Hunting Grounds, and the Gallows on the Manor Ramparts."},
    {t:"Uncut gems from bosses and quests",d:"Areagne and Ervig drop an uncut support gem. The Mud Burrow quest gives one plus gold. Leitis gives a level 5 uncut skill gem after the Executioner."},
    {t:"Ancient Ruins ring",d:"Cemetery of the Eternals, along the zone edge. A guaranteed Iron or Lazuli Ring."},
    {t:"Forgotten Riches",d:"Mausoleum of the Praetor. A large amount of gold and a rare chest."},
@@ -462,7 +466,7 @@ const ACT_SECTIONS={
   ]},
   {tab:"Final boss",items:[
    {t:"Count Geonor",d:"Ogham Manor, last floor. Physical and cold damage. He fights as a man first, then turns into a wolf below about half health. Suggested level 15 to 18."},
-   {t:"Cold resistance first",d:"Frost attacks hit in both phases. Even +10% cold resistance helps, so swap in rings or an amulet with cold resistance just for this fight. One guide asks for 60% or more. Killing Beira in Clearfell gives a permanent +10%, and a leveling guide says to equip a Sapphire Charm before this fight."},
+   {t:"Cold resistance first",d:"Frost attacks hit in both phases. Even +10% cold resistance helps, so swap in rings or an amulet with cold resistance just for this fight. Killing Beira in Clearfell gives a permanent +10%."},
    {t:"Life and level",d:"Aim for about 350 life. Run the Manor a few times if you are under level 15."},
    {t:"Candlemass first",d:"Optional boss on the first floor of the Manor. He gives +20 maximum life."},
    {t:"Movement speed boots",d:"The fog dash and wolf leap punish slow characters. A magic pair with about 20% movement speed is enough."},
@@ -477,9 +481,9 @@ ACT_SECTIONS["act-5"]=[
   {tab:"Rewards",items:[
    {t:"Restoring the Supply",d:"The Cisterns. Destroy the Roach Nests on the Waterwheel, then drink the Mysterious Vial Elwynian gives you in the Hideaway. Permanent 5% increased maximum Life."},
    {t:"Dear Veronica",d:"Kill Thrax in the Grand Arena, pick up Veronica and bring her to the Hideaway. Cedrus or Elwynian gives a Book of Specialisation for +2 weapon set passive points."},
-   {t:"The Blighted",d:"Blighted Crypt, off the Hallowed Tombs. Destroy the Heart of the Blight and consume the Gemcrust Skull for +40 Spirit and a level 14 uncut skill gem. It is the only Spirit in the act."},
+   {t:"The Blighted",d:"Blighted Crypt, off the Hallowed Tombs. Destroy the Heart of the Blight, kill the Blighted Revulsion and consume the Gemcrust Skull for +40 Spirit. Then speak to Elwynian for a level 14 uncut skill gem. It is the only Spirit in the act."},
    {t:"Pleasure and Pain",d:"Den of Pleasure, off the Fallen Estates. Kill Armando in the Theater of Flesh and read his Book of Specialisation for +2 weapon set passive points."},
-   {t:"No choices",d:"Every reward in this act is a flat bonus, and all of them sit in optional areas. Do not skip the three side areas."}
+   {t:"No choices",d:"Every permanent reward in this act is a flat bonus from an optional quest. Three are in side areas. The Life bonus is in the Cisterns, on the main path."}
   ]},
   {tab:"Zones",items:[
    {t:"Getting here",d:"Act 5 opens after Tavakai. Sail from Kingsmarch to Oriath Harbour. There are no Interludes between Act 4 and Act 5."},
@@ -501,7 +505,7 @@ ACT_SECTIONS["act-5"]=[
   {tab:"Final boss",items:[
    {t:"Lumerius, the Saviour",d:"Square of the Saviour, level 60. The hardest fight of the act. His flying second phase kills many characters."},
    {t:"Resistances",d:"Cap fire and lightning before you go in. Cold resistance helps against Magnus on the way."},
-   {t:"Nero",d:"He has 90% lightning resistance, so a lightning build will find him slow."},
+   {t:"Nero",d:"He has very high lightning resistance, so a lightning build will find him slow."},
    {t:"Spirit",d:"Spend the +40 Spirit on a second Spirit gem before the last fights."},
    {t:"Siro and Paulius",d:"Both are required bosses. Siro is next hardest after Lumerius."}
   ]}
@@ -527,7 +531,7 @@ ACT_SECTIONS["act-6"]=[
    {t:"Kaladi",d:"Free Kaladi, the Water Priestess in Asala's Dream if you like."}
   ]},
   {tab:"Final boss",items:[
-   {t:"The Beast",d:"Nexus of Nightmare, level 64. Three phases. It uses fire, cold and lightning, so bring all three resistances capped and full flasks."},
+   {t:"The Beast",d:"Nexus of Nightmare, level 64. Three phases. It hits hard with physical damage as well as fire, cold and lightning, so bring physical defence, all three resistances capped and full flasks."},
    {t:"Oriana first",d:"Oriana is the real test before it. Same advice: capped resistances, full flasks."},
    {t:"Asala",d:"Switches between sword, spear and bow. Nearly all cold damage. She takes extra lightning damage."},
    {t:"Doryani",d:"Lightning and fire. Lightning builds find him tougher. Cold and physical builds have an easier time."},
