@@ -2189,7 +2189,7 @@ const ENDGAME_SECTIONS=[
       ]
      },
      {
-      "tab": "Swords",
+      "tab": "1H swords",
       "modes": [
        {
         "tab": "Budget crafting",
@@ -2216,7 +2216,7 @@ const ENDGAME_SECTIONS=[
            {
             "t": "1. Base",
             "p": [
-             "Spears and bows: **item level 82**"
+             "**Item level 82** opens the top physical damage tier"
             ]
            },
            {
@@ -2266,10 +2266,9 @@ const ENDGAME_SECTIONS=[
           "title": "Bases",
           "items": [
            {
-            "t": "Swords",
+            "t": "One-hand swords",
             "p": [
-             "**Molten Shortsword** (79), **Imperial Sword** (78), **Messer** (77), **Vampiric Sword** (76)",
-             "**Balanced Longsword** (79), **Tyrant Blade** (78), **Khanda** (77), **Holy Longsword** (75), **Greatsword** (73)"
+             "**Molten Shortsword** (79), **Imperial Sword** (78), **Messer** (77), **Vampiric Sword** (76)"
             ]
            }
           ]
@@ -2308,6 +2307,379 @@ const ENDGAME_SECTIONS=[
              }
             ],
             "ex": 2
+           }
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "tab": "2H swords",
+      "modes": [
+       {
+        "tab": "Budget crafting",
+        "groups": [
+         {
+          "id": "2hswords-budget-target",
+          "label": "Target",
+          "title": "What to aim for",
+          "items": [
+           {
+            "t": "Prefixes",
+            "p": [
+             "**Increased physical damage**: **110-154%** is fine, **155-169%** needs **item level 75**",
+             "**Flat physical damage**: **21-32 to 36-54** from the essence",
+             "**Physical damage with accuracy** is a good third prefix"
+            ]
+           },
+           {
+            "t": "Suffixes",
+            "p": [
+             "**Attack speed**: **17-25%**",
+             "**Level of all Melee Skills**: **+3** or **+4**",
+             "**Critical hit chance** if your build uses it"
+            ]
+           }
+          ]
+         },
+         {
+          "id": "2hswords-budget-steps",
+          "label": "Steps",
+          "title": "Two-hand sword steps",
+          "items": [
+           {
+            "t": "1. Base",
+            "p": [
+             "Take a **Normal** two-hand sword at **item level 75** or higher",
+             "Buy or save a few, because a bad start means a **new base**"
+            ]
+           },
+           {
+            "t": "2. Make it Magic",
+            "p": [
+             "Use a **Greater Orb of Transmutation**, then a **Greater Orb of Augmentation**",
+             "Their modifiers are **level 44** or higher",
+             "Go on only if you have **110%** or more **increased physical damage**",
+             "If not, start again on the next base"
+            ],
+            "ic": "greater-orb-of-transmutation"
+           },
+           {
+            "t": "3. Essence",
+            "p": [
+             "Use a **Greater Essence of Abrasion** to make it Rare with **flat physical damage**",
+             "Want speed more? A **Greater Essence of Haste** gives **23-25%** attack speed, if the sword has none yet",
+             "An item holds only **one crafted modifier**, so you get one essence"
+            ],
+            "ic": "greater-essence-of-abrasion"
+           },
+           {
+            "t": "4. Fill",
+            "p": [
+             "Use two **Exalted Orbs** to reach **five modifiers**",
+             "Leave the **last slot open** for the bone"
+            ],
+            "ic": "exalted"
+           },
+           {
+            "t": "5. Desecrate",
+            "p": [
+             "Use a **Preserved Jawbone** and reveal it at the **Well of Souls**",
+             "Pick **one of three** modifiers",
+             "With one slot open the bone can only fill that side, so you need **no omen**"
+            ],
+            "ic": "preserved-jawbone"
+           }
+          ]
+         },
+         {
+          "id": "2hswords-budget-cost",
+          "label": "Cost",
+          "title": "What it costs",
+          "items": [
+           {
+            "t": "Before you start",
+            "p": [
+             "Price the **finished sword** first",
+             "The total below is for **one try** that works",
+             "Each failed base uses more **Transmutation** and **Augmentation** orbs"
+            ]
+           },
+           {
+            "t": "When to stop",
+            "p": [
+             "Stop after step 2 if the physical damage is low",
+             "Do not spend the essence or the bone on a weak sword"
+            ]
+           }
+          ]
+         },
+         {
+          "id": "2hswords-budget-bases",
+          "label": "Bases",
+          "title": "Bases",
+          "items": [
+           {
+            "t": "Two-hand swords",
+            "p": [
+             "The number is the **level you need** to use it",
+             "**Greatsword** (73): **81-190** physical damage, the hardest hit, but slow at **1** attack per second",
+             "**Holy Longsword** (75): **79-131** at **1.25** attacks per second",
+             "**Balanced Longsword** (79): **92-124** at **1.2** attacks per second, grants **Parry**",
+             "**Khanda** (77): breaks **Armour** on hit",
+             "**Tyrant Blade** (78): intimidates nearby enemies on kill",
+             "**Lithe Blade** (72): the fastest here at **1.3** attacks per second",
+             "**Flamberge** (71): **8%** critical hit chance"
+            ]
+           }
+          ]
+         },
+         {
+          "id": "2hswords-budget-prices",
+          "label": "Prices",
+          "title": "Prices now",
+          "items": [
+           {
+            "t": "What this shows",
+            "p": [
+             "Current prices for what this craft uses"
+            ]
+           }
+          ],
+          "rewards": {
+           "title": "Budget two-hand sword prices",
+           "cats": [],
+           "names": [
+            "Greater Orb of Transmutation",
+            "Greater Orb of Augmentation",
+            "Greater Essence of Abrasion",
+            "Greater Essence of Haste",
+            "Preserved Jawbone"
+           ],
+           "recipe": {
+            "items": [
+             {
+              "n": "Greater Orb of Transmutation"
+             },
+             {
+              "n": "Greater Orb of Augmentation"
+             },
+             {
+              "n": "Greater Essence of Abrasion"
+             },
+             {
+              "n": "Preserved Jawbone"
+             }
+            ],
+            "ex": 2
+           }
+          }
+         }
+        ]
+       },
+       {
+        "tab": "Mid budget crafting",
+        "groups": [
+         {
+          "id": "2hswords-mid-target",
+          "label": "Target",
+          "title": "What to aim for",
+          "items": [
+           {
+            "t": "Prefixes",
+            "p": [
+             "**Increased physical damage**: **155-169%**, or the top tier **170-179%** at **item level 82**",
+             "**Extra physical damage**: **25-33%** of damage from the Perfect Essence",
+             "Third prefix: **flat physical damage**, up to **34-51 to 58-86**, or **physical damage with accuracy**, up to **75-79%**"
+            ]
+           },
+           {
+            "t": "Suffixes",
+            "p": [
+             "**Attack speed**: **23-25%**, or **26-28%** at **item level 77**",
+             "**Level of all Melee Skills**: **+4**, or **+5** at **item level 81**",
+             "**Critical hit chance**: **47-66%** if your build uses it"
+            ]
+           }
+          ]
+         },
+         {
+          "id": "2hswords-mid-steps",
+          "label": "Steps",
+          "title": "Two-hand sword steps",
+          "items": [
+           {
+            "t": "1. Base",
+            "p": [
+             "Take a **Normal** two-hand sword at **item level 82**",
+             "That opens **every tier**",
+             "Have several ready, because a bad start means a **new base**"
+            ]
+           },
+           {
+            "t": "2. Make it Magic",
+            "p": [
+             "Use a **Perfect Orb of Transmutation**, then a **Perfect Orb of Augmentation**",
+             "Their modifiers are **level 70** or higher",
+             "Go on only if you have **155%** or more **increased physical damage**",
+             "If not, start again on the next base"
+            ],
+            "ic": "perfect-orb-of-transmutation"
+           },
+           {
+            "t": "3. Make it Rare",
+            "p": [
+             "Use a **Perfect Regal Orb**",
+             "Do **not** use a Greater Essence here",
+             "An item holds only **one crafted modifier**, and step 4 needs it"
+            ],
+            "ic": "perfect-regal-orb"
+           },
+           {
+            "t": "4. Perfect Essence",
+            "p": [
+             "Turn on an **Omen of Dextral Crystallisation**, then use a **Perfect Essence of Abrasion**",
+             "The omen makes it remove a **suffix**, so your physical damage is safe",
+             "The new modifier is a **prefix**, and the sword still has room for one",
+             "Without the omen it can remove your **best modifier**"
+            ],
+            "ic": "perfect-essence-of-abrasion"
+           },
+           {
+            "t": "5. Fill",
+            "p": [
+             "Use two **Greater Exalted Orbs** to reach **five modifiers**",
+             "Their modifiers are **level 35** or higher",
+             "If a prefix is still open, use **Omen of Sinistral Exaltation** with the first orb",
+             "Leave **one suffix open** for the bone"
+            ],
+            "ic": "greater-exalted-orb"
+           },
+           {
+            "t": "6. Desecrate",
+            "p": [
+             "Use a **Preserved Jawbone** to fill the last suffix",
+             "Reveal it at the **Well of Souls** and pick **one of three** modifiers"
+            ],
+            "ic": "preserved-jawbone"
+           },
+           {
+            "t": "7. Optional upgrades",
+            "p": [
+             "Check the price list first, and use these only when the other modifiers are **already good**",
+             "**Perfect Exalted Orb** in step 5: modifiers of **level 50** or higher",
+             "**Ancient Jawbone** in step 6: modifiers of **level 40** or higher",
+             "**Omen of Abyssal Echoes** before the reveal: **reroll the three choices once**",
+             "Bad reveal: **Omen of Light** makes an **Orb of Annulment** remove only the **desecrated** modifier, then you can use a new bone"
+            ],
+            "ic": "omen-of-abyssal-echoes"
+           }
+          ]
+         },
+         {
+          "id": "2hswords-mid-cost",
+          "label": "Cost",
+          "title": "What it costs",
+          "items": [
+           {
+            "t": "Before you start",
+            "p": [
+             "Price the **finished sword** first",
+             "The total below is for **one try** that works",
+             "It leaves out failed bases, the omen in step 5 and the upgrades in step 7"
+            ]
+           },
+           {
+            "t": "When to stop",
+            "p": [
+             "Step 2 is the main check, so stop there if the physical damage is low",
+             "Check again after step 5, before you spend the bone"
+            ]
+           }
+          ]
+         },
+         {
+          "id": "2hswords-mid-bases",
+          "label": "Bases",
+          "title": "Bases",
+          "items": [
+           {
+            "t": "Two-hand swords",
+            "p": [
+             "The number is the **level you need** to use it",
+             "**Greatsword** (73): **81-190** physical damage, the hardest hit, but slow at **1** attack per second",
+             "**Holy Longsword** (75): **79-131** at **1.25** attacks per second",
+             "**Balanced Longsword** (79): **92-124** at **1.2** attacks per second, grants **Parry**",
+             "**Khanda** (77): breaks **Armour** on hit",
+             "**Tyrant Blade** (78): intimidates nearby enemies on kill",
+             "**Lithe Blade** (72): the fastest here at **1.3** attacks per second",
+             "**Flamberge** (71): **8%** critical hit chance"
+            ]
+           }
+          ]
+         },
+         {
+          "id": "2hswords-mid-prices",
+          "label": "Prices",
+          "title": "Prices now",
+          "items": [
+           {
+            "t": "What this shows",
+            "p": [
+             "Current prices for what this craft uses"
+            ]
+           }
+          ],
+          "rewards": {
+           "title": "Mid budget two-hand sword prices",
+           "cats": [],
+           "names": [
+            "Perfect Orb of Transmutation",
+            "Perfect Orb of Augmentation",
+            "Perfect Regal Orb",
+            "Perfect Essence of Abrasion",
+            "Omen of Dextral Crystallisation",
+            "Greater Exalted Orb",
+            "Omen of Sinistral Exaltation",
+            "Preserved Jawbone",
+            "Perfect Exalted Orb",
+            "Ancient Jawbone",
+            "Omen of Abyssal Echoes",
+            "Omen of Light",
+            "Orb of Annulment"
+           ],
+           "recipe": {
+            "items": [
+             {
+              "n": "Perfect Orb of Transmutation"
+             },
+             {
+              "n": "Perfect Orb of Augmentation"
+             },
+             {
+              "n": "Perfect Regal Orb"
+             },
+             {
+              "n": "Perfect Essence of Abrasion"
+             },
+             {
+              "n": "Omen of Dextral Crystallisation"
+             },
+             {
+              "n": "Greater Exalted Orb"
+             },
+             {
+              "n": "a second Greater Exalted Orb",
+              "any": [
+               "Greater Exalted Orb"
+              ]
+             },
+             {
+              "n": "Preserved Jawbone"
+             }
+            ],
+            "ex": 0
            }
           }
          }
@@ -3294,7 +3666,7 @@ function endgame(){
   if(state.guide) return guidePage();
   let sec=ENDGAME_SECTIONS[state.sec], sub="", kw="";
   if(sec.pages){ if(state.ct>=sec.pages.length) state.ct=0; sub=secTabs(sec.pages,state.ct,"ct"); sec=sec.pages[state.ct]; if(sec.pages){ if(state.wt>=sec.pages.length) state.wt=0; sub+=secTabs(sec.pages,state.wt,"wt"); kw=state.wt; sec=sec.pages[state.wt]; } }
-  if(sec.modes){ sub+=secTabs(sec.modes,0,"bm"); return `<div class="head"><h2 class="act">Endgame</h2></div>`+secTabs(ENDGAME_SECTIONS)+sub+sec.modes[0].groups.map(egGroup).join(""); }
+  if(sec.modes){ const bm=Math.min(state.bm,sec.modes.length-1); sub+=secTabs(sec.modes,bm,"bm"); return `<div class="head"><h2 class="act">Endgame</h2></div>`+secTabs(ENDGAME_SECTIONS)+sub+sec.modes[bm].groups.map(egGroup).join(""); }
   if(sec.groups) return `<div class="head"><h2 class="act">Endgame</h2></div>`+secTabs(ENDGAME_SECTIONS)+sub+egGroups(sec.groups,"e"+state.sec+"-"+state.ct+"-"+kw);
   const list=sec.items?sec.items.map(egTip).join(""):orderMechanics(MECHANICS.map(m=>Object.assign({},m,{stats:rewardStats(EG_CATS,m.cat)}))).map(mechanicCard).join("");
   return `<div class="head"><h2 class="act">Endgame</h2></div>`+secTabs(ENDGAME_SECTIONS)+`<ul class="tips">${list}</ul>`;
@@ -3724,7 +4096,7 @@ const TABS=[
  {id:"scanner",label:"Scanner",icon:'<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v10M9.5 9.5c0-1 1-1.6 2.5-1.6s2.5.6 2.5 1.6-1 1.4-2.5 1.8-2.5.8-2.5 1.8 1 1.6 2.5 1.6 2.5-.6 2.5-1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>'},
  {id:"endgame",label:"Endgame",icon:'<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/>'}
 ];
-const state={tab:"campaign",act:"general",sec:0,ct:0,wt:0,gi:{},guide:null,gsec:0,on:{confirmed:true,common:true,unverified:true}};
+const state={tab:"campaign",act:"general",sec:0,ct:0,wt:0,bm:0,gi:{},guide:null,gsec:0,on:{confirmed:true,common:true,unverified:true}};
 try{const s=localStorage.getItem("ec-act"); if(s && ACTS.some(a=>a.id===s)) state.act=s;}catch(e){}
 const h=location.hash.slice(1); if(ACTS.some(a=>a.id===h)) state.act=h; else if(TABS.some(t=>t.id===h)) state.tab=h;
 
@@ -3998,7 +4370,7 @@ function render(){
   const cur=document.querySelector('.node[aria-current="true"]'); if(cur) cur.scrollIntoView({inline:"center",block:"nearest"});
 }
 document.addEventListener("click",e=>{
-  const n=e.target.closest("[data-act]"), t=e.target.closest("[data-tab]"), k=e.target.closest("[data-k]"), sc=e.target.closest("[data-sec]"), gb=e.target.closest("[data-guide]"), gs=e.target.closest("[data-gsec]"), ct=e.target.closest("[data-ct]"), gi=e.target.closest("[data-gi]"), wt=e.target.closest("[data-wt]"), bk=e.target.closest("[data-back]"), jp=e.target.closest("[data-jump]");
+  const n=e.target.closest("[data-act]"), t=e.target.closest("[data-tab]"), k=e.target.closest("[data-k]"), sc=e.target.closest("[data-sec]"), gb=e.target.closest("[data-guide]"), gs=e.target.closest("[data-gsec]"), ct=e.target.closest("[data-ct]"), gi=e.target.closest("[data-gi]"), wt=e.target.closest("[data-wt]"), bm=e.target.closest("[data-bm]"), bk=e.target.closest("[data-back]"), jp=e.target.closest("[data-jump]");
   if(n){state.act=n.dataset.act; state.sec=0; try{localStorage.setItem("ec-act",state.act)}catch(_){} history.replaceState(null,"","#"+state.act); render(); window.scrollTo(0,0);}
   else if(t){state.tab=t.dataset.tab; history.replaceState(null,"","#"+(state.tab==="campaign"?state.act:state.tab)); render(); window.scrollTo(0,0);}
   else if(jp){const el=document.getElementById("sec-"+jp.dataset.jump); if(el) el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});}
@@ -4006,8 +4378,9 @@ document.addEventListener("click",e=>{
   else if(bk){state.guide=null; state.sec=1; render(); window.scrollTo(0,0);}
   else if(gs){state.gsec=+gs.dataset.gsec; render(); }
   else if(gi){const [k,n]=gi.dataset.gi.split("|"); state.gi[k]=+n; render(); window.scrollTo(0,0);}
-  else if(wt){state.wt=+wt.dataset.wt; render(); window.scrollTo(0,0);}
-  else if(ct){state.ct=+ct.dataset.ct; render(); window.scrollTo(0,0);}
+  else if(bm){state.bm=+bm.dataset.bm; render(); window.scrollTo(0,0);}
+  else if(wt){state.wt=+wt.dataset.wt; state.bm=0; render(); window.scrollTo(0,0);}
+  else if(ct){state.ct=+ct.dataset.ct; state.bm=0; render(); window.scrollTo(0,0);}
   else if(sc){state.sec=+sc.dataset.sec; render(); }
   else if(k){const x=k.dataset.k; state.on[x]=!state.on[x]; if(!Object.values(state.on).some(Boolean)) state.on[x]=true; render();}
 });
