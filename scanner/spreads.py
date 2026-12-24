@@ -284,8 +284,8 @@ def prune(hours):
 def item_prices(hours, last, ids):
     """GGG price for every catalogued item that trades against a base currency.
 
-    Price is the median hourly average in Divine over the last WINDOW hours in the market with the most
-    value traded; volume is the Divine traded per hour summed over all markets. Every hour is converted
+    Price is the median hourly average in Divine over the last WINDOW hours in the market where the most
+    units trade; volume is the Divine traded per hour summed over all markets. Every hour is converted
     with that same hour's Divine/Exalted/Chaos averages. change is the median of the last 3 hours over the
     first 3 hours kept (about 24 h). No prices come from anywhere but the digest.
     """
@@ -322,7 +322,7 @@ def item_prices(hours, last, ids):
         mk.setdefault(it, []).append({"p": statistics.median(x[1] for x in rec), "v": statistics.median(x[2] for x in rec), "s": ser})
     out = {}
     for it, ms in mk.items():
-        best = max(ms, key=lambda m: m["v"])
+        best = max(ms, key=lambda m: m["v"] / m["p"])   # most units: a few lopsided Divine trades must not set the price
         ch = None
         if len(best["s"]) >= 12 and best["s"][-1][0] - best["s"][0][0] >= 20 * 3600:     # labelled 24 h, so it needs about a day of hours
             ch = statistics.median(x[1] for x in best["s"][-3:]) / statistics.median(x[1] for x in best["s"][:3]) - 1
