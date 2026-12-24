@@ -922,8 +922,950 @@ const ENDGAME_SECTIONS=[
      }
     ]
    },
-   {"tab": "Boots", "empty": true},
-   {"tab": "Gloves", "empty": true},
+   {
+    "tab": "Boots",
+    "modes": [
+     {
+      "tab": "Budget crafting",
+      "groups": [
+       {
+        "id": "boots-budget-target",
+        "label": "Target",
+        "title": "Finished boots",
+        "items": [
+         {
+          "t": "What it is for",
+          "p": [
+           "Rare boots for a **Cyclone Duelist**",
+           "Look for **movement speed** first, then **life**, then **resistances**",
+           "Early on the build wears **Wake of Destruction**. It is a **unique**, so you buy or find it, you cannot craft it"
+          ]
+         },
+         {
+          "t": "3 prefixes",
+          "p": [
+           "**Movement speed 25-30%** (luck: from the first two orbs)",
+           "**Maximum life 100-119** (from the essence, **guaranteed**)",
+           "**Increased armour** or **flat armour** (luck)"
+          ]
+         },
+         {
+          "t": "3 suffixes",
+          "p": [
+           "**Fire, cold or lightning resistance 21-35%** (luck)",
+           "**Chaos resistance**, alone or together with an element (luck)"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "boots-budget-steps",
+        "label": "Steps",
+        "title": "Boots steps",
+        "items": [
+         {
+          "t": "1. Base",
+          "p": [
+           "Take **Normal** boots at **item level 65** or higher",
+           "**65** opens **30%** movement speed, **82** opens **35%**",
+           "Get a **stack**, because most bases will fail step 2"
+          ]
+         },
+         {
+          "t": "2. Make it Magic",
+          "p": [
+           "Use a **Greater Orb of Transmutation**, then a **Greater Orb of Augmentation**",
+           "These orbs roll only the **higher tiers** of each modifier",
+           "Speed rolls are then **25%**, **30%** or **35%**",
+           "First orb gives **another prefix**: skip the second orb and take the next base",
+           "First orb gives a **suffix**: the second orb adds a prefix, so speed is still possible",
+           "Go on only with **movement speed**"
+          ],
+          "ic": "transmute"
+         },
+         {
+          "t": "3. Essence",
+          "p": [
+           "Use a **Greater Essence of the Body** to make it Rare with **100-119** life",
+           "Need resistance more? For **31-35%** resistance use **Insulation** (fire), **Thawing** (cold) or **Grounding** (lightning), and pick one the item does **not have yet**",
+           "An item holds only **one crafted modifier**, so you get **one essence**"
+          ],
+          "ic": "essence-of-the-body"
+         },
+         {
+          "t": "4. Fill",
+          "p": [
+           "Turn on an **Omen of Greater Exaltation**, then use one **Greater Exalted Orb**",
+           "It adds **two** random modifiers, so the item now has **five**",
+           "Cheaper: two plain **Exalted Orbs**, but they can roll very **low tiers**"
+          ],
+          "ic": "omen-of-greater-exaltation"
+         },
+         {
+          "t": "5. Desecrate",
+          "p": [
+           "Use a **Preserved Rib** and reveal it at the **Well of Souls**",
+           "Pick **one of three** modifiers",
+           "Only one slot is open, so you need **no omen**",
+           "A good suffix here is **13-17%** to **chaos and one element** together"
+          ],
+          "ic": "preserved-rib"
+         }
+        ]
+       },
+       {
+        "id": "boots-budget-miss",
+        "label": "Misses",
+        "title": "When a step misses",
+        "items": [
+         {
+          "t": "No speed in step 2",
+          "p": [
+           "Do not go on, use the **next base**"
+          ]
+         },
+         {
+          "t": "Weak modifiers in step 4",
+          "p": [
+           "Still use the rib, it is cheap",
+           "Speed and life are already there, so the boots are **usable**"
+          ]
+         },
+         {
+          "t": "Bad choices in step 5",
+          "p": [
+           "Take the best one and **stop**",
+           "Removing one bad modifier costs more than a **new pair**"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "boots-budget-cost",
+        "label": "Cost",
+        "title": "What it costs",
+        "items": [
+         {
+          "t": "Before you start",
+          "p": [
+           "Price **finished boots** first",
+           "The total below is for **one try** that works",
+           "It leaves out the bases and the failed rolls in step 2"
+          ]
+         },
+         {
+          "t": "When to stop",
+          "p": [
+           "Step 2: no essence until the boots have **25%** speed or more",
+           "After step 5: stop"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "boots-budget-bases",
+        "label": "Bases",
+        "title": "Bases",
+        "items": [
+         {
+          "t": "Which type",
+          "p": [
+           "Armour boots need only **Strength**, and only armour types can roll **armour also applies to elemental damage**",
+           "Evasion boots are fine too: the late Cyclone setup wears **Cinched Boots**",
+           "The steps are the **same** on every type, so take the one you have the attributes for"
+          ]
+         },
+         {
+          "t": "Boots",
+          "p": [
+           "The number is the **level you need** to use it",
+           "**Tasalian Greaves** (80): **280** armour, **108** Strength",
+           "**Vaal Greaves** (75): **268** armour, **101** Strength",
+           "**Bulwark Greaves** (65): **244** armour, **86** Strength",
+           "**Blacksteel Sabatons** (80): **154** armour and **140** evasion, **59** Strength and **59** Dexterity",
+           "**Drakeskin Boots** (80): **255** evasion, **108** Dexterity",
+           "**Cinched Boots** (65): **222** evasion, **86** Dexterity"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "boots-budget-prices",
+        "label": "Prices",
+        "title": "Prices now",
+        "items": [
+         {
+          "t": "What this shows",
+          "p": [
+           "Current prices for what this craft uses"
+          ]
+         }
+        ],
+        "rewards": {
+         "title": "Budget boots prices",
+         "cats": [],
+         "names": [
+          "Greater Orb of Transmutation",
+          "Greater Orb of Augmentation",
+          "Greater Essence of the Body",
+          "Greater Essence of Insulation",
+          "Greater Essence of Thawing",
+          "Greater Essence of Grounding",
+          "Omen of Greater Exaltation",
+          "Greater Exalted Orb",
+          "Preserved Rib"
+         ],
+         "recipe": {
+          "items": [
+           {
+            "n": "Greater Orb of Transmutation"
+           },
+           {
+            "n": "Greater Orb of Augmentation"
+           },
+           {
+            "n": "Greater Essence of the Body"
+           },
+           {
+            "n": "Omen of Greater Exaltation"
+           },
+           {
+            "n": "Greater Exalted Orb"
+           },
+           {
+            "n": "Preserved Rib"
+           }
+          ],
+          "ex": 0
+         }
+        }
+       }
+      ]
+     },
+     {
+      "tab": "Mid budget crafting",
+      "groups": [
+       {
+        "id": "boots-mid-target",
+        "label": "Target",
+        "title": "Finished boots",
+        "items": [
+         {
+          "t": "3 prefixes",
+          "p": [
+           "**Movement speed 35%** (luck: from the first orb)",
+           "**Maximum life 100-119** (from the essence, **guaranteed**)",
+           "**Increased armour 43-100%** or **flat armour 128-190** (luck)"
+          ]
+         },
+         {
+          "t": "3 suffixes",
+          "p": [
+           "**Fire, cold or lightning resistance**: **26-45%** from step 2, **21-45%** from step 5 (luck)",
+           "**13-17%** to **chaos and one element** together, or another resistance (luck: **one of three** choices)"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "boots-mid-steps",
+        "label": "Steps",
+        "title": "Boots steps",
+        "items": [
+         {
+          "t": "1. Base",
+          "p": [
+           "Take **Normal** boots at **item level 82**",
+           "**82** is needed for **35%** movement speed",
+           "Or buy **Magic** boots that already have **35%** speed, and go to step 3"
+          ]
+         },
+         {
+          "t": "2. Get the speed",
+          "p": [
+           "Use a **Perfect Orb of Transmutation**",
+           "At item level 82 it rolls only **top tiers**, so if speed comes up it is always **35%**",
+           "Another prefix: take the next base",
+           "A strong **suffix**: a **Greater Orb of Augmentation** can still add speed, at **25%**, **30%** or **35%**",
+           "Once you have speed and no suffix, use a **Greater Orb of Augmentation** to add one"
+          ],
+          "ic": "transmute"
+         },
+         {
+          "t": "3. Essence",
+          "p": [
+           "Use a **Greater Essence of the Body** for **100-119** life",
+           "The boots are now Rare with **two prefixes and one suffix**"
+          ],
+          "ic": "essence-of-the-body"
+         },
+         {
+          "t": "4. Third prefix",
+          "p": [
+           "Turn on an **Omen of Sinistral Exaltation**, then use a **Greater Exalted Orb**",
+           "The omen makes it add a **prefix**",
+           "You want **increased armour** or **flat armour**"
+          ],
+          "ic": "omen-of-sinistral-exaltation"
+         },
+         {
+          "t": "5. Second suffix",
+          "p": [
+           "Use one more **Greater Exalted Orb**",
+           "The prefixes are full, so it adds a **suffix** and needs **no omen**"
+          ]
+         },
+         {
+          "t": "6. Last suffix",
+          "p": [
+           "Use a **Preserved Rib** and reveal it at the **Well of Souls**",
+           "Only a suffix is open, so you need **no omen**",
+           "Pick the **resistance** you still need"
+          ],
+          "ic": "preserved-rib"
+         },
+         {
+          "t": "7. Finish",
+          "p": [
+           "Use **Armourer's Scraps** to bring the quality to **20%**",
+           "Add a socket with an **Artificer's Orb**",
+           "**Farrul's Rune of the Chase** adds **5%** movement speed",
+           "**Bat Idol** drops **Blood Ground** while you move. It is not in the price list, so check trade",
+           "Boots normally hold **one** socket, so pick one of the two"
+          ],
+          "ic": "farruls-rune-of-the-chase"
+         }
+        ]
+       },
+       {
+        "id": "boots-mid-miss",
+        "label": "Misses",
+        "title": "When a step misses",
+        "items": [
+         {
+          "t": "Mana in step 4",
+          "p": [
+           "Go on. Speed and life are the prefixes that matter most"
+          ]
+         },
+         {
+          "t": "Bad choices in step 6",
+          "p": [
+           "Take the best one",
+           "For strong boots, turn on an **Omen of Abyssal Echoes** before the reveal to **reroll the three choices once**",
+           "That omen costs more than **all the steps together**"
+          ]
+         },
+         {
+          "t": "Good Rare boots with no speed",
+          "p": [
+           "This is for boots you **found or bought**, not the ones from this craft",
+           "An **Essence of Hysteria** removes a random modifier and adds **30%** movement speed",
+           "Turn on an **Omen of Sinistral Crystallisation** first, so it removes only a **prefix**",
+           "It does not work next to another **crafted modifier**, so not on boots that already had an essence"
+          ],
+          "ic": "essence-of-hysteria"
+         }
+        ]
+       },
+       {
+        "id": "boots-mid-cost",
+        "label": "Cost",
+        "title": "What it costs",
+        "items": [
+         {
+          "t": "Before you start",
+          "p": [
+           "Price **finished boots** with **35%** speed first",
+           "The total below is for **one try** that works",
+           "The real cost is step 2: each failed base uses another **Perfect Orb of Transmutation**",
+           "It leaves out the bases, the failed rolls and step 7"
+          ]
+         },
+         {
+          "t": "Save on step 2",
+          "p": [
+           "If **30%** speed is enough, roll with **Greater Orbs of Transmutation** instead, they are far cheaper"
+          ]
+         },
+         {
+          "t": "When to stop",
+          "p": [
+           "Step 2: no essence without the **speed**",
+           "After step 6: stop"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "boots-mid-bases",
+        "label": "Bases",
+        "title": "Bases",
+        "items": [
+         {
+          "t": "Which type",
+          "p": [
+           "Armour boots need only **Strength**, and only armour types can roll **armour also applies to elemental damage**",
+           "Evasion boots are fine too: the late Cyclone setup wears **Cinched Boots**",
+           "The steps are the **same** on every type, so take the one you have the attributes for"
+          ]
+         },
+         {
+          "t": "Boots",
+          "p": [
+           "The number is the **level you need** to use it",
+           "**Tasalian Greaves** (80): **280** armour, **108** Strength",
+           "**Vaal Greaves** (75): **268** armour, **101** Strength",
+           "**Bulwark Greaves** (65): **244** armour, **86** Strength",
+           "**Blacksteel Sabatons** (80): **154** armour and **140** evasion, **59** Strength and **59** Dexterity",
+           "**Drakeskin Boots** (80): **255** evasion, **108** Dexterity",
+           "**Cinched Boots** (65): **222** evasion, **86** Dexterity"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "boots-mid-prices",
+        "label": "Prices",
+        "title": "Prices now",
+        "items": [
+         {
+          "t": "What this shows",
+          "p": [
+           "Current prices for what this craft uses"
+          ]
+         }
+        ],
+        "rewards": {
+         "title": "Mid budget boots prices",
+         "cats": [],
+         "names": [
+          "Perfect Orb of Transmutation",
+          "Greater Orb of Transmutation",
+          "Greater Orb of Augmentation",
+          "Greater Essence of the Body",
+          "Omen of Sinistral Exaltation",
+          "Greater Exalted Orb",
+          "Preserved Rib",
+          "Omen of Abyssal Echoes",
+          "Essence of Hysteria",
+          "Omen of Sinistral Crystallisation",
+          "Armourer's Scrap",
+          "Artificer's Orb",
+          "Farrul's Rune of the Chase"
+         ],
+         "recipe": {
+          "items": [
+           {
+            "n": "Perfect Orb of Transmutation"
+           },
+           {
+            "n": "Greater Orb of Augmentation"
+           },
+           {
+            "n": "Greater Essence of the Body"
+           },
+           {
+            "n": "Omen of Sinistral Exaltation"
+           },
+           {
+            "n": "Greater Exalted Orb"
+           },
+           {
+            "n": "a second Greater Exalted Orb",
+            "any": [
+             "Greater Exalted Orb"
+            ]
+           },
+           {
+            "n": "Preserved Rib"
+           }
+          ],
+          "ex": 0
+         }
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tab": "Gloves",
+    "modes": [
+     {
+      "tab": "Budget crafting",
+      "groups": [
+       {
+        "id": "gloves-budget-target",
+        "label": "Target",
+        "title": "Finished gloves",
+        "items": [
+         {
+          "t": "What it is for",
+          "p": [
+           "Rare gloves for a **Cyclone Duelist**",
+           "Look for **+2 to all Melee Skills** first, then **attack speed**, then **life** and **resistances**",
+           "**No essence** gives melee skill levels or plain attack speed on gloves, so both come by **luck**"
+          ]
+         },
+         {
+          "t": "3 prefixes",
+          "p": [
+           "**Maximum life 100-119** (from the essence, **guaranteed**)",
+           "**Physical damage to attacks** (luck)",
+           "**Increased armour**, **flat armour** or **accuracy** (luck)"
+          ]
+         },
+         {
+          "t": "3 suffixes",
+          "p": [
+           "**+2 to all Melee Skills** (luck: from the first two orbs)",
+           "**Attack speed 11-16%** (luck)",
+           "**A resistance** (luck)"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "gloves-budget-steps",
+        "label": "Steps",
+        "title": "Gloves steps",
+        "items": [
+         {
+          "t": "1. Base",
+          "p": [
+           "Take **Normal** gloves at **item level 65** or higher",
+           "Get a **stack**, because most bases will fail step 2"
+          ]
+         },
+         {
+          "t": "2. Make it Magic",
+          "p": [
+           "Use a **Greater Orb of Transmutation**, then a **Greater Orb of Augmentation**",
+           "Here **Melee Skills** can only roll **+2**, never +1, and **attack speed** can only roll **14-16%**",
+           "First orb gives **another suffix**: skip the second orb and take the next base",
+           "First orb gives a **prefix**: the second orb adds a suffix, so you still have a chance",
+           "Go on with **+2 Melee Skills**, or with **14-16% attack speed** if you are short on bases"
+          ],
+          "ic": "transmute"
+         },
+         {
+          "t": "3. Essence",
+          "p": [
+           "Use a **Greater Essence of the Body** to make it Rare with **100-119** life",
+           "If the gloves **already have life**, use a resistance essence instead",
+           "For **31-35%** resistance use **Insulation** (fire), **Thawing** (cold) or **Grounding** (lightning), and pick one the item does **not have yet**",
+           "An item holds only **one crafted modifier**, so you get **one essence**"
+          ],
+          "ic": "essence-of-the-body"
+         },
+         {
+          "t": "4. Fill",
+          "p": [
+           "Turn on an **Omen of Greater Exaltation**, then use one **Greater Exalted Orb**",
+           "It adds **two** random modifiers, so the item now has **five**",
+           "Cheaper: two plain **Exalted Orbs**, but they can roll very **low tiers**",
+           "**Melee Skills** can still only roll **+2** here, and **attack speed** rolls **11-16%**"
+          ],
+          "ic": "omen-of-greater-exaltation"
+         },
+         {
+          "t": "5. Desecrate",
+          "p": [
+           "Use a **Preserved Rib** and reveal it at the **Well of Souls**",
+           "Pick **one of three** modifiers",
+           "Only one slot is open, so you need **no omen**"
+          ],
+          "ic": "preserved-rib"
+         }
+        ]
+       },
+       {
+        "id": "gloves-budget-miss",
+        "label": "Misses",
+        "title": "When a step misses",
+        "items": [
+         {
+          "t": "No good suffix in step 2",
+          "p": [
+           "Do not go on, use the **next base**"
+          ]
+         },
+         {
+          "t": "No attack speed after step 5",
+          "p": [
+           "Wear them. **+2 Melee Skills** is the part that matters most"
+          ]
+         },
+         {
+          "t": "Two bad modifiers in step 4",
+          "p": [
+           "Use the rib only if the gloves still beat **what you wear now**"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "gloves-budget-cost",
+        "label": "Cost",
+        "title": "What it costs",
+        "items": [
+         {
+          "t": "Before you start",
+          "p": [
+           "Price **finished gloves** first, and **Magic** gloves with **+2 Melee Skills** too",
+           "The total below is for **one try** that works",
+           "It leaves out the bases and the failed rolls in step 2"
+          ]
+         },
+         {
+          "t": "When to stop",
+          "p": [
+           "Step 2: no essence without **+2 Melee Skills** or **attack speed**",
+           "After step 5: stop"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "gloves-budget-bases",
+        "label": "Bases",
+        "title": "Bases",
+        "items": [
+         {
+          "t": "Which type",
+          "p": [
+           "Armour gloves need only **Strength**, and only armour types can roll **armour also applies to elemental damage**",
+           "The build moves to evasion gloves late, **Grand Bracers**",
+           "**+2 Melee Skills** and **attack speed** roll the **same** on every type"
+          ]
+         },
+         {
+          "t": "Gloves",
+          "p": [
+           "The number is the **level you need** to use it",
+           "**Massive Mitts** (80): **187** armour, **101** Strength",
+           "**Vaal Mitts** (75): **179** armour, **94** Strength",
+           "**Knightly Mitts** (65): **162** armour, **80** Strength",
+           "**Blacksteel Gauntlets** (80): **103** armour and **94** evasion, **55** Strength and **55** Dexterity",
+           "**Polished Bracers** (80): **170** evasion, **101** Dexterity",
+           "**Grand Bracers** (70): **155** evasion, **87** Dexterity"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "gloves-budget-prices",
+        "label": "Prices",
+        "title": "Prices now",
+        "items": [
+         {
+          "t": "What this shows",
+          "p": [
+           "Current prices for what this craft uses"
+          ]
+         }
+        ],
+        "rewards": {
+         "title": "Budget gloves prices",
+         "cats": [],
+         "names": [
+          "Greater Orb of Transmutation",
+          "Greater Orb of Augmentation",
+          "Greater Essence of the Body",
+          "Greater Essence of Insulation",
+          "Greater Essence of Thawing",
+          "Greater Essence of Grounding",
+          "Omen of Greater Exaltation",
+          "Greater Exalted Orb",
+          "Preserved Rib"
+         ],
+         "recipe": {
+          "items": [
+           {
+            "n": "Greater Orb of Transmutation"
+           },
+           {
+            "n": "Greater Orb of Augmentation"
+           },
+           {
+            "n": "Greater Essence of the Body"
+           },
+           {
+            "n": "Omen of Greater Exaltation"
+           },
+           {
+            "n": "Greater Exalted Orb"
+           },
+           {
+            "n": "Preserved Rib"
+           }
+          ],
+          "ex": 0
+         }
+        }
+       }
+      ]
+     },
+     {
+      "tab": "Mid budget crafting",
+      "groups": [
+       {
+        "id": "gloves-mid-target",
+        "label": "Target",
+        "title": "Finished gloves",
+        "items": [
+         {
+          "t": "3 prefixes",
+          "p": [
+           "**Maximum life 100-119** (from the essence, **guaranteed**)",
+           "**Physical damage to attacks**: the top is **12-19 to 22-32** (luck)",
+           "**Increased armour**, **flat armour**, **accuracy** or **elemental damage to attacks** (luck)"
+          ]
+         },
+         {
+          "t": "3 suffixes",
+          "p": [
+           "**+2 to all Melee Skills** (luck: from the first orb)",
+           "**Attack speed 11-16%** (luck: you get **two chances**)",
+           "**A resistance** (luck)"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "gloves-mid-steps",
+        "label": "Steps",
+        "title": "Gloves steps",
+        "items": [
+         {
+          "t": "1. Base",
+          "p": [
+           "Take **Normal** gloves at **item level 82**",
+           "**75** opens the best **physical damage**, **82** opens **41-45%** resistance",
+           "Or buy **Magic** gloves with **+2 Melee Skills**, and go to step 3"
+          ]
+         },
+         {
+          "t": "2. Get the skill levels",
+          "p": [
+           "Use **Greater Orbs of Transmutation** on new bases until one has **+2 to all Melee Skills**",
+           "Then use a **Greater Orb of Augmentation**. The suffix is full, so it adds a **prefix**",
+           "Best is **physical damage**",
+           "Optional: a **Perfect Orb of Augmentation** rolls only **top tiers**"
+          ],
+          "ic": "transmute"
+         },
+         {
+          "t": "3. Essence",
+          "p": [
+           "Use a **Greater Essence of the Body** for **100-119** life",
+           "The gloves are now Rare with **two prefixes and one suffix**",
+           "If they **already have life**, see Misses"
+          ],
+          "ic": "essence-of-the-body"
+         },
+         {
+          "t": "4. First try for attack speed",
+          "p": [
+           "Turn on an **Omen of Dextral Exaltation**, then use a **Greater Exalted Orb**",
+           "The omen makes it add a **suffix**"
+          ]
+         },
+         {
+          "t": "5. Second try",
+          "p": [
+           "Turn on an **Omen of Dextral Necromancy**, then use a **Preserved Rib**",
+           "The omen makes the bone add a **suffix**",
+           "Reveal it at the **Well of Souls** and pick **one of three**",
+           "Take **attack speed** if you do not have it yet, if not a **resistance**"
+          ],
+          "ic": "preserved-rib"
+         },
+         {
+          "t": "6. Last prefix",
+          "p": [
+           "Use one more **Greater Exalted Orb**",
+           "Only a prefix is open now, so you need **no omen**"
+          ]
+         },
+         {
+          "t": "7. Finish",
+          "p": [
+           "Use **Armourer's Scraps** to bring the quality to **20%**",
+           "Add a socket with an **Artificer's Orb**",
+           "**Idol of Sirrius** adds **8%** attack speed. Check its price first, it can cost more than the craft"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "gloves-mid-miss",
+        "label": "Misses",
+        "title": "When a step misses",
+        "items": [
+         {
+          "t": "Life already there after step 2",
+          "p": [
+           "A second life modifier cannot be added, so use a resistance essence",
+           "For **31-35%** resistance use **Insulation** (fire), **Thawing** (cold) or **Grounding** (lightning), and pick one the item does **not have yet**",
+           "Skip step 4 and do step 5",
+           "Then turn on an **Omen of Greater Exaltation** and use one **Greater Exalted Orb**: it fills **both** open prefixes"
+          ],
+          "ic": "greater-essence-of-insulation"
+         },
+         {
+          "t": "No attack speed in step 5",
+          "p": [
+           "For strong gloves, turn on an **Omen of Abyssal Echoes** before the reveal to **reroll the three choices once**",
+           "That omen costs more than **all the steps together**"
+          ]
+         },
+         {
+          "t": "Weak prefix in step 6",
+          "p": [
+           "Keep it, the suffixes are what this craft is for"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "gloves-mid-options",
+        "label": "Options",
+        "title": "One more skill level",
+        "items": [
+         {
+          "t": "Corrupt",
+          "p": [
+           "A **Vaal Orb** can add **+1 to all Melee Skills** to gloves",
+           "The result is **random** and the gloves can **never be changed again**",
+           "Do it only on gloves you can **afford to lose**, after every other step"
+          ],
+          "ic": "vaal"
+         }
+        ]
+       },
+       {
+        "id": "gloves-mid-cost",
+        "label": "Cost",
+        "title": "What it costs",
+        "items": [
+         {
+          "t": "Before you start",
+          "p": [
+           "Price **finished gloves** first",
+           "The total below is for **one try** that works",
+           "It leaves out the bases, the failed rolls in step 2 and step 7"
+          ]
+         },
+         {
+          "t": "When to stop",
+          "p": [
+           "Step 2: no essence without **+2 Melee Skills**",
+           "After step 6: stop, because removing one bad modifier can cost **more than a new try**"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "gloves-mid-bases",
+        "label": "Bases",
+        "title": "Bases",
+        "items": [
+         {
+          "t": "Which type",
+          "p": [
+           "Armour gloves need only **Strength**, and only armour types can roll **armour also applies to elemental damage**",
+           "The build moves to evasion gloves late, **Grand Bracers**",
+           "**+2 Melee Skills** and **attack speed** roll the **same** on every type"
+          ]
+         },
+         {
+          "t": "Gloves",
+          "p": [
+           "The number is the **level you need** to use it",
+           "**Massive Mitts** (80): **187** armour, **101** Strength",
+           "**Vaal Mitts** (75): **179** armour, **94** Strength",
+           "**Knightly Mitts** (65): **162** armour, **80** Strength",
+           "**Blacksteel Gauntlets** (80): **103** armour and **94** evasion, **55** Strength and **55** Dexterity",
+           "**Polished Bracers** (80): **170** evasion, **101** Dexterity",
+           "**Grand Bracers** (70): **155** evasion, **87** Dexterity"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "gloves-mid-prices",
+        "label": "Prices",
+        "title": "Prices now",
+        "items": [
+         {
+          "t": "What this shows",
+          "p": [
+           "Current prices for what this craft uses"
+          ]
+         }
+        ],
+        "rewards": {
+         "title": "Mid budget gloves prices",
+         "cats": [],
+         "names": [
+          "Greater Orb of Transmutation",
+          "Greater Orb of Augmentation",
+          "Perfect Orb of Augmentation",
+          "Greater Essence of the Body",
+          "Greater Essence of Insulation",
+          "Greater Essence of Thawing",
+          "Greater Essence of Grounding",
+          "Omen of Dextral Exaltation",
+          "Greater Exalted Orb",
+          "Omen of Dextral Necromancy",
+          "Preserved Rib",
+          "Omen of Greater Exaltation",
+          "Omen of Abyssal Echoes",
+          "Armourer's Scrap",
+          "Artificer's Orb",
+          "Idol of Sirrius",
+          "Vaal Orb"
+         ],
+         "recipe": {
+          "items": [
+           {
+            "n": "Greater Orb of Transmutation"
+           },
+           {
+            "n": "Greater Orb of Augmentation"
+           },
+           {
+            "n": "Greater Essence of the Body"
+           },
+           {
+            "n": "Omen of Dextral Exaltation"
+           },
+           {
+            "n": "Greater Exalted Orb"
+           },
+           {
+            "n": "Omen of Dextral Necromancy"
+           },
+           {
+            "n": "Preserved Rib"
+           },
+           {
+            "n": "a second Greater Exalted Orb",
+            "any": [
+             "Greater Exalted Orb"
+            ]
+           }
+          ],
+          "ex": 0
+         }
+        }
+       }
+      ]
+     }
+    ]
+   },
    {
     "tab": "Body armour",
     "pages": [
@@ -1202,7 +2144,498 @@ const ENDGAME_SECTIONS=[
      }
     ]
    },
-   {"tab": "Helmet", "empty": true},
+   {
+    "tab": "Helmet",
+    "modes": [
+     {
+      "tab": "Budget crafting",
+      "groups": [
+       {
+        "id": "helmet-budget-unique",
+        "label": "Buy first",
+        "title": "What the build wears",
+        "items": [
+         {
+          "t": "The build uses unique helmets",
+          "p": [
+           "**You cannot craft these**, buy them on trade",
+           "**Constricting Command** is for the Speed setup: it makes you need **2 to 4 fewer enemies** to be **Surrounded**. Buy one with **4**",
+           "Surrounded normally takes **5** enemies within **3** metres, so with **4** fewer, **one** enemy is enough",
+           "**Blood Price** is for the normal endgame setup: **180-220** life and **Blood Magic**",
+           "When you swap Blood Price out, take **Blood Magic** on the **passive tree**"
+          ]
+         },
+         {
+          "t": "No craft for it",
+          "p": [
+           "**No rare helmet modifier, essence or rune** gives fewer enemies to be Surrounded",
+           "A rare helmet is only for the time **before** you can buy the unique"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "helmet-budget-target",
+        "label": "Target",
+        "title": "Finished rare helmet",
+        "items": [
+         {
+          "t": "3 prefixes",
+          "p": [
+           "**Maximum life 120-139** (from the essence, **guaranteed**)",
+           "**Increased armour 56-100%** (luck: from the first two orbs)",
+           "**Flat armour**, or **armour with life** (luck)"
+          ]
+         },
+         {
+          "t": "3 suffixes",
+          "p": [
+           "**Fire, cold or lightning resistance 21-35%** (luck)",
+           "**Chaos resistance**, alone or together with an element (luck)"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "helmet-budget-steps",
+        "label": "Steps",
+        "title": "Helmet steps",
+        "items": [
+         {
+          "t": "1. Base",
+          "p": [
+           "Take a **Normal** helmet at **item level 65** or higher"
+          ]
+         },
+         {
+          "t": "2. Make it Magic",
+          "p": [
+           "Use a **Greater Orb of Transmutation**, then a **Greater Orb of Augmentation**",
+           "These orbs roll only the **higher tiers** of each modifier",
+           "Go on with a good **armour** or **life** prefix, or a **resistance**",
+           "This is easier than on boots or gloves, because **many** results are useful"
+          ],
+          "ic": "transmute"
+         },
+         {
+          "t": "3. Essence",
+          "p": [
+           "Use a **Greater Essence of the Body** to make it Rare with **120-139** life",
+           "If the helmet **already has life**, use a resistance essence instead",
+           "For **31-35%** resistance use **Insulation** (fire), **Thawing** (cold) or **Grounding** (lightning), and pick one the item does **not have yet**",
+           "An item holds only **one crafted modifier**, so you get **one essence**"
+          ],
+          "ic": "essence-of-the-body"
+         },
+         {
+          "t": "4. Fill",
+          "p": [
+           "Turn on an **Omen of Greater Exaltation**, then use one **Greater Exalted Orb**",
+           "It adds **two** random modifiers, so the item now has **five**",
+           "Cheaper: two plain **Exalted Orbs**, but they can roll very **low tiers**"
+          ],
+          "ic": "omen-of-greater-exaltation"
+         },
+         {
+          "t": "5. Desecrate",
+          "p": [
+           "Use a **Preserved Rib** and reveal it at the **Well of Souls**",
+           "Pick **one of three** modifiers",
+           "Only one slot is open, so you need **no omen**"
+          ],
+          "ic": "preserved-rib"
+         }
+        ]
+       },
+       {
+        "id": "helmet-budget-miss",
+        "label": "Misses",
+        "title": "When a step misses",
+        "items": [
+         {
+          "t": "Bad first orbs",
+          "p": [
+           "Use the **next base**, the orbs are cheap"
+          ]
+         },
+         {
+          "t": "Weak modifiers later",
+          "p": [
+           "Wear it anyway and save for the **unique**",
+           "Do not buy omens to fix this helmet"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "helmet-budget-cost",
+        "label": "Cost",
+        "title": "What it costs",
+        "items": [
+         {
+          "t": "Before you start",
+          "p": [
+           "Price the **unique** you want first",
+           "If you can afford it now, **skip this craft**",
+           "The total below is for **one try** that works, without the bases and failed rolls"
+          ]
+         },
+         {
+          "t": "When to stop",
+          "p": [
+           "After **one** usable helmet"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "helmet-budget-bases",
+        "label": "Bases",
+        "title": "Bases",
+        "items": [
+         {
+          "t": "Which type",
+          "p": [
+           "Armour helmets have the most armour and need only **Strength**",
+           "The hybrid type splits the need between **Strength** and **Dexterity**",
+           "**Constricting Command** needs **54** Dexterity, **Blood Price** needs **73** Strength"
+          ]
+         },
+         {
+          "t": "Helmets",
+          "p": [
+           "The number is the **level you need** to use it",
+           "**Imperial Greathelm** (80): **374** armour, **115** Strength",
+           "**Paragon Greathelm** (75): **357** armour, **107** Strength",
+           "**Warmonger Greathelm** (65): **325** armour, **91** Strength",
+           "**Gladiatorial Helm** (80): **206** armour and **187** evasion, **63** Strength and **63** Dexterity"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "helmet-budget-prices",
+        "label": "Prices",
+        "title": "Prices now",
+        "items": [
+         {
+          "t": "What this shows",
+          "p": [
+           "Current prices for what this craft uses"
+          ]
+         }
+        ],
+        "rewards": {
+         "title": "Budget helmet prices",
+         "cats": [],
+         "names": [
+          "Greater Orb of Transmutation",
+          "Greater Orb of Augmentation",
+          "Greater Essence of the Body",
+          "Greater Essence of Insulation",
+          "Greater Essence of Thawing",
+          "Greater Essence of Grounding",
+          "Omen of Greater Exaltation",
+          "Greater Exalted Orb",
+          "Preserved Rib"
+         ],
+         "recipe": {
+          "items": [
+           {
+            "n": "Greater Orb of Transmutation"
+           },
+           {
+            "n": "Greater Orb of Augmentation"
+           },
+           {
+            "n": "Greater Essence of the Body"
+           },
+           {
+            "n": "Omen of Greater Exaltation"
+           },
+           {
+            "n": "Greater Exalted Orb"
+           },
+           {
+            "n": "Preserved Rib"
+           }
+          ],
+          "ex": 0
+         }
+        }
+       }
+      ]
+     },
+     {
+      "tab": "Mid budget crafting",
+      "groups": [
+       {
+        "id": "helmet-mid-unique",
+        "label": "Buy first",
+        "title": "What the build wears",
+        "items": [
+         {
+          "t": "The build uses unique helmets",
+          "p": [
+           "**You cannot craft these**, buy them on trade",
+           "**Constricting Command** is for the Speed setup: it makes you need **2 to 4 fewer enemies** to be **Surrounded**. Buy one with **4**",
+           "Surrounded normally takes **5** enemies within **3** metres, so with **4** fewer, **one** enemy is enough",
+           "**Blood Price** is for the normal endgame setup: **180-220** life and **Blood Magic**",
+           "When you swap Blood Price out, take **Blood Magic** on the **passive tree**"
+          ]
+         },
+         {
+          "t": "No craft for it",
+          "p": [
+           "**No rare helmet modifier, essence or rune** gives fewer enemies to be Surrounded",
+           "A rare helmet is only for the time **before** you can buy the unique"
+          ]
+         },
+         {
+          "t": "Improve the unique",
+          "p": [
+           "A **Divine Orb** rerolls the numbers of a unique that is **not corrupted**, so a **2** or **3** can become a **4**, but it is random",
+           "Buying one that already has **4** is safer",
+           "**Tzamoto's Soul Core of Ferocity** adds **+4 to Maximum Rage** in any helmet",
+           "A **Greater Body Rune** adds **75** life and is far cheaper"
+          ],
+          "ic": "tzamotos-soul-core-of-ferocity"
+         }
+        ]
+       },
+       {
+        "id": "helmet-mid-target",
+        "label": "Target",
+        "title": "Finished rare helmet",
+        "items": [
+         {
+          "t": "When to make one",
+          "p": [
+           "Only if you still need **life and resistances** more than what the unique gives"
+          ]
+         },
+         {
+          "t": "3 prefixes",
+          "p": [
+           "**Maximum life 120-139** (from the essence, **guaranteed**)",
+           "**Increased armour**: **92-100%** is the top (luck)",
+           "**Flat armour**: **191-221** is the top (luck)"
+          ]
+         },
+         {
+          "t": "3 suffixes",
+          "p": [
+           "**Fire, cold or lightning resistance**: **36-45%** from the first orb, **21-45%** later (luck)",
+           "**13-17%** to **chaos and one element** together, or **10-20%** of damage taken **recouped as life** (luck: **one of three** choices)"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "helmet-mid-steps",
+        "label": "Steps",
+        "title": "Helmet steps",
+        "items": [
+         {
+          "t": "1. Base",
+          "p": [
+           "Take a **Normal** helmet at **item level 82**",
+           "**82** opens **41-45%** resistance"
+          ]
+         },
+         {
+          "t": "2. Make it Magic",
+          "p": [
+           "Use a **Perfect Orb of Transmutation**: it rolls only **top tiers**",
+           "Keep **36-45%** resistance, **24-27%** chaos resistance or **92-100%** increased armour",
+           "Then use a **Greater Orb of Augmentation** to fill the other side"
+          ],
+          "ic": "transmute"
+         },
+         {
+          "t": "3. Essence",
+          "p": [
+           "Use a **Greater Essence of the Body** for **120-139** life",
+           "The helmet is now Rare with **two prefixes and one suffix**",
+           "If it **already has life**, see Misses"
+          ],
+          "ic": "essence-of-the-body"
+         },
+         {
+          "t": "4. Third prefix",
+          "p": [
+           "Turn on an **Omen of Sinistral Exaltation**, then use a **Greater Exalted Orb**",
+           "You want the **armour** prefix you do not have yet"
+          ],
+          "ic": "omen-of-sinistral-exaltation"
+         },
+         {
+          "t": "5. Second suffix",
+          "p": [
+           "Use one more **Greater Exalted Orb**",
+           "The prefixes are full, so it adds a **suffix** and needs **no omen**"
+          ]
+         },
+         {
+          "t": "6. Last suffix",
+          "p": [
+           "Use a **Preserved Rib** and reveal it at the **Well of Souls**",
+           "Only a suffix is open, so you need **no omen**",
+           "Pick the **resistance** you need, or **damage recouped as life**"
+          ],
+          "ic": "preserved-rib"
+         },
+         {
+          "t": "7. Finish",
+          "p": [
+           "Use **Armourer's Scraps** to bring the quality to **20%**",
+           "Add a socket with an **Artificer's Orb** and put in a **Greater Body Rune**"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "helmet-mid-miss",
+        "label": "Misses",
+        "title": "When a step misses",
+        "items": [
+         {
+          "t": "Life already there after step 2",
+          "p": [
+           "Use a **Greater Essence of Ruin** for **16-19%** chaos resistance, or a resistance essence",
+           "For **31-35%** resistance use **Insulation** (fire), **Thawing** (cold) or **Grounding** (lightning), and pick one the item does **not have yet**",
+           "Then do step 4 and step 5",
+           "Step 5 can now add a prefix **or** a suffix, and the rib fills the **last** slot"
+          ],
+          "ic": "greater-essence-of-ruin"
+         },
+         {
+          "t": "Bad prefix in step 4",
+          "p": [
+           "Go on, the next two steps are cheap"
+          ]
+         },
+         {
+          "t": "Bad choices in step 6",
+          "p": [
+           "Take the best one",
+           "Do not buy an **Omen of Abyssal Echoes** for this helmet, put that money into the **unique**"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "helmet-mid-cost",
+        "label": "Cost",
+        "title": "What it costs",
+        "items": [
+         {
+          "t": "Before you start",
+          "p": [
+           "Price the **unique** first, it is the better place for your money",
+           "The total below is for **one try** that works",
+           "It leaves out the bases, the failed rolls in step 2 and step 7"
+          ]
+         },
+         {
+          "t": "When to stop",
+          "p": [
+           "After step 6: stop"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "helmet-mid-bases",
+        "label": "Bases",
+        "title": "Bases",
+        "items": [
+         {
+          "t": "Which type",
+          "p": [
+           "Armour helmets have the most armour and need only **Strength**",
+           "The hybrid type splits the need between **Strength** and **Dexterity**",
+           "**Constricting Command** needs **54** Dexterity, **Blood Price** needs **73** Strength"
+          ]
+         },
+         {
+          "t": "Helmets",
+          "p": [
+           "The number is the **level you need** to use it",
+           "**Imperial Greathelm** (80): **374** armour, **115** Strength",
+           "**Paragon Greathelm** (75): **357** armour, **107** Strength",
+           "**Warmonger Greathelm** (65): **325** armour, **91** Strength",
+           "**Gladiatorial Helm** (80): **206** armour and **187** evasion, **63** Strength and **63** Dexterity"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "helmet-mid-prices",
+        "label": "Prices",
+        "title": "Prices now",
+        "items": [
+         {
+          "t": "What this shows",
+          "p": [
+           "Current prices for what this craft uses"
+          ]
+         }
+        ],
+        "rewards": {
+         "title": "Mid budget helmet prices",
+         "cats": [],
+         "names": [
+          "Perfect Orb of Transmutation",
+          "Greater Orb of Augmentation",
+          "Greater Essence of the Body",
+          "Greater Essence of Ruin",
+          "Greater Essence of Insulation",
+          "Greater Essence of Thawing",
+          "Greater Essence of Grounding",
+          "Omen of Sinistral Exaltation",
+          "Greater Exalted Orb",
+          "Preserved Rib",
+          "Armourer's Scrap",
+          "Artificer's Orb",
+          "Greater Body Rune",
+          "Tzamoto's Soul Core of Ferocity"
+         ],
+         "recipe": {
+          "items": [
+           {
+            "n": "Perfect Orb of Transmutation"
+           },
+           {
+            "n": "Greater Orb of Augmentation"
+           },
+           {
+            "n": "Greater Essence of the Body"
+           },
+           {
+            "n": "Omen of Sinistral Exaltation"
+           },
+           {
+            "n": "Greater Exalted Orb"
+           },
+           {
+            "n": "a second Greater Exalted Orb",
+            "any": [
+             "Greater Exalted Orb"
+            ]
+           },
+           {
+            "n": "Preserved Rib"
+           }
+          ],
+          "ex": 0
+         }
+        }
+       }
+      ]
+     }
+    ]
+   },
    {
     "tab": "Weapons",
     "pages": [
