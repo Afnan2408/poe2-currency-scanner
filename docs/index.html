@@ -1190,382 +1190,392 @@ const ENDGAME_SECTIONS=[
    },
    {
     "tab": "Body armour",
-    "modes": [
+    "pages": [
      {
-      "tab": "Budget crafting",
-      "groups": [
+      "tab": "Armour",
+      "modes": [
        {
-        "id": "bd-target",
-        "label": "Target",
-        "title": "What to aim for",
-        "items": [
+        "tab": "Mid budget crafting",
+        "groups": [
          {
-          "t": "Modifiers",
-          "p": [
-           "Energy shield bodies: **flat, % increased or hybrid** energy shield prefixes",
-           "**Spirit**",
-           "Three **elemental resistances** on the suffixes",
-           "**Item level 82** for the top resistance tier"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "bd-steps",
-        "label": "Steps",
-        "title": "Steps",
-        "items": [
-         {
-          "t": "Energy shield or life armour",
-          "p": [
-           "Buy a **Magic** base with high **flat energy shield or life** and a resistance",
-           "Use a **Greater Essence**",
-           "Use a **Preserved Rib** (armour only) with **Omen of Sinistral Necromancy** for a desecrated prefix",
-           "Fill the open suffixes with **Exalted Orbs**"
-          ],
-          "ic": "preserved-rib"
-         }
-        ]
-       },
-       {
-        "id": "bd-cost",
-        "label": "Cost",
-        "title": "What it costs",
-        "items": [
-         {
-          "t": "Before you start",
-          "p": [
-           "Price the **finished item** first",
-           "Then add up the **Prices** tab before you craft"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "bd-bases",
-        "label": "Bases",
-        "title": "Bases",
-        "items": [
-         {
-          "t": "Level 80 bases",
-          "p": [
-           "**Warlord Cuirass**: armour, and its implicit adds some Armour to elemental damage",
-           "**Corsair Coat**: evasion, with **5% movement speed**",
-           "**Feathered Raiment**: energy shield, and **Vile Robe** (level 65) is the top energy shield base",
-           "**Seastorm Mantle**: armour and energy shield, recoups damage as life"
+          "id": "bd-mid-target",
+          "label": "Target",
+          "title": "Finished armour",
+          "items": [
+           {
+            "t": "3 prefixes",
+            "p": [
+             "**Maximum life**: **160-199** is good, **225-250** is the top",
+             "**Flat armour**: **191-248** is good, **278-310** is the top",
+             "**Increased armour**: **80-100%** is good, **101-110%** is the top",
+             "You start with **one** of these, the other two come by **luck**"
+            ]
+           },
+           {
+            "t": "3 suffixes",
+            "p": [
+             "**Armour also applies to elemental damage 32-50%** (you start with it, **38%** or more is good)",
+             "**Chaos resistance 16-19%** (from the essence, **guaranteed**)",
+             "**Fire, cold or lightning resistance 21-45%** (luck)"
+            ]
+           }
           ]
          },
          {
-          "t": "Implicits count",
-          "p": [
-           "An implicit such as **movement speed** or **recoup** can beat a few points of defence"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "bd-prices",
-        "label": "Prices",
-        "title": "Prices now",
-        "items": [
-         {
-          "t": "What this shows",
-          "p": [
-           "Current prices for what this craft uses"
-          ]
-         }
-        ],
-        "rewards": {
-         "title": "Armour craft prices",
-         "cats": [],
-         "names": [
-          "Greater Essence of Enhancement",
-          "Preserved Rib",
-          "Omen of Sinistral Necromancy"
-         ],
-         "recipe": {
+          "id": "bd-mid-steps",
+          "label": "Steps",
+          "title": "Armour body steps",
           "items": [
            {
-            "n": "Greater Essence of Enhancement"
+            "t": "1. Base",
+            "p": [
+             "Use a **strength** body armour at **item level 82**",
+             "That opens **every tier** of these modifiers",
+             "Quick way: buy a **Magic** one that already passes the check in step 2, then go to step 3",
+             "Or get a stack of **Normal** ones and roll them yourself"
+            ]
            },
            {
-            "n": "Preserved Rib"
+            "t": "2. Get the two starting modifiers",
+            "p": [
+             "Use a **Greater Orb of Transmutation**, then a **Greater Orb of Augmentation**",
+             "Their modifiers are **level 44** or higher",
+             "You need **armour also applies to elemental damage** and **one** of the three prefixes",
+             "If the first orb gives neither, skip the second orb and take the next base",
+             "Expect to use **many bases**, but the orbs are cheap"
+            ],
+            "ic": "greater-orb-of-transmutation"
            },
            {
-            "n": "Omen of Sinistral Necromancy"
+            "t": "3. Essence",
+            "p": [
+             "Use a **Greater Essence of Ruin** to make it Rare",
+             "It keeps both modifiers and adds **16-19% chaos resistance**",
+             "An item holds only **one crafted modifier**, so do not plan a second essence"
+            ],
+            "ic": "greater-essence-of-ruin"
+           },
+           {
+            "t": "4. Second prefix",
+            "p": [
+             "Turn on an **Omen of Sinistral Exaltation**, then use a **Greater Exalted Orb**",
+             "The omen makes it add a **prefix**",
+             "Go on if you get **life**, **flat armour** or **increased armour**",
+             "A mixed modifier is fine too: **armour with increased armour**, or **increased armour with life**",
+             "**Thorns** or **Spirit** is a miss"
+            ],
+            "ic": "omen-of-sinistral-exaltation"
+           },
+           {
+            "t": "5. Third prefix",
+            "p": [
+             "Turn on an **Omen of Sinistral Necromancy**, then use a **Preserved Rib**",
+             "Reveal it at the **Well of Souls** and pick **one of three** modifiers",
+             "Take the prefix you still need",
+             "On body armour these prefixes are the **normal** ones, so life and armour can show up"
+            ],
+            "ic": "preserved-rib"
+           },
+           {
+            "t": "6. Last suffix",
+            "p": [
+             "Use one more **Greater Exalted Orb**",
+             "Only a suffix is open now, so you need **no omen**",
+             "Hope for the **elemental resistance** you need"
+            ],
+            "ic": "greater-exalted-orb"
+           },
+           {
+            "t": "7. Finish",
+            "p": [
+             "Use **Armourer's Scraps** to bring the quality to **20%**",
+             "Add sockets with an **Artificer's Orb**",
+             "A **Greater Body Rune** adds **75** life",
+             "A **Soul Core of Tacati** adds **13%** chaos resistance"
+            ],
+            "ic": "greater-body-rune"
+           }
+          ]
+         },
+         {
+          "id": "bd-mid-miss",
+          "label": "Misses",
+          "title": "When a step misses",
+          "items": [
+           {
+            "t": "Bad prefix in step 4",
+            "p": [
+             "Stop here and sell or keep the item, because the costly part is **step 5**",
+             "Or, if the rest is strong, mark the bad prefix with an **Undying Hide** and reforge the item",
+             "The marked modifier becomes a **random new one** of **level 50** or higher, and it is **locked** on the item",
+             "Do this **before** the rib",
+             "The hide is not in the price list below, so check its price on trade"
+            ]
+           },
+           {
+            "t": "Bad choices in step 5",
+            "p": [
+             "Take a **mixed armour** prefix if one is there",
+             "For a strong item, turn on an **Omen of Abyssal Echoes** before the reveal: it lets you **reroll the three choices once**"
+            ],
+            "ic": "omen-of-abyssal-echoes"
+           },
+           {
+            "t": "Bad suffix in step 6",
+            "p": [
+             "Keep it, the five modifiers you wanted are already there"
+            ]
+           }
+          ]
+         },
+         {
+          "id": "bd-mid-options",
+          "label": "Options",
+          "title": "Other choices",
+          "items": [
+           {
+            "t": "More chaos resistance",
+            "p": [
+             "Swap the last two steps",
+             "Fill the third prefix with a second **Omen of Sinistral Exaltation** and a **Greater Exalted Orb**",
+             "Then use the rib with an **Omen of Dextral Necromancy** on the last suffix",
+             "It can offer **13-17%** to **chaos and one element** together"
+            ],
+            "ic": "omen-of-dextral-necromancy"
+           },
+           {
+            "t": "Better rolls",
+            "p": [
+             "Check the price list first, and use these only on a **strong item**",
+             "**Ancient Rib** in step 5: modifiers of **level 40** or higher",
+             "**Perfect Exalted Orb** in step 4 or 6: modifiers of **level 50** or higher"
+            ],
+            "ic": "ancient-rib"
+           }
+          ]
+         },
+         {
+          "id": "bd-mid-cost",
+          "label": "Cost",
+          "title": "What it costs",
+          "items": [
+           {
+            "t": "Before you start",
+            "p": [
+             "Price the **finished armour** first",
+             "The total below is for **one try** that works",
+             "It leaves out the bases, failed rolls in step 2, and the finish in step 7"
+            ]
+           },
+           {
+            "t": "When to stop",
+            "p": [
+             "Step 2: no essence until **both** starting modifiers are there",
+             "Step 4: no rib after a **bad prefix**",
+             "After step 6: stop, because removing one bad modifier can cost **more than a new try**"
+            ]
+           }
+          ]
+         },
+         {
+          "id": "bd-mid-bases",
+          "label": "Bases",
+          "title": "Bases",
+          "items": [
+           {
+            "t": "Armour bodies",
+            "p": [
+             "The number is the **level you need** to use it",
+             "**Warlord Cuirass** (80): **496** armour, and **15-25%** of armour also applies to elemental damage. The best fit here",
+             "**Abyssal Cuirass** (73): **570** armour, the most here",
+             "**Utzaal Cuirass** (75): **496** armour and **30-40%** increased stun threshold",
+             "**Ornate Plate** (70): **496** armour, regenerates **1.5-2.5%** of life per second"
+            ]
+           }
+          ]
+         },
+         {
+          "id": "bd-mid-prices",
+          "label": "Prices",
+          "title": "Prices now",
+          "items": [
+           {
+            "t": "What this shows",
+            "p": [
+             "Current prices for what this craft uses"
+            ]
            }
           ],
-          "ex": 2
+          "rewards": {
+           "title": "Mid budget armour body prices",
+           "cats": [],
+           "names": [
+            "Greater Orb of Transmutation",
+            "Greater Orb of Augmentation",
+            "Greater Essence of Ruin",
+            "Omen of Sinistral Exaltation",
+            "Greater Exalted Orb",
+            "Omen of Sinistral Necromancy",
+            "Preserved Rib",
+            "Omen of Dextral Necromancy",
+            "Omen of Abyssal Echoes",
+            "Ancient Rib",
+            "Perfect Exalted Orb",
+            "Armourer's Scrap",
+            "Artificer's Orb",
+            "Greater Body Rune",
+            "Soul Core of Tacati"
+           ],
+           "recipe": {
+            "items": [
+             {
+              "n": "Greater Orb of Transmutation"
+             },
+             {
+              "n": "Greater Orb of Augmentation"
+             },
+             {
+              "n": "Greater Essence of Ruin"
+             },
+             {
+              "n": "Omen of Sinistral Exaltation"
+             },
+             {
+              "n": "Greater Exalted Orb"
+             },
+             {
+              "n": "a second Greater Exalted Orb",
+              "any": [
+               "Greater Exalted Orb"
+              ]
+             },
+             {
+              "n": "Omen of Sinistral Necromancy"
+             },
+             {
+              "n": "Preserved Rib"
+             }
+            ],
+            "ex": 0
+           }
+          }
          }
-        }
+        ]
        }
       ]
      },
      {
-      "tab": "Mid budget crafting",
-      "groups": [
+      "tab": "Energy shield",
+      "modes": [
        {
-        "id": "bd-mid-target",
-        "label": "Target",
-        "title": "Finished armour",
-        "items": [
+        "tab": "Budget crafting",
+        "groups": [
          {
-          "t": "3 prefixes",
-          "p": [
-           "**Maximum life**: **160-199** is good, **225-250** is the top",
-           "**Flat armour**: **191-248** is good, **278-310** is the top",
-           "**Increased armour**: **80-100%** is good, **101-110%** is the top",
-           "You start with **one** of these, the other two come by **luck**"
-          ]
-         },
-         {
-          "t": "3 suffixes",
-          "p": [
-           "**Armour also applies to elemental damage 32-50%** (you start with it, **38%** or more is good)",
-           "**Chaos resistance 16-19%** (from the essence, **guaranteed**)",
-           "**Fire, cold or lightning resistance 21-45%** (luck)"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "bd-mid-steps",
-        "label": "Steps",
-        "title": "Armour body steps",
-        "items": [
-         {
-          "t": "1. Base",
-          "p": [
-           "Use a **strength** body armour at **item level 82**",
-           "That opens **every tier** of these modifiers",
-           "Quick way: buy a **Magic** one that already passes the check in step 2, then go to step 3",
-           "Or get a stack of **Normal** ones and roll them yourself"
-          ]
-         },
-         {
-          "t": "2. Get the two starting modifiers",
-          "p": [
-           "Use a **Greater Orb of Transmutation**, then a **Greater Orb of Augmentation**",
-           "Their modifiers are **level 44** or higher",
-           "You need **armour also applies to elemental damage** and **one** of the three prefixes",
-           "If the first orb gives neither, skip the second orb and take the next base",
-           "Expect to use **many bases**, but the orbs are cheap"
-          ],
-          "ic": "greater-orb-of-transmutation"
-         },
-         {
-          "t": "3. Essence",
-          "p": [
-           "Use a **Greater Essence of Ruin** to make it Rare",
-           "It keeps both modifiers and adds **16-19% chaos resistance**",
-           "An item holds only **one crafted modifier**, so do not plan a second essence"
-          ],
-          "ic": "greater-essence-of-ruin"
-         },
-         {
-          "t": "4. Second prefix",
-          "p": [
-           "Turn on an **Omen of Sinistral Exaltation**, then use a **Greater Exalted Orb**",
-           "The omen makes it add a **prefix**",
-           "Go on if you get **life**, **flat armour** or **increased armour**",
-           "A mixed modifier is fine too: **armour with increased armour**, or **increased armour with life**",
-           "**Thorns** or **Spirit** is a miss"
-          ],
-          "ic": "omen-of-sinistral-exaltation"
-         },
-         {
-          "t": "5. Third prefix",
-          "p": [
-           "Turn on an **Omen of Sinistral Necromancy**, then use a **Preserved Rib**",
-           "Reveal it at the **Well of Souls** and pick **one of three** modifiers",
-           "Take the prefix you still need",
-           "On body armour these prefixes are the **normal** ones, so life and armour can show up"
-          ],
-          "ic": "preserved-rib"
-         },
-         {
-          "t": "6. Last suffix",
-          "p": [
-           "Use one more **Greater Exalted Orb**",
-           "Only a suffix is open now, so you need **no omen**",
-           "Hope for the **elemental resistance** you need"
-          ],
-          "ic": "greater-exalted-orb"
-         },
-         {
-          "t": "7. Finish",
-          "p": [
-           "Use **Armourer's Scraps** to bring the quality to **20%**",
-           "Add sockets with an **Artificer's Orb**",
-           "A **Greater Body Rune** adds **75** life",
-           "A **Soul Core of Tacati** adds **13%** chaos resistance"
-          ],
-          "ic": "greater-body-rune"
-         }
-        ]
-       },
-       {
-        "id": "bd-mid-miss",
-        "label": "Misses",
-        "title": "When a step misses",
-        "items": [
-         {
-          "t": "Bad prefix in step 4",
-          "p": [
-           "Stop here and sell or keep the item, because the costly part is **step 5**",
-           "Or, if the rest is strong, mark the bad prefix with an **Undying Hide** and reforge the item",
-           "The marked modifier becomes a **random new one** of **level 50** or higher, and it is **locked** on the item",
-           "Do this **before** the rib",
-           "The hide is not in the price list below, so check its price on trade"
-          ]
-         },
-         {
-          "t": "Bad choices in step 5",
-          "p": [
-           "Take a **mixed armour** prefix if one is there",
-           "For a strong item, turn on an **Omen of Abyssal Echoes** before the reveal: it lets you **reroll the three choices once**"
-          ],
-          "ic": "omen-of-abyssal-echoes"
-         },
-         {
-          "t": "Bad suffix in step 6",
-          "p": [
-           "Keep it, the five modifiers you wanted are already there"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "bd-mid-options",
-        "label": "Options",
-        "title": "Other choices",
-        "items": [
-         {
-          "t": "More chaos resistance",
-          "p": [
-           "Swap the last two steps",
-           "Fill the third prefix with a second **Omen of Sinistral Exaltation** and a **Greater Exalted Orb**",
-           "Then use the rib with an **Omen of Dextral Necromancy** on the last suffix",
-           "It can offer **13-17%** to **chaos and one element** together"
-          ],
-          "ic": "omen-of-dextral-necromancy"
-         },
-         {
-          "t": "Better rolls",
-          "p": [
-           "Check the price list first, and use these only on a **strong item**",
-           "**Ancient Rib** in step 5: modifiers of **level 40** or higher",
-           "**Perfect Exalted Orb** in step 4 or 6: modifiers of **level 50** or higher"
-          ],
-          "ic": "ancient-rib"
-         }
-        ]
-       },
-       {
-        "id": "bd-mid-cost",
-        "label": "Cost",
-        "title": "What it costs",
-        "items": [
-         {
-          "t": "Before you start",
-          "p": [
-           "Price the **finished armour** first",
-           "The total below is for **one try** that works",
-           "It leaves out the bases, failed rolls in step 2, and the finish in step 7"
-          ]
-         },
-         {
-          "t": "When to stop",
-          "p": [
-           "Step 2: no essence until **both** starting modifiers are there",
-           "Step 4: no rib after a **bad prefix**",
-           "After step 6: stop, because removing one bad modifier can cost **more than a new try**"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "bd-mid-bases",
-        "label": "Bases",
-        "title": "Bases",
-        "items": [
-         {
-          "t": "Armour bodies",
-          "p": [
-           "The number is the **level you need** to use it",
-           "**Warlord Cuirass** (80): **496** armour, and **15-25%** of armour also applies to elemental damage. The best fit here",
-           "**Abyssal Cuirass** (73): **570** armour, the most here",
-           "**Utzaal Cuirass** (75): **496** armour and **30-40%** increased stun threshold",
-           "**Ornate Plate** (70): **496** armour, regenerates **1.5-2.5%** of life per second"
-          ]
-         }
-        ]
-       },
-       {
-        "id": "bd-mid-prices",
-        "label": "Prices",
-        "title": "Prices now",
-        "items": [
-         {
-          "t": "What this shows",
-          "p": [
-           "Current prices for what this craft uses"
-          ]
-         }
-        ],
-        "rewards": {
-         "title": "Mid budget armour body prices",
-         "cats": [],
-         "names": [
-          "Greater Orb of Transmutation",
-          "Greater Orb of Augmentation",
-          "Greater Essence of Ruin",
-          "Omen of Sinistral Exaltation",
-          "Greater Exalted Orb",
-          "Omen of Sinistral Necromancy",
-          "Preserved Rib",
-          "Omen of Dextral Necromancy",
-          "Omen of Abyssal Echoes",
-          "Ancient Rib",
-          "Perfect Exalted Orb",
-          "Armourer's Scrap",
-          "Artificer's Orb",
-          "Greater Body Rune",
-          "Soul Core of Tacati"
-         ],
-         "recipe": {
+          "id": "bd-target",
+          "label": "Target",
+          "title": "What to aim for",
           "items": [
            {
-            "n": "Greater Orb of Transmutation"
-           },
+            "t": "Modifiers",
+            "p": [
+             "Energy shield bodies: **flat, % increased or hybrid** energy shield prefixes",
+             "**Spirit**",
+             "Three **elemental resistances** on the suffixes",
+             "**Item level 82** for the top resistance tier"
+            ]
+           }
+          ]
+         },
+         {
+          "id": "bd-steps",
+          "label": "Steps",
+          "title": "Steps",
+          "items": [
            {
-            "n": "Greater Orb of Augmentation"
-           },
+            "t": "Energy shield or life armour",
+            "p": [
+             "Buy a **Magic** base with high **flat energy shield or life** and a resistance",
+             "Use a **Greater Essence**",
+             "Use a **Preserved Rib** (armour only) with **Omen of Sinistral Necromancy** for a desecrated prefix",
+             "Fill the open suffixes with **Exalted Orbs**"
+            ],
+            "ic": "preserved-rib"
+           }
+          ]
+         },
+         {
+          "id": "bd-cost",
+          "label": "Cost",
+          "title": "What it costs",
+          "items": [
            {
-            "n": "Greater Essence of Ruin"
-           },
+            "t": "Before you start",
+            "p": [
+             "Price the **finished item** first",
+             "Then add up the **Prices** tab before you craft"
+            ]
+           }
+          ]
+         },
+         {
+          "id": "bd-bases",
+          "label": "Bases",
+          "title": "Bases",
+          "items": [
            {
-            "n": "Omen of Sinistral Exaltation"
-           },
-           {
-            "n": "Greater Exalted Orb"
-           },
-           {
-            "n": "a second Greater Exalted Orb",
-            "any": [
-             "Greater Exalted Orb"
+            "t": "Level 80 bases",
+            "p": [
+             "**Warlord Cuirass**: armour, and its implicit adds some Armour to elemental damage",
+             "**Corsair Coat**: evasion, with **5% movement speed**",
+             "**Feathered Raiment**: energy shield, and **Vile Robe** (level 65) is the top energy shield base",
+             "**Seastorm Mantle**: armour and energy shield, recoups damage as life"
             ]
            },
            {
-            "n": "Omen of Sinistral Necromancy"
-           },
+            "t": "Implicits count",
+            "p": [
+             "An implicit such as **movement speed** or **recoup** can beat a few points of defence"
+            ]
+           }
+          ]
+         },
+         {
+          "id": "bd-prices",
+          "label": "Prices",
+          "title": "Prices now",
+          "items": [
            {
-            "n": "Preserved Rib"
+            "t": "What this shows",
+            "p": [
+             "Current prices for what this craft uses"
+            ]
            }
           ],
-          "ex": 0
+          "rewards": {
+           "title": "Armour craft prices",
+           "cats": [],
+           "names": [
+            "Greater Essence of Enhancement",
+            "Preserved Rib",
+            "Omen of Sinistral Necromancy"
+           ],
+           "recipe": {
+            "items": [
+             {
+              "n": "Greater Essence of Enhancement"
+             },
+             {
+              "n": "Preserved Rib"
+             },
+             {
+              "n": "Omen of Sinistral Necromancy"
+             }
+            ],
+            "ex": 2
+           }
+          }
          }
-        }
+        ]
        }
       ]
      }
@@ -4617,7 +4627,7 @@ document.addEventListener("click",e=>{
   else if(gi){const [k,n]=gi.dataset.gi.split("|"); state.gi[k]=+n; render(); window.scrollTo(0,0);}
   else if(bm){state.bm=+bm.dataset.bm; render(); window.scrollTo(0,0);}
   else if(wt){state.wt=+wt.dataset.wt; state.bm=0; render(); window.scrollTo(0,0);}
-  else if(ct){state.ct=+ct.dataset.ct; state.bm=0; render(); window.scrollTo(0,0);}
+  else if(ct){state.ct=+ct.dataset.ct; state.wt=0; state.bm=0; render(); window.scrollTo(0,0);}
   else if(sc){state.sec=+sc.dataset.sec; render(); }
   else if(k){const x=k.dataset.k; state.on[x]=!state.on[x]; if(!Object.values(state.on).some(Boolean)) state.on[x]=true; render();}
 });
